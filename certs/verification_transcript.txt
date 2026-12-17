@@ -4,7 +4,7 @@ Build completed successfully (12 jobs).
 AXIOM_AUDIT_EXACT_MATCH_36_DECLS
 === LAYER 2: EXACT-Q SYMBOLIC (AST=(0,0,0)) ===
 LAYER 2 EXACT_Q CHECK PASS: AST=(0, 0, 0), byte-for-byte match with /srv/work/pc-main/m4-paper19-improved-rp-stability/certs/exact_q_cert.json
-=== LAYER 3: DUAL INTERVAL ARITHMETIC (ARB256 + MPMATH.IV85) ===
+=== LAYER 3: DUAL INTERVAL ARITHMETIC (EXACT DYADIC ARB256 + MPMATH.IV85) ===
 LAYER 3 INTERVALS CHECK PASS: byte-for-byte match with /srv/work/pc-main/m4-paper19-improved-rp-stability/certs/interval_cert.json
 === LAYER 4: NONLINEAR LATTICE PYTEST SUITE ===
 ============================= test session starts ==============================
@@ -22,4 +22,4 @@ tests/test_improved_rp.py::test_gauge_invariant_link_rp_channels_and_gaussian_sc
 tests/test_improved_rp.py::test_triple_plaquette_540_coverings_and_exact_mixed_chair_identity PASSED [ 87%]
 tests/test_improved_rp.py::test_ghost_pole_and_gauss_law_3index_quadrature_concordance PASSED [100%]
 
-============================== 8 passed in 13.19s ==============================
+============================== 8 passed in 17.41s ==============================

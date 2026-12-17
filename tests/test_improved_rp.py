@@ -491,26 +491,38 @@ def test_gauge_invariant_link_rp_channels_and_gaussian_schur() -> None:
     def inv_word(w: list[tuple[int, str, int]]) -> list[tuple[int, str, int]]:
         return [(sl, nm, -sgn) for (sl, nm, sgn) in reversed(w)]
 
-    def eval_word_pair(grp: str, N: int, J: np.ndarray | None, M0: dict[str, np.ndarray], w1: list, w2: list) -> np.ndarray:
-        def split_w(w: list) -> tuple[list[tuple[str, int]], np.ndarray]:
+    def eval_word_pair(
+        grp: str,
+        N: int,
+        J: np.ndarray | None,
+        M0: dict[str, np.ndarray],
+        w1: list,
+        w2: list,
+        joint_saturated_only: bool = True,
+    ) -> np.ndarray:
+        def split_w(w: list) -> tuple[list[tuple[str, int]], list[str], np.ndarray]:
             for r in range(len(w)):
                 rot = w[r:] + w[:r]
                 s1_idx = [i for i, x in enumerate(rot) if x[0] == 1]
                 if s1_idx == list(range(len(s1_idx))):
                     s1 = [(x[1], x[2]) for x in rot[: len(s1_idx)]]
+                    s0_names = [x[1] for x in rot[len(s1_idx) :]]
                     X = np.eye(N, dtype=complex)
                     for x in rot[len(s1_idx) :]:
                         mat = M0[x[1]]
                         X = X @ (mat if x[2] == 1 else mat.conj().T)
-                    return s1, X
+                    return s1, s0_names, X
             raise RuntimeError("Non-contiguous slice-1 word")
 
-        s1_1, X1 = split_w(w1)
-        s1_2, X2 = split_w(w2)
+        s1_1, s0_1, X1 = split_w(w1)
+        s1_2, s0_2, X2 = split_w(w2)
         names1 = [x[0] for x in s1_1]
         names2 = [x[0] for x in s1_2]
         if set(names1) | set(names2) != {"a", "b", "c", "d"} or len(names1) + len(names2) != 4:
             return np.zeros((N, N), dtype=complex)
+        if joint_saturated_only:
+            if set(s0_1) | set(s0_2) != {"a", "b", "c", "d"} or len(s0_1) + len(s0_2) != 4:
+                return np.zeros((N, N), dtype=complex)
 
         def link_T(sgn: int) -> np.ndarray:
             T = np.zeros((N, N, N, N), dtype=complex)
@@ -538,6 +550,23 @@ def test_gauge_invariant_link_rp_channels_and_gaussian_schur() -> None:
             args.extend([link_T(sgn), [p_idx, p_idx + 1, r_i, s_i]])
         return np.einsum(*args, [0, 4], optimize=True)
 
+    # Verify exact count of ordered joint-saturated 8-edge central pairs == 16 (8 unordered pairs!)
+    n_ordered_joint_sat = 0
+    for t1, w1 in loops_16:
+        for t2, w2 in loops_16:
+            s1_a = [x[1] for x in w1 if x[0] == 1]
+            s1_b = [x[1] for x in w2 if x[0] == 1]
+            s0_a = [x[1] for x in w1 if x[0] == 0]
+            s0_b = [x[1] for x in w2 if x[0] == 0]
+            if (
+                set(s1_a) | set(s1_b) == {"a", "b", "c", "d"}
+                and len(s1_a) + len(s1_b) == 4
+                and set(s0_a) | set(s0_b) == {"a", "b", "c", "d"}
+                and len(s0_a) + len(s0_b) == 4
+            ):
+                n_ordered_joint_sat += 1
+    assert n_ordered_joint_sat == 16
+
     rng = np.random.default_rng(314)
     c0_v, c2_v, c3_v = 1.3, 0.7, -0.4
     w_map = {"c0": c0_v, "c2": c2_v, "c3": c3_v}
@@ -558,17 +587,24 @@ def test_gauge_invariant_link_rp_channels_and_gaussian_schur() -> None:
         M0 = {nm: sampler() for nm in ["a", "b", "c", "d"]}
         P0 = M0["a"] @ M0["b"] @ M0["c"] @ M0["d"]
         A0 = 0.5 * (P0 - P0.conj().T)
-        tot_P1 = np.zeros((N, N), dtype=complex)
+        tot_joint_sat = np.zeros((N, N), dtype=complex)
+        tot_slice1_sat = np.zeros((N, N), dtype=complex)
         for t1, w1 in loops_16:
             for t2, w2 in loops_16:
-                acc = np.zeros((N, N), dtype=complex)
+                acc_j = np.zeros((N, N), dtype=complex)
+                acc_s1 = np.zeros((N, N), dtype=complex)
                 for s1 in (w1, inv_word(w1)):
                     for s2 in (w2, inv_word(w2)):
-                        acc += eval_word_pair(grp, N, J, M0, s1, s2)
-                tot_P1 += (0.125 * w_map[t1] * w_map[t2]) * acc
-        A_res = 0.5 * (tot_P1 - tot_P1.conj().T)
+                        acc_j += eval_word_pair(grp, N, J, M0, s1, s2, joint_saturated_only=True)
+                        acc_s1 += eval_word_pair(grp, N, J, M0, s1, s2, joint_saturated_only=False)
+                wt = 0.125 * w_map[t1] * w_map[t2]
+                tot_joint_sat += wt * acc_j
+                tot_slice1_sat += wt * acc_s1
+        A_joint_sat = 0.5 * (tot_joint_sat - tot_joint_sat.conj().T)
+        A_slice1_sat = 0.5 * (tot_slice1_sat - tot_slice1_sat.conj().T)
         pred = -(kappa / (4.0 * N * N)) * (c2_v**2 + c3_v**2) * (A0 + (np.trace(A0) / N) * np.eye(N))
-        assert np.linalg.norm(A_res - pred) < 1e-14
+        assert np.linalg.norm(A_joint_sat - pred) < 1e-14
+        assert np.linalg.norm(A_slice1_sat - pred) < 1e-14
 
     # (c) Exact Gaussian Gauss-law Schur complement across d = 3, 4 AND explicit singular endpoint tests
     for d_dim in (3, 4):
@@ -935,13 +971,82 @@ def test_ghost_pole_and_gauss_law_3index_quadrature_concordance() -> None:
     assert eq_cert["provenance"]["source_script"] == "src/verify_exact_q.py"
     assert eq_cert["provenance"]["source_script_sha256"] == eq_src_sha
     assert eq_cert["ast_audit"] == {"float_literals": 0, "float_complex_calls": 0, "raw_div_ops": 0}
+    assert eq_cert["onshell_lw"]["dimensions"]["d3"]["gap_x_rp_minus_x_plus"] == "-1/48"
+    assert eq_cert["onshell_lw"]["dimensions"]["d4"]["gap_x_rp_minus_x_plus"] == "1/72"
+    assert eq_cert["onshell_lw"]["bianchi_dim6_cubic_sign_su2_iso"]["identity_O2_eq_2O3_minus_4C3"] is True
+    assert eq_cert["onshell_lw"]["nonabelian_eom_check"]["bg_2d"]["computed_eom_norm"] == "32"
+    assert eq_cert["onshell_lw"]["nonabelian_eom_check"]["bg_3d_iso"]["computed_eom_norm"] == "192"
+    assert eq_cert["onshell_lw"]["nonabelian_eom_check"]["bg_3d_aniso"]["computed_eom_norm"] == "1056"
+    assert eq_cert["hessian_and_pg_spectrum"]["x_hess_4d"] == "5/48"
+    assert eq_cert["gauss_law_crossing_and_weingarten"]["gaussian_schur_B_pg"] == {
+        "d3": "EXACT_SYMBOLIC_MATCH_SIGMA_V_AND_M_PG",
+        "d4": "EXACT_SYMBOLIC_MATCH_SIGMA_V_AND_M_PG",
+    }
+    mc_sym = eq_cert["gauss_law_crossing_and_weingarten"]["mixed_chair_symbolic_derivation"]
+    assert mc_sym["X_minus_Xinv_eq_8F0_noncomm_verified"] is True
+    assert eq_cert["gauss_law_crossing_and_weingarten"]["mixed_chair_gamma_factors"]["SO(3)"] == "1/9"
+    assert eq_cert["gauss_law_crossing_and_weingarten"]["mixed_chair_gamma_factors"]["SU(2)=Sp(1)"] == "3/2"
+    assert eq_cert["gauss_law_crossing_and_weingarten"]["mixed_chair_gamma_factors"]["Sp(2)"] == "15/16"
+    assert eq_cert["ghost_exact_rationals"]["DBW2"]["c0"] == "7669/625"
 
     lean_audit = (root_dir / "certs" / "lean_axioms_audit.txt").read_text(encoding="utf-8")
     assert "sorryAx" not in lean_audit
     assert "Classical.choice" not in lean_audit
     assert "Lean.ofReduceBool" not in lean_audit
-    audited_lines = [ln for ln in lean_audit.splitlines() if "depends on axioms:" in ln or "does not depend on any axioms" in ln]
-    assert len(audited_lines) == 36
+    expected_lean_decls = {
+        "ImprovedRP.EdgeSOS.lagrange_3_int",
+        "ImprovedRP.EdgeSOS.parallelogram_int",
+        "ImprovedRP.EdgeSOS.all_pairs_6",
+        "ImprovedRP.EdgeSOS.lw_4d_sos_neg_identity",
+        "ImprovedRP.EdgeSOS.lw_4d_sos_pos_identity",
+        "ImprovedRP.EdgeSOS.lw_4d_nonneg_neg_halfline",
+        "ImprovedRP.EdgeSOS.lw_4d_nonneg_pos_interval",
+        "ImprovedRP.EdgeSOS.lw_4d_unique_vacuum_pos",
+        "ImprovedRP.EdgeSOS.lw_4d_pi_flux_crystal",
+        "ImprovedRP.EdgeSOS.lw_3d_sos_pos_identity",
+        "ImprovedRP.EdgeSOS.dimensional_transition_dc4",
+        "ImprovedRP.LoopGeometry.plaquette_temporal_span_le_one",
+        "ImprovedRP.LoopGeometry.parallelogram_temporal_span_le_one",
+        "ImprovedRP.LoopGeometry.chair_temporal_span_le_one",
+        "ImprovedRP.LoopGeometry.rectangle_temporal_span",
+        "ImprovedRP.LoopGeometry.loop_counts_d3_d4",
+        "ImprovedRP.DispersionAndSpectrum.lw_normalization_all_d",
+        "ImprovedRP.DispersionAndSpectrum.nonperturbative_collapse_window_4d",
+        "ImprovedRP.DispersionAndSpectrum.pg_zone_corner_eigenvalues",
+        "ImprovedRP.DispersionAndSpectrum.pg_gaussian_window_and_failure",
+        "ImprovedRP.DispersionAndSpectrum.pg_schur_endpoint_bounds",
+        "ImprovedRP.DispersionAndSpectrum.symanzik_ghost_cosh_exact",
+        "ImprovedRP.DispersionAndSpectrum.zone_corner_4d_dispersion_exact",
+        "ImprovedRP.DispersionAndSpectrum.hessian_4d_global_positivity_sos",
+        "ImprovedRP.FactorialBreakdown.fact_pos",
+        "ImprovedRP.FactorialBreakdown.fact_add_ge_pow",
+        "ImprovedRP.FactorialBreakdown.fact_mul_le_fact_add",
+        "ImprovedRP.FactorialBreakdown.torus_u1_factorial_dominance",
+        "ImprovedRP.FactorialBreakdown.target_minus_3index_triangle_bound",
+        "ImprovedRP.FactorialBreakdown.target_minus_order_lower_bound",
+        "ImprovedRP.FactorialBreakdown.crossing_loop_count_general_d",
+        "ImprovedRP.FactorialBreakdown.mixed_chair_bound_SO",
+        "ImprovedRP.FactorialBreakdown.mixed_chair_bound_Sp",
+        "ImprovedRP.FactorialBreakdown.mixed_chair_SU2_sign_flip",
+        "ImprovedRP.FactorialBreakdown.staggered_zero_action_4d_endpoint",
+        "ImprovedRP.FactorialBreakdown.odd_baryon_total_length",
+    }
+    found_decls = set()
+    n_zero_ax = 0
+    n_propext_only = 0
+    n_propext_quot = 0
+    for ln in lean_audit.splitlines():
+        if "does not depend on any axioms" in ln:
+            found_decls.add(ln.split("'")[1])
+            n_zero_ax += 1
+        elif "depends on axioms:" in ln:
+            found_decls.add(ln.split("'")[1])
+            if "[propext, Quot.sound]" in ln:
+                n_propext_quot += 1
+            elif "[propext]" in ln:
+                n_propext_only += 1
+    assert found_decls == expected_lean_decls
+    assert (n_zero_ax, n_propext_only, n_propext_quot) == (6, 4, 26)
     for name, c1_str, c1_val in [
         ("Symanzik", "-1/12", -1.0 / 12.0),
         ("Iwasaki", "-331/1000", -0.331),

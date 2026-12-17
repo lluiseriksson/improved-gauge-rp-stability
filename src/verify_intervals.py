@@ -21,7 +21,7 @@ import json
 import math
 import pathlib
 import sys
-from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, getcontext
+from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, getcontext, localcontext
 from fractions import Fraction
 
 import flint
@@ -33,41 +33,81 @@ mp.iv.dps = 85
 getcontext().prec = 100
 
 
-def arb_bounds_dec(x: flint.arb) -> tuple[Decimal, Decimal]:
-    """Return outward-rounded (lo, hi) Decimal enclosure of a bounded O(1) Arb ball (1e-65 padding >> 70-sig-digit formatting error)."""
-    mid_s = x.mid().str(70, radius=False)
-    rad_s = x.rad().str(25, radius=False)
-    mid_d = Decimal(mid_s)
-    rad_d = Decimal(rad_s) + Decimal("1e-65")
-    return (mid_d - rad_d, mid_d + rad_d)
+def dyadic_to_fraction(man: int, exp: int) -> Fraction:
+    """Convert an exact dyadic rational man * 2^exp to an exact Python Fraction."""
+    if man == 0:
+        return Fraction(0)
+    if exp >= 0:
+        return Fraction(man << exp, 1)
+    return Fraction(man, 1 << (-exp))
 
 
-def iv_bounds_dec(x: mp.iv.mpf) -> tuple[Decimal, Decimal]:
-    """Return outward-rounded (lo, hi) Decimal enclosure of a bounded O(1) mpmath.iv.mpf (1e-65 padding >> 70-sig-digit formatting error)."""
-    lo_d = Decimal(mp.nstr(mp.mpf(x.a), 70)) - Decimal("1e-65")
-    hi_d = Decimal(mp.nstr(mp.mpf(x.b), 70)) + Decimal("1e-65")
-    return (lo_d, hi_d)
+def arb_bounds_frac(x: flint.arb) -> tuple[Fraction, Fraction]:
+    """Return exact rational endpoints (lo, hi) of an Arb ball via exact binary man_exp()."""
+    mid = x.mid()
+    rad = x.rad()
+    assert mid.is_exact() and rad.is_exact()
+    mm, me = mid.man_exp()
+    rm, re = rad.man_exp()
+    mid_q = dyadic_to_fraction(int(mm), int(me))
+    rad_q = dyadic_to_fraction(int(rm), int(re))
+    assert rad_q >= 0
+    return (mid_q - rad_q, mid_q + rad_q)
 
 
-def outward_round(lo: Decimal, hi: Decimal, digits: int = 10) -> tuple[str, str]:
-    q = Decimal(10) ** (-digits)
-    return (str(lo.quantize(q, rounding=ROUND_FLOOR)), str(hi.quantize(q, rounding=ROUND_CEILING)))
+def iv_bounds_frac(x: mp.iv.mpf) -> tuple[Fraction, Fraction]:
+    """Return exact rational endpoints (lo, hi) of an mpmath.iv.mpf via exact binary _mpi_ tuples."""
+    a_tup, b_tup = x._mpi_
+
+    def mpf_tup_to_frac(tup: tuple) -> Fraction:
+        sign, man, exp, _bc = tup
+        q = dyadic_to_fraction(int(man), int(exp))
+        return -q if sign else q
+
+    lo_q = mpf_tup_to_frac(a_tup)
+    hi_q = mpf_tup_to_frac(b_tup)
+    assert lo_q <= hi_q
+    return (lo_q, hi_q)
+
+
+def outward_round_frac(lo_q: Fraction, hi_q: Fraction, digits: int = 10) -> tuple[str, str]:
+    """Provably outward-rounded decimal strings at precision 10^(-digits) via exact Euclidean division."""
+    scale = 10**digits
+    n_lo = (lo_q.numerator * scale) // lo_q.denominator
+    n_hi = -((-hi_q.numerator * scale) // hi_q.denominator)
+    assert Fraction(n_lo, scale) <= lo_q <= hi_q <= Fraction(n_hi, scale)
+    q_fmt = Decimal(10) ** (-digits)
+    s_lo = str((Decimal(n_lo) * q_fmt).quantize(q_fmt))
+    s_hi = str((Decimal(n_hi) * q_fmt).quantize(q_fmt))
+    return (s_lo, s_hi)
+
+
+def upper_dec_str(val_q: Fraction, sig_digits: int = 30) -> str:
+    """Rigorous upward-rounded Decimal string of a non-negative Fraction using ROUND_CEILING."""
+    assert val_q >= 0
+    if val_q == 0:
+        return "0"
+    with localcontext() as ctx:
+        ctx.prec = sig_digits
+        ctx.rounding = ROUND_CEILING
+        d = Decimal(val_q.numerator) / Decimal(val_q.denominator)
+    return str(d)
 
 
 def cross_check_enclose(arb_val: flint.arb, iv_val: mp.iv.mpf, digits: int = 10) -> dict:
-    a_lo, a_hi = arb_bounds_dec(arb_val)
-    m_lo, m_hi = iv_bounds_dec(iv_val)
+    a_lo, a_hi = arb_bounds_frac(arb_val)
+    m_lo, m_hi = iv_bounds_frac(iv_val)
     inter_lo = max(a_lo, m_lo)
     inter_hi = min(a_hi, m_hi)
     assert inter_lo <= inter_hi, f"Cross-library enclosures disjoint: Arb=[{a_lo},{a_hi}], iv=[{m_lo},{m_hi}]"
     u_lo = min(a_lo, m_lo)
     u_hi = max(a_hi, m_hi)
-    r_lo, r_hi = outward_round(u_lo, u_hi, digits=digits)
+    r_lo, r_hi = outward_round_frac(u_lo, u_hi, digits=digits)
     return {
         "lo": r_lo,
         "hi": r_hi,
-        "arb_width": str(a_hi - a_lo),
-        "iv_width": str(m_hi - m_lo),
+        "arb_width": upper_dec_str(a_hi - a_lo),
+        "iv_width": upper_dec_str(m_hi - m_lo),
         "overlap_verified": True,
     }
 
