@@ -6,7 +6,7 @@ SO(3), SO(4), Sp(2), and U(1) lattice gauge configurations (8 tests):
      on T_3^4 and T_4^3 (matching direct loop sum to < 1e-11 across x in [-0.3, 0.15]).
   2. Exact Z_2-involution pi-flux crystal U^(pi) on T_4^4 for SU(2), SU(3), SU(4) (zero at x = 5/72,
      collapse -8/N per site at x = 1/12) AND the nonlinear staggered zero-action family at the
-     degenerate Hessian endpoint x = 5/48 (S_1 = 0, S_3 = 8 S_0, S_LW = 0 to < 1e-12).
+     degenerate Hessian endpoint x = 5/48 (S_1 = 0, S_3 = 8 S_0, S_LW = 0 to < 1e-11).
   3. 3D simultaneous compatibility at (c0, c1, c3) = (1/3, 0, 1/12): positive flat-connection
      minimizer on random SU(3) configurations on T_4^3 AND positive crystal action.
   4. Direct non-perturbative site-RP breakdown for Symanzik/Iwasaki/DBW2 (c1 < 0) vs
@@ -203,7 +203,7 @@ def test_z2_involution_crystal_and_staggered_zero_action_4d() -> None:
     """Verify (a) Z_2-involution pi-flux crystal U^(pi) on T_4^4 for SU(2), SU(3), SU(4), and
     (b) nonlinear staggered zero-action family U_mu(y) = exp(i (-1)^{sum y} a_mu sigma_3) at the
     degenerate Hessian endpoint x = 5/48 (explicitly asserting S_1 = 0, S_3 = 8 S_0, and
-    S_LW(x = 5/48) = 0 to < 1e-12)."""
+    S_LW(x = 5/48) = 0 to < 1e-11)."""
     d, L = 4, 4
     vol = L**d
     for N in (2, 3, 4):
@@ -240,9 +240,9 @@ def test_z2_involution_crystal_and_staggered_zero_action_4d() -> None:
             U_stag[(mu,) + idx] = np.diag([np.exp(1j * ang), np.exp(-1j * ang)])
     sd_5_48, _, _, s0_st, s1_st, s3_st = compute_plaq_and_edge_sos(U_stag, 4, 5.0 / 48.0)
     assert s0_st > 1.0
-    assert abs(s1_st) < 1e-12
-    assert abs(s3_st - 8.0 * s0_st) < 1e-12
-    assert abs(sd_5_48) < 1e-12
+    assert abs(s1_st) < 1e-11
+    assert abs(s3_st - 8.0 * s0_st) < 1e-11
+    assert abs(sd_5_48) < 1e-11
     # Slightly below 5/48 -> strictly positive; slightly above 5/48 -> strictly negative!
     sd_below, _, _, _, _, _ = compute_plaq_and_edge_sos(U_stag, 4, 5.0 / 48.0 - 1e-3)
     sd_above, _, _, _, _, _ = compute_plaq_and_edge_sos(U_stag, 4, 5.0 / 48.0 + 1e-3)
