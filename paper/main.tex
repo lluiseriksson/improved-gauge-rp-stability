@@ -1,0 +1,960 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\geometry{margin=2.45cm}
+\emergencystretch=1.5em
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ReTr}{\operatorname{Re}\Tr}
+\newcommand{\ImTr}{\operatorname{Im}\Tr}
+\newcommand{\id}{\mathbb{I}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\LW}{\mathrm{LW}}
+\newcommand{\pl}{\mathrm{pl}}
+\newcommand{\rt}{\mathrm{rt}}
+\newcommand{\pg}{\mathrm{pg}}
+\newcommand{\ch}{\mathrm{ch}}
+\newcommand{\RP}{\mathrm{RP}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\Var}{\operatorname{Var}}
+
+\title{\textbf{Exact Classical Vacuum Positivity, Site-Reflection Positivity Classification, Link-Reflection Rigidity, and the $d_c = 4$ No-Go Transition for Six-Link Improved Lattice Gauge Actions}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In their foundational analysis of Symanzik-improved lattice Yang--Mills theories, L\"uscher and Weisz (Nucl.\ Phys.\ B 240, 1984; Commun.\ Math.\ Phys.\ 97, 1985) constructed the one-parameter non-Abelian tree-level on-shell $O(a^2)$-improved six-link gauge action $S_{\LW}(U; x)$ ($c_0 = \frac{5}{3} - 8(d-1)x$, $c_1 = x - \frac{1}{12}$, $c_2 = 0$, $c_3 = x$), proved classical positivity for $|x| < \frac{1}{16}$ in $d = 4$ and necessity of $x < \frac{5}{72}$, and identified perturbative ghost poles at $x = 0$. We establish five structural results across dimensions $d \ge 3$ and compact matrix Lie groups $G \subset \U(N)$. First, two exact edge-localized Hilbert--Schmidt sum-of-squares (SOS) identities close the previously unclassified regions $(-\infty, -\frac{1}{16}]$ and $[\frac{1}{16}, \frac{5}{72}]$: on even tori $T_L^d$ for any $G$ containing a nontrivial involution $J \in G$, global action non-negativity $S_{\LW}(U; x) \ge 0$ holds iff $x \le x_+(d) := \frac{5}{24(d-1)}$ ($d = 4$: $\frac{5}{72}$), with unique flat-connection minimizing sector iff $x < x_+(d)$, a $\Z_2$-involution $\pi$-flux crystal bifurcation at $x = x_+(d)$, and a non-perturbative 4D collapse window $(\frac{5}{72}, \frac{5}{48})$ where the nonzero-momentum transverse gluon Hessian remains strictly positive-definite (with a nonlinear staggered zero-action family at $x = \frac{5}{48}$). Second, for any compact $G \subset \U(N)$ with nontrivial irreducible defining representation on even $T_L^d$ ($L \ge 4$), finite-torus site-reflection positivity ($\Theta_0$-$\RP$) across $(c_0, c_1, c_2, c_3) \in \R^4$ holds at $\beta > 0$ iff $c_1 \ge 0$, via temporal-span decomposition and spanning-tree localization preserving the Polyakov holonomy. Third, on the non-Abelian L\"uscher--Weisz line ($c_2 = 0$), compatibility of on-shell improvement, global action non-negativity (resp.\ unique flat minimizing sector), and site-$\RP$ undergoes a sharp dimensional transition at $d_c = 4$: coexistence holds on $[\frac{1}{12}, \frac{5}{48}]$ (resp.\ $[\frac{1}{12}, \frac{5}{48})$) in $d = 3$, whereas for every $d \ge 4$ an exact gap $\Delta x(d) = \frac{2d - 7}{24(d-1)}$ ($\Delta x(4) = \frac{1}{72}$) forbids coexistence on even tori; pure Abelian $\U(1)$ evades this in $d = 4$ via $(\frac{1}{3}, 0, \frac{1}{12}, 0)$. Fourth, retaining full Gauss-law integration, we obtain partial classification and sharp obstructions for finite-torus link-$\RP$ ($\Theta_{1/2}$-$\RP$): a center-parity mechanism for pure Wilson $c_0 < 0$ ($-\id_N \in Z(G)$ vs odd-$N$ $\SU/\SO$ with $3 \le N \le 2d - 3$), all-$\beta$ failure for $c_1 \ne 0$ ($L \ge 8$ even), joint-saturated $O(\beta^2)$ and 540-covering $O(\beta^6)$ strong-coupling obstructions at $c_1 = 0$ ($\gamma_{\SO(N)} = \frac{(N-1)(N-2)}{2N^2}$, $\gamma_{\Sp(n)} = \frac{(2n+1)(n+1)}{4n^2}$), and all-$\beta$ full-torus factorial breakdown for $\U(1)$ at $c_1 = c_3 = 0, c_2 \ne 0$ strictly inside the exact Gauss-law Gaussian positive window $-\frac{c_0}{4(d-2)} < c_2 < \frac{c_0}{4(d-1)}$. Fifth, we prove even-step Bachas concavity and effective-mass monotonicity for $c_1 \ge 0$, contrast them with 2D strip oscillations/violations, and enclose in 256-bit Arb and 85-digit \texttt{mpmath.iv} the 4D tree-level ghost-pole thresholds for Symanzik, Iwasaki, and DBW2. Supporting algebraic and combinatorial lemmas are formally checked in pure-\texttt{Init} Lean~4.36.0 (36 audited declarations, 0 \texttt{sorry}) alongside exact-rational SymPy, dual interval, and nonlinear lattice test suites.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+In constructive quantum field theory and lattice QCD, two pillars govern the physical viability of a Euclidean lattice gauge action $S[U]$ on a $d$-dimensional periodic hypercubic torus $T_L^d = (\Z/L\Z)^d$:
+\begin{enumerate}
+  \item \textbf{Classical vacuum positivity and stability:} we distinguish \emph{global action non-negativity} ($S[U] \ge S[\id] = 0$ for every gauge link configuration $U \in G^{\mathcal{E}}$) from \emph{strict classical vacuum stability} (global action non-negativity together with uniqueness of the minimizing flat-connection sector $\{U \in G^{\mathcal{E}} : P_p(U) = \id_N\ \forall p\}$, which on $T_L^d$ is parameterized modulo gauge transformations by flat Polyakov holonomies), preventing non-perturbative dislocation or vortex-crystal vacuum collapse.
+  \item \textbf{Osterwalder--Seiler reflection positivity ($\RP$):} positivity of the finite-torus Euclidean expectation $\langle F\,\Theta F\rangle \ge 0$ for observables $F$ supported on a half-torus. Within the Osterwalder--Seiler / L\"uscher--Weisz physical Hilbert-space reconstruction \cite{OsterwalderSeiler1978,Seiler1982,LuscherWeisz1984,MenottiPelissetto1987}, $\Theta_0$-$\RP$ (site reflection) underlies positivity of the squared transfer operator $\mathbb{T}^2 \ge 0$ on the appropriate (single- or two-slice) state space, while $\Theta_{1/2}$-$\RP$ (link reflection) underlies positivity of the single-slice transfer matrix $\hat T \ge 0$ for temporal-range-one actions ($c_1 = 0$), enabling chessboard estimates and Bachas's monotonicity and concavity of the static quark--antiquark potential \cite{Bachas1986}. Throughout Sections~\ref{sec:site_rp}--\ref{sec:link_rp}, our theorems establish the finite-torus reflection inequalities $\langle F\,\Theta_0 F\rangle \ge 0$ and $\langle F\,\Theta_{1/2} F\rangle \ge 0$ directly on the explicitly specified observable algebras, independently of Hilbert-space reconstruction (including at $c_1 \ne 0$, where the action has temporal range two).
+\end{enumerate}
+
+While the standard single-plaquette Wilson action satisfies both link-$\RP$ and site-$\RP$ unconditionally at all couplings $\beta > 0$ \cite{OsterwalderSeiler1978,MenottiPelissetto1987}, it suffers from $O(a^2)$ discretization errors. Following Symanzik's improvement program \cite{Symanzik1983,Weisz1983,CurciMenottiPaffuti1983}, L\"uscher and Weisz \cite{LuscherWeisz1984,LuscherWeisz1985CMP,LuscherWeisz1985PLB} introduced the general four-parameter six-link lattice gauge action
+\begin{equation}
+  \label{eq:sixlink_action}
+  S[U] \;=\; \sum_{i=0}^{3} c_i\, S_i[U], \qquad
+  S_i[U] \;:=\; \sum_{\mathcal{C} \in \mathcal{S}_i} \Bigl(1 - \frac{1}{N}\ReTr\, W(\mathcal{C})\Bigr),
+\end{equation}
+where $\mathcal{S}_0$ denotes the set of unoriented $1\times 1$ plaquettes (4 links), $\mathcal{S}_1$ the planar $1\times 2$ rectangles (6 links), $\mathcal{S}_2$ the three-dimensional bent hexagons or parallelograms (6 links spanning three orthogonal axes), and $\mathcal{S}_3$ the bent $1\times 2$ chairs (6 links formed by gluing two orthogonal plaquettes along a shared edge), with classical continuum normalization
+\begin{equation}
+  \label{eq:lw_norm}
+  c_0 + 8 c_1 + 4(d-2) c_2 + 8(d-2) c_3 \;=\; 1
+\end{equation}
+(reducing in $d = 4$ to $c_0 + 8 c_1 + 8 c_2 + 16 c_3 = 1$). Tree-level on-shell $O(a^2)$ improvement (eliminating $O(a^2)$ errors in the gluon dispersion relation and multi-gluon on-shell scattering amplitudes modulo field redefinitions) selects the one-parameter family \cite{LuscherWeisz1985CMP}
+\begin{equation}
+  \label{eq:lw_onshell}
+  c_0(x) = \frac{5}{3} - 8(d-1) x, \qquad
+  c_1(x) = x - \frac{1}{12}, \qquad
+  c_2 = 0, \qquad
+  c_3(x) = x \qquad (x \in \R).
+\end{equation}
+In $d = 4$, setting $x = 0$ yields the standard tree-level Symanzik rectangular action $(c_0, c_1, c_2, c_3) = (\frac{5}{3}, -\frac{1}{12}, 0, 0)$, while renormalization-group-improved variants such as Iwasaki ($c_1 = -0.331$, $c_0 = 3.648$) \cite{Iwasaki1983} and DBW2 ($c_1 = -1.4088$, $c_0 = 1 - 8 c_1 = 12.2704$) \cite{Takaishi1996,deForcrand2000} take more negative $c_1$ along $c_0 + 8 c_1 = 1$.
+
+In \cite{LuscherWeisz1985CMP} (see also \cite{LuscherWeisz1984} and the review remark in \cite{OktayKronfeld2008}), L\"uscher and Weisz noted that in $d = 4$ strict classical positivity ($S_{\LW}(U; x) \ge 0$ with flat-connection minimizer) is guaranteed for $|x| < \frac{1}{16}$ and requires $x < \frac{5}{72}$, leaving unclassified both $[\frac{1}{16}, \frac{5}{72}]$ and $(-\infty, -\frac{1}{16}]$. At the same time, while L\"uscher and Weisz \cite{LuscherWeisz1984} constructed a two-slice transfer matrix $\mathbb{T}$ on a Krein space and detected perturbative ghost poles for $c_1 < 0$ (later analyzed further for RG-improved actions by Necco \cite{Necco2004}), the exact all-coupling non-perturbative classification of site-$\RP$ and the non-perturbative obstruction landscape of link-$\RP$ across $(c_0, c_1, c_2, c_3) \in \R^4$ remained uncharacterized.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Summary of classical action non-negativity, strict classical vacuum stability, all-coupling site-reflection positivity ($\Theta_0$-$\RP$, for compact $G \subset \U(N)$ with nontrivial irreducible defining representation), and link-reflection positivity ($\Theta_{1/2}$-$\RP$) results for six-link lattice gauge actions \eqref{eq:sixlink_action} on even periodic tori $T_L^d$ ($d \ge 3$).}
+\label{tab:overview}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}*{4}{>{\raggedright\arraybackslash}p{3.65cm}}@{}}
+\toprule
+\textbf{Property} & \textbf{Condition in $(c_0, c_1, c_2, c_3)$} & \textbf{Non-Abelian LW line \eqref{eq:lw_onshell} ($c_2=0, c_3=x$)} & \textbf{Main mechanism \& theorem} \\
+\midrule
+Classical non-negativity / unique flat minimizer ($L$ even, involution $J \in G$) & Exact on LW line (sufficient $c_2=0$ cones in Rem.~\ref{prop:cone}) & $S \ge 0$ iff $x \le \frac{5}{24(d-1)}$; unique flat-connection minimizer iff $x < \frac{5}{24(d-1)}$ & Edge-local HS SOS + $\Z_2$-involution $\pi$-flux crystal (Thm~\ref{thm:classical}) \\
+\addlinespace[2pt]
+Perturbative Hessian stability ($M(k; x) \succeq 0$) & Instability threshold at $k = (\pi, \dots, \pi)$ & $d=4$: $x \le \frac{5}{48}$ (strict on $k\ne 0$ for $x < \frac{5}{48}$; staggered zero modes at $\frac{5}{48}$) & Exact 4D transverse quadratic form + SOS (Prop.~\ref{prop:hessian}) \\
+\addlinespace[2pt]
+Site-reflection positivity ($\Theta_0$-$\RP$, all $\beta > 0$, irred.\ def.\ rep.) & Exact: $c_1 \ge 0$ (arbitrary $c_0, c_2, c_3 \in \R$) & $x \ge \frac{1}{12}$ ($d=3$: $S \ge 0$ on $[\frac{1}{12}, \frac{5}{48}]$, unique flat on $[\frac{1}{12}, \frac{5}{48})$; $d \ge 4$: gap $\frac{2d-7}{24(d-1)}$) & Temporal span $\le 1$ + temporal-link tree localization (Thm~\ref{thm:site_rp}, Thm~\ref{thm:dc4}) \\
+\addlinespace[2pt]
+Link-reflection positivity ($\Theta_{1/2}$-$\RP$) & Pure Wilson: $c_0 \in \R$ ($-\id_N \in Z(G)$), $c_0 \ge 0$ (odd-$N$ $\SU/\SO$, $N \le 2d-3$); $(c_1,c_2,c_3)\ne 0$: broken in regimes of Thm~\ref{thm:link_rp} & Broken for all $x \ne \frac{1}{12}$ (all $\beta > 0$, even $L \ge 8$); at $x = \frac{1}{12}$ broken at small $\beta$ for $\U(1), \SU(N\ge 3)$ ($d\ge 3$) and $\SO(N\ge 3), \Sp(n\ge 2)$ ($d\ge 4$) & $\sigma'$ flip / odd-$N$ baryon + $e^{-\mathcal{H}_+}$ Gauss-law witnesses + 540-covering mixed chairs + $\Z_2$ homology (Thm~\ref{thm:link_rp}) \\
+\addlinespace[2pt]
+Even-step Bachas concavity \& $m_{\eff}^{(2)}$ monotonicity & Guaranteed for all $c_1 \ge 0$; site-$\RP$ fails for $c_1 < 0$ & Holds for $x \ge \frac{1}{12}$; tree-level Krein ghost poles for Symanzik, Iwasaki, DBW2 & Site-$\RP$ Cauchy--Schwarz + 4D tree-level ghost dispersion (Thm~\ref{thm:bachas_ghost}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:overview} summarizes our results (combining complete classifications for LW classical positivity and all-coupling site-$\RP$ under the defining-representation hypothesis with partial classification and sharp strong-coupling/all-$\beta$ obstructions for link-$\RP$; remaining open pockets are cataloged explicitly in Section~\ref{sec:discussion}). Three unexpected structural phenomena emerge from this analysis:
+\begin{enumerate}
+  \item \textbf{Complete closure of L\"uscher--Weisz classical stability via edge-local Hilbert--Schmidt SOS (Section~\ref{sec:classical}):} At every oriented lattice edge $e$, the $d - 1$ rectangles and $2(d-1)(d-2)$ chairs sharing $e$ assemble into all $\binom{2(d-1)}{2}$ pairwise Hilbert--Schmidt distances among the $2(d-1)$ plaquettes meeting at $e$. Applying the parallelogram law and the $(d-1)$-vector Lagrange identity collapses $S_{\LW}(U; x)$ into two exact edge-local SOS identities valid identically for every matrix group $G \subset \U(N)$, proving (on even tori for any $G$ admitting a nontrivial involution $J \in G$) that global non-negativity $S_{\LW}(U; x) \ge 0$ holds iff $x \le \frac{5}{24(d-1)}$ (in $d = 4$: $x \in (-\infty, \frac{5}{72}]$), with unique flat-connection minimizing sector iff $x < \frac{5}{24(d-1)}$. In particular, the entire negative half-line $(-\infty, 0]$ satisfies $S_{\LW}(U; x) \ge S_0[U]$ unconditionally, and in $d = 4$ the perturbative gluon Hessian remains strictly positive-definite on transverse nonzero-momentum modes up to $x < x_{\mathrm{Hess}} = \frac{5}{48}$, exposing a strictly non-perturbative vacuum-collapse window $(\frac{5}{72}, \frac{5}{48})$ (with an explicit nonlinear staggered zero-action family at $x = \frac{5}{48}$).
+  \item \textbf{A sharp dimensional compatibility transition at $d_c = 4$ (Sections~\ref{sec:site_rp}--\ref{sec:dc4}):} Because plaquettes, chairs, and 3D parallelograms all have temporal span $\le 1$, site-$\RP$ (for compact $G \subset \U(N)$ with nontrivial irreducible defining representation) depends exclusively on the sign of $c_1$ ($c_1 \ge 0 \iff x \ge \frac{1}{12}$). Comparing $x_{\RP} = \frac{1}{12}$ against $x_+(d) = \frac{5}{24(d-1)}$ produces an exact dimensional compatibility threshold at $d_c = 4$ for the non-Abelian L\"uscher--Weisz family ($c_2 = 0$): in $d = 3$, tree-level on-shell improvement, global action non-negativity, and exact all-coupling site-$\RP$ coexist on $[\frac{1}{12}, \frac{5}{48}]$ (with unique flat-connection minimizer on $[\frac{1}{12}, \frac{5}{48})$, including the non-negative plaquette--chair action $(c_0, c_1, c_2, c_3) = (\frac{1}{3}, 0, 0, \frac{1}{12})$), whereas in physical dimension $d = 4$ (and every $d \ge 4$) an unbridgeable gap $\Delta x(d) = \frac{2d-7}{24(d-1)}$ ($\Delta x(4) = \frac{1}{72}$) forbids their coexistence at any coupling $\beta > 0$ (in sharp contrast with pure Abelian $\U(1)$ gauge theory, where $c_2 = \frac{1}{12}$ is allowed and $(\frac{1}{3}, 0, \frac{1}{12}, 0)$ achieves all three in $d = 4$).
+  \item \textbf{Center-parity mechanism and non-perturbative Gauss-law breakdown of link-$\RP$ inside Gaussian positive windows (Section~\ref{sec:link_rp}):} On an even torus $T_L^d$, pure Wilson link-$\RP$ at $c_0 < 0$ is preserved for all $c_0 \in \R$ whenever $-\id_N \in Z(G)$ ($\U(1), \SU(2k), \SO(2k), \Sp(n)$) and violated at every $\beta > 0$ for odd-$N$ $\SU(N)$ and odd-$N$ $\SO(N)$ with $3 \le N \le 2d - 3$ via an exact $N$-quark baryon. Meanwhile, for the plaquette--parallelogram action ($c_1 = c_3 = 0, c_2 \ne 0$), weak-coupling Gaussian analysis (including the exact Gauss-law Schur complement) reveals a nonempty Brillouin-zone positivity window $-\frac{c_0}{4(d-2)} < c_2 < \frac{c_0}{4(d-1)}$ (in $d = 4$: $(-\frac{c_0}{8}, \frac{c_0}{12})$). Nevertheless, for $G = \U(1)$ on the full periodic torus $T_L^d$ at every finite coupling $\beta \in (0, \infty)$, even strictly inside this Gaussian window, $\Z_2$ 2-cycle homology guarantees uniform positivity of the Target-$+$ parallelogram sum while super-exponential factorial dominance $(4k)!/(k!)^2 \to \infty$ destroys link-$\RP$ non-perturbatively for $\widetilde F_k = e^{-\mathcal{H}_+} \sin(k P_1)$.
+\end{enumerate}
+
+\section{Lattice Setup, Six-Link Loop Geometry, and Tree-Level Improvement}
+\label{sec:setup}
+
+Let $\Lambda = T_L^d = (\Z/L\Z)^d$ be the $d$-dimensional periodic hypercubic torus ($d \ge 2$, $L \ge 2$) with site set $\Lambda$ and oriented positively directed edge set $\mathcal{E} = \Lambda \times \{0, 1, \dots, d-1\}$. Coordinates are written consistently with Euclidean time first: $y = (y_0, \vec y) \in (\Z/L\Z) \times (\Z/L\Z)^{d-1}$. Let $G \subset \U(N)$ ($N \ge 1$) be a compact closed matrix Lie subgroup equipped with its normalized Haar measure $dU$. A gauge configuration is an assignment $U = \{U_\mu(y)\} \in G^{\mathcal{E}}$, with reverse-edge convention $U_{-\mu}(y + \hat\mu) := U_\mu(y)^\dagger$.
+
+For each oriented edge $e = (y, \hat\mu) \in \mathcal{E}$ and each orthogonal direction $\nu \ne \mu$, define the two elementary plaquette holonomies based at $y$ that traverse $e$ first in direction $+\hat\mu$:
+\begin{align}
+  Q_{e, +\nu} &:= U_\mu(y)\, U_\nu(y+\hat\mu)\, U_\mu(y+\hat\nu)^\dagger\, U_\nu(y)^\dagger, \label{eq:Qp}\\
+  Q_{e, -\nu} &:= U_\mu(y)\, U_\nu(y+\hat\mu-\hat\nu)^\dagger\, U_\mu(y-\hat\nu)^\dagger\, U_\nu(y-\hat\nu). \label{eq:Qm}
+\end{align}
+Ordering the $d-1$ orthogonal axes as $\nu_1 < \dots < \nu_{d-1}$, we label the $2(d-1)$ plaquettes sharing edge $e$ as $Q_{e, 2k-1} := Q_{e, +\nu_k}$ and $Q_{e, 2k} := Q_{e, -\nu_k}$ for $k = 1, \dots, d-1$. By cyclicity of the trace, $U_\mu(y)$ cancels identically in every product $Q_{e, a} Q_{e, b}^\dagger$ ($a \ne b$):
+\begin{itemize}
+  \item The $d - 1$ same-plane pairs $Q_{e, 2k-1} Q_{e, 2k}^\dagger$ ($k = 1, \dots, d-1$) are precisely the $1\times 2$ planar rectangles indexed by their interior shared edge $e$ and orthogonal plane $\nu_k$ (note that on the smallest torus $L = 2$, the two ends of a $1\times 2$ rectangle wrap around the torus, and indexing $\mathcal{S}_1$ by $(e, \nu_k)$ preserves \eqref{eq:S1_edge} and all identities of Section~\ref{sec:classical} verbatim for $L \ge 2$).
+  \item The $4\binom{d-1}{2} = 2(d-1)(d-2)$ distinct-plane pairs $Q_{e, a} Q_{e, b}^\dagger$ ($a \in \{2j-1, 2j\}$, $b \in \{2k-1, 2k\}$, $j < k$) are precisely the 6-link chairs whose unique shared edge is $e$.
+\end{itemize}
+Because every plaquette has $4$ boundary edges whereas every $1\times 2$ rectangle and every 6-link chair has a unique shared interior edge $e$, summing over all oriented edges $e \in \mathcal{E}$ counts every unoriented plaquette four times and every unoriented rectangle and chair exactly once:
+\begin{align}
+  S_0[U] &= \frac{1}{4}\sum_{e \in \mathcal{E}} \sum_{a=1}^{2(d-1)} \Bigl(1 - \frac{1}{N}\ReTr\, Q_{e,a}\Bigr)
+          = \frac{1}{8N}\sum_{e \in \mathcal{E}} \sum_{a=1}^{2(d-1)} \|Q_{e,a} - \id\|_{\HS}^2, \label{eq:S0_edge}\\
+  S_1[U] &= \sum_{e \in \mathcal{E}} \sum_{k=1}^{d-1} \Bigl(1 - \frac{1}{N}\ReTr(Q_{e,2k-1} Q_{e,2k}^\dagger)\Bigr)
+          = \frac{1}{2N}\sum_{e \in \mathcal{E}} \sum_{k=1}^{d-1} \|Q_{e,2k-1} - Q_{e,2k}\|_{\HS}^2, \label{eq:S1_edge}\\
+  S_3[U] &= \sum_{e \in \mathcal{E}} \sum_{\substack{1 \le j < k \le d-1 \\ a \in \{2j-1, 2j\} \\ b \in \{2k-1, 2k\}}}
+            \Bigl(1 - \frac{1}{N}\ReTr(Q_{e,a} Q_{e,b}^\dagger)\Bigr)
+          = \frac{1}{2N}\sum_{e \in \mathcal{E}} \sum_{\text{diff plane } a < b} \|Q_{e,a} - Q_{e,b}\|_{\HS}^2, \label{eq:S3_edge}
+\end{align}
+where we used the exact unitary identity $2\ReTr(\id - A B^\dagger) = \|A - B\|_{\HS}^2$ for $A, B \in \U(N)$.
+
+For $d \ge 3$ and $L \ge 3$, the four unoriented loop families have exact multiplicities per lattice site
+\begin{equation}
+  |\mathcal{S}_0|/|\Lambda| = \binom{d}{2}, \qquad
+  |\mathcal{S}_1|/|\Lambda| = d(d-1), \qquad
+  |\mathcal{S}_2|/|\Lambda| = 4\binom{d}{3}, \qquad
+  |\mathcal{S}_3|/|\Lambda| = 2 d(d-1)(d-2),
+\end{equation}
+giving $(3, 6, 4, 12)$ in $d = 3$ and $(6, 12, 16, 48)$ in $d = 4$. Expanding \eqref{eq:sixlink_action} on smooth continuum fields via path-ordered parallel transporters $U_\mu(y) = \mathcal{P}\exp\!\bigl(\int_0^a A_\mu(y + s\hat\mu)\,ds\bigr)$ (with anti-Hermitian $A_\mu \in \mathfrak{g}$ and curvature $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu + [A_\mu, A_\nu]$) yields $S[U] = -\frac{a^4}{4N}\bigl(c_0 + 8c_1 + 4(d-2)c_2 + 8(d-2)c_3\bigr)\sum_{y,\mu,\nu}\Tr(F_{\mu\nu}^2) + O(a^6)$, which fixes the classical continuum normalization \eqref{eq:lw_norm}.
+
+\begin{lemma}[Tree-level on-shell $O(a^2)$ manifold in $d \ge 3$ \cite{LuscherWeisz1985CMP}]
+\label{lem:onshell}
+Let $d \ge 3$, let $G \subset \U(N)$ be a compact matrix Lie group with \emph{positive-dimensional} Lie algebra $\mathfrak{g}$ ($\dim\mathfrak{g} > 0$, excluding discrete groups where $\mathfrak{g} = \{0\}$), and assume the continuum normalization \eqref{eq:lw_norm}. Then the six-link action \eqref{eq:sixlink_action} eliminates all $O(a^2)$ errors in the tree-level on-shell gluon dispersion relation ($k^2 = 0$, $k\cdot e = 0$) if and only if $c_1 - c_2 - c_3 = -\frac{1}{12}$. When $\mathfrak{g}$ is Abelian and $\dim\mathfrak{g} > 0$ (in particular for $G = \U(1)$), every such $(c_0, c_1, c_2, c_3)$ is tree-level on-shell $O(a^2)$-improved (including $(c_0, c_1, c_2, c_3) = (\frac{1}{3}, 0, \frac{1}{12}, 0)$ in $d = 4$). Whenever the Lie algebra $\mathfrak{g}$ is \emph{non-Abelian} (ruling out discrete groups and disconnected groups with Abelian Lie algebra such as $\mathrm{O}(2)$), requiring further that the $O(a^2)$ interaction defect on smooth continuum connections is proportional to the on-shell vanishing equation-of-motion operator $\mathcal{O}_3 = \sum_\nu \Tr\bigl((\sum_\mu D_\mu F_{\mu\nu})^2\bigr)$ (removable by a field redefinition) uniquely fixes $c_2 = 0$, yielding the one-parameter non-Abelian family \eqref{eq:lw_onshell}:
+\[
+  c_0(x) = \frac{5}{3} - 8(d-1) x, \qquad c_1(x) = x - \frac{1}{12}, \qquad c_2 = 0, \qquad c_3(x) = x.
+\]
+\end{lemma}
+
+\begin{proof}
+By the L\"uscher--Weisz dimension-6 gauge-invariant operator classification \cite[Sec.~2]{LuscherWeisz1985CMP}, on any smooth continuum connection $A_\mu \in \mathfrak{g}$ the $O(a^2)$ defect of \eqref{eq:sixlink_action} lies in the span of the three dimension-6 operators $\mathcal{O}_1 = \sum_{\mu,\nu} \Tr((D_\mu F_{\mu\nu})^2)$, $\mathcal{O}_2 = \sum_{\mu,\nu,\rho} \Tr((D_\mu F_{\nu\rho})^2)$, and the on-shell EOM operator $\mathcal{O}_3 = \sum_{\mu,\nu,\rho} \Tr(D_\mu F_{\mu\rho}\, D_\nu F_{\nu\rho})$. With the declared convention $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu + [A_\mu, A_\nu]$ ($A_\mu^\dagger = -A_\mu$), integration by parts and the non-Abelian Bianchi identity $D_\mu F_{\nu\rho} + D_\nu F_{\rho\mu} + D_\rho F_{\mu\nu} = 0$ reduce $\mathcal{O}_2$ modulo total derivatives to
+\[
+  \mathcal{O}_2 \;\equiv\; 2\mathcal{O}_3 - 4\sum_{\mu,\nu,\rho} \Tr(F_{\mu\nu} F_{\nu\rho} F_{\rho\mu})
+\]
+(checked explicitly on the isotropic constant $\SU(2)$ background $A_j = i\sigma_j$ ($j = 1, 2, 3$), where $\mathcal{O}_2 = -384$, $\mathcal{O}_3 = -384$, and $\sum\Tr(F_{\mu\nu} F_{\nu\rho} F_{\rho\mu}) = -96$, giving $2(-384) - 4(-96) = -384$, in Layer~2, \path{certs/exact_q_cert.json}). Moreover, because every loop in $\mathcal{S}_0, \dots, \mathcal{S}_3$ spans at most three coordinate axes, the dimension-6 expansion of each loop family in \cite[Sec.~2, Eqs.~(2.18)--(2.23)]{LuscherWeisz1985CMP} depends only on $3$-axis loop geometry, with the $d - 3$ orthogonal directions contributing only an overall shift to the normalization \eqref{eq:lw_norm}; thus sufficiency of $c_1 - c_2 - c_3 = -\frac{1}{12}$ (for $\mathcal{O}_1 = 0$) and $c_2 = 0$ (for the cubic invariant to vanish) holds identically in every dimension $d \ge 3$.
+
+For necessity of $c_1 - c_2 - c_3 = -\frac{1}{12}$, evaluating the quadratic expansion on a transverse null plane wave $A_\mu(y) = e_\mu e^{i t k\cdot y}$ with $k = (i, 1, 0, \dots, 0)$ and $e = (0, 0, 1, 0, \dots, 0)$ ($k^2 = 0$, $k\cdot e = 0$) gives vanishing $O(t^2)$ coefficients for all four loop families and exact $O(t^4)$ coefficients $-\frac{1}{6}$ for $S_0$, $-\frac{10}{3}$ for $S_1$, $\frac{2(5-d)}{3}$ for $S_2$, and $\frac{14 - 4d}{3}$ for $S_3$. Substituting \eqref{eq:lw_norm} ($c_0 = 1 - 8 c_1 - 4(d-2) c_2 - 8(d-2) c_3$) reduces the total $O(t^4)$ dispersion shift identically in every $d \ge 3$ to
+\[
+  -\frac{1}{6} c_0 - \frac{10}{3} c_1 + \frac{2(5-d)}{3} c_2 + \frac{14 - 4d}{3} c_3
+  \;=\; -2\Bigl(c_1 - c_2 - c_3 + \frac{1}{12}\Bigr) \;=\; 0,
+\]
+i.e.\ $c_1 - c_2 - c_3 = -\frac{1}{12}$ (verified symbolically for all four loop families $S_0, S_1, S_2, S_3$ in Layer~2, \path{src/verify_exact_q.py}, for $d = 3, 4, 5$).
+
+For necessity of $c_2 = 0$ when $\mathfrak{g}$ is non-Abelian, recall that every compact non-Abelian Lie algebra $\mathfrak{g}$ contains a Lie subalgebra isomorphic to $\mathfrak{su}(2)$. Because $G \subset \U(N)$ acts faithfully by unitary matrices, restricting this representation $\rho$ to the embedded $\mathfrak{su}(2)$ subalgebra has nonzero Dynkin index $T(\rho) > 0$ ($\Tr_\rho(X Y) = 2 T(\rho)\,\Tr_{\mathrm{fund}}(X Y)$ for $X, Y \in \mathfrak{su}(2)$). On any constant $\mathfrak{su}(2)$ connection $U_\mu = \exp(t A_\mu)$, by the Baker--Campbell--Hausdorff formula every closed loop holonomy takes the form $W(\mathcal{C}) = \exp(t^2 B_2 + t^3 B_3 + t^4 B_4 + O(t^5))$ with $B_k \in \mathfrak{su}(2)$; since $B_2^\dagger = -B_2$ implies $\ReTr_\rho(B_2^3) = 0$, the $O(t^6)$ real trace defect $1 - \frac{1}{N}\ReTr_\rho(W(\mathcal{C}))$ depends on $\rho$ \emph{exclusively} through the normalized quadratic trace $-\frac{1}{2N}\Tr_\rho(B_2 B_4 + B_4 B_2 + B_3^2)$, carrying the exact factor $\frac{4 T(\rho)}{N}$ relative to the fundamental spin-$\frac{1}{2}$ representation ($N = 2$). Defining the normalized EOM invariant $E_{\mathrm{EOM}}^\rho := \frac{1}{N}\sum_\nu \Tr_\rho(J_\nu^\dagger J_\nu)$ with $J_\nu := \sum_\mu [A_\mu, [A_\mu, A_\nu]]$ (which reduces identically to $\frac{1}{2}\sum_\nu \Tr(J_\nu^\dagger J_\nu)$ on the fundamental $N = 2$ representation of $\SU(2)$), $E_{\mathrm{EOM}}^\rho$ acquires the exact same factor $\frac{4 T(\rho)}{N}$, so the ratio $s_6^\rho / E_{\mathrm{EOM}}^\rho$ is strictly independent of $\rho$ and it suffices to test constant $\SU(2)$ backgrounds $U_\mu = \exp(i t v_\mu \cdot \vec\sigma)$ supported in the first three axes ($v_\alpha = 0$ for $\alpha \ge 3$). On any such background, a plaquette in plane $(\mu, \nu)$ is nontrivial only if $\mu, \nu \in \{0, 1, 2\}$, while each nontrivial plaquette is shared by $d - 3$ trivial orthogonal directions $\alpha \ge 3$ (each contributing $4$ parallelograms and $8$ chairs with holonomy $P_{\mu\nu}$, canceling the $-4(d-3) c_2 - 8(d-3) c_3$ shift in $c_0$ identically). Thus the $O(t^6)$ coefficient of any normalized action \eqref{eq:lw_norm} on such backgrounds is independent of $d \ge 3$. Writing any normalized dispersion-improved action as an affine combination of the Symanzik point $(\frac{5}{3}, -\frac{1}{12}, 0, 0)$, the normalized $c_1 = 0$ plaquette--chair action $(1 - \frac{8(d-2)}{12}, 0, 0, \frac{1}{12})$, and the normalized $c_1 = 0$ plaquette--parallelogram action $(1 - \frac{4(d-2)}{12}, 0, \frac{1}{12}, 0)$ (the last entering with weight $12 c_2$), computing $E_{\mathrm{EOM}} := E_{\mathrm{EOM}}^{\mathrm{fund}} = \frac{1}{2}\sum_\nu \Tr(J_\nu^\dagger J_\nu)$ directly from the $\SU(2)$ commutators on three backgrounds (i) $v = (e_1, e_2, 0, \dots)$ ($E_{\mathrm{EOM}} = 32$), (ii) $v = (e_1, e_2, e_3, 0, \dots)$ ($E_{\mathrm{EOM}} = 192$), and (iii) $v = (2e_1, e_2, e_3, 0, \dots)$ ($E_{\mathrm{EOM}} = 1056$) in Layer~2 (\path{certs/exact_q_cert.json}) confirms that Symanzik gives $O(t^6)$ coefficient $0$ on all three backgrounds, plaquette--chair gives $-\frac{1}{24} E_{\mathrm{EOM}}$ identically on all three, whereas plaquette--parallelogram gives mutually unequal ratios $-\frac{1}{24}$, $-\frac{1}{36}$, and $-\frac{25}{792}$ to $E_{\mathrm{EOM}}$. Together with the general-$d$ tree-level on-shell sufficiency analysis of \cite[Sec.~2]{LuscherWeisz1985CMP}, this uniquely selects $c_2 = 0$ and \eqref{eq:lw_onshell}.
+\end{proof}
+
+\section{Exact Classical Vacuum Positivity of the L\"uscher--Weisz Family}
+\label{sec:classical}
+
+We now completely resolve the longstanding classical positivity question of L\"uscher and Weisz \cite{LuscherWeisz1985CMP} across all dimensions $d \ge 3$ and all compact matrix Lie groups $G \subset \U(N)$.
+
+\begin{theorem}[Exact classical vacuum positivity and $\Z_2$-crystal bifurcation]
+\label{thm:classical}
+Let $d \ge 3$, $L \ge 2$, $G \subset \U(N)$ ($N \ge 1$) be any compact matrix Lie group, and let $S_{\LW}(U; x)$ denote the tree-level on-shell $O(a^2)$-improved L\"uscher--Weisz action \eqref{eq:sixlink_action}--\eqref{eq:lw_onshell}. Set $m := d - 1$ and $x_+(d) := \frac{5}{24(d-1)}$ (so $x_+(3) = \frac{5}{48}$ and $x_+(4) = \frac{5}{72}$). For each edge $e \in \mathcal{E}$ and planar pair $k \in \{1, \dots, m\}$, define
+\[
+  w_{e,a} := Q_{e,a} - \id_N, \qquad
+  v_{e,k} := w_{e, 2k-1} + w_{e, 2k}, \qquad
+  d_{e,k} := w_{e, 2k-1} - w_{e, 2k} = Q_{e, 2k-1} - Q_{e, 2k}.
+\]
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Exact negative-half-line SOS identity ($x \le 0$):} For every $x \in \R$ and every $U \in G^{\mathcal{E}}$,
+  \begin{equation}
+    \label{eq:sos_neg}
+    S_{\LW}(U; x) \;=\; S_0[U] \;+\; \frac{1}{24 N}\sum_{e \in \mathcal{E}}\sum_{k=1}^{m}\|v_{e,k}\|_{\HS}^2 \;-\; \frac{x}{2 N}\sum_{e \in \mathcal{E}}\Bigl\|\sum_{k=1}^{m} v_{e,k}\Bigr\|_{\HS}^2.
+  \end{equation}
+  In particular, for every $x \in (-\infty, 0]$ and every $U \in G^{\mathcal{E}}$, $S_{\LW}(U; x) \ge S_0[U] \ge 0$, with $S_{\LW}(U; x) = 0$ if and only if $P_p = \id_N$ for all plaquettes $p$.
+
+  \item[\textup{(b)}] \textbf{Exact positive-interval SOS identity ($0 \le x \le x_+(d)$):} For every $x \in \R$ and every $U \in G^{\mathcal{E}}$,
+  \begin{equation}
+    \label{eq:sos_pos}
+    \begin{aligned}
+      S_{\LW}(U; x) \;=\; \frac{1}{N}\sum_{e \in \mathcal{E}}\biggl[
+        &\frac{1}{16}\sum_{k=1}^{m}\|d_{e,k}\|_{\HS}^2
+        + \frac{x}{2}\sum_{1 \le j < k \le m}\|v_{e,j} - v_{e,k}\|_{\HS}^2 \\
+        &+ \frac{m}{2}\bigl(x_+(d) - x\bigr)\sum_{k=1}^{m}\|v_{e,k}\|_{\HS}^2
+      \biggr].
+    \end{aligned}
+  \end{equation}
+  Consequently, $S_{\LW}(U; x) \ge 0$ for all $x \in (-\infty, x_+(d)]$, and for every $x < x_+(d)$ the minimizing set is precisely the flat-connection sector $\{U \in G^{\mathcal{E}} : P_p(U) = \id_N\ \forall p\}$ ($S_{\LW}(U; x) = 0 \iff P_p \equiv \id_N$).
+
+  \item[\textup{(c)}] \textbf{Exact necessity and $\Z_2$-involution crystal collapse ($x > x_+(d)$):} Suppose $L \ge 2$ is even and $G$ contains a nontrivial involution $J \in G$ ($J^2 = \id_N$, $J \ne \id_N$; true for $\U(1)$ with $J = -1$, for $\SU(N)$ and $\SO(N)$ with $N \ge 2$ via $J = \mathrm{diag}(-1, -1, 1, \dots, 1)$, and for $\Sp(n)$ with $J = -\id_{2n}$). Define the periodic all-$\pi$-flux involution crystal
+  \begin{equation}
+    \label{eq:pi_crystal}
+    U^{(\pi)}_\mu(y) \;:=\; J^{\sum_{\alpha < \mu} y_\alpha} \in G \qquad (y \in T_L^d).
+  \end{equation}
+  Then every plaquette equals $J$, every $1\times 2$ rectangle and every 6-link chair equals $J^2 = \id_N$, and
+  \begin{equation}
+    \label{eq:pi_crystal_action}
+    \begin{aligned}
+      S_{\LW}\bigl(U^{(\pi)}; x\bigr)
+      &\;=\; |\Lambda|\binom{d}{2}\, c_0(x)\,\Bigl(1 - \frac{1}{N}\ReTr\, J\Bigr) \\
+      &\;=\; 8(d-1)|\Lambda|\binom{d}{2}\bigl(x_+(d) - x\bigr)\Bigl(1 - \frac{1}{N}\ReTr\, J\Bigr).
+    \end{aligned}
+  \end{equation}
+  Hence $S_{\LW}(U^{(\pi)}; x) < 0$ for every $x > x_+(d)$, so $S_{\LW}(\cdot; x) \ge 0$ on $G^{\mathcal{E}}$ holds \emph{if and only if} $x \in (-\infty, x_+(d)]$.
+
+  \item[\textup{(d)}] \textbf{Exact zero-action bifurcation locus at $x = x_+(d)$:} At the threshold $x = x_+(d)$ in $d \ge 3$, $S_{\LW}(U; x_+(d)) = 0$ if and only if every plaquette $P_p$ is an involution ($P_p^2 = \id_N$) and all $2(d-1)$ plaquettes sharing each edge $e$ coincide ($Q_{e,1} = \dots = Q_{e,2m}$); in particular, all plaquettes belong to a single conjugacy class of involutions in $G$, and on even tori $T_L^d$ with a nontrivial involution $J \in G$ the minimizing set bifurcates from the flat-connection sector to include $U^{(\pi)}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At a fixed edge $e \in \mathcal{E}$, write $w_a := w_{e,a}$ ($a = 1, \dots, 2m$). Since $S_1[U] + S_3[U]$ sums $\|w_a - w_b\|_{\HS}^2 / (2N)$ over all $\binom{2m}{2}$ unordered pairs $1 \le a < b \le 2m$, the exact matrix variance identity gives
+\begin{equation}
+  \label{eq:all_pairs}
+  \sum_{1 \le a < b \le 2m} \|w_a - w_b\|_{\HS}^2
+  \;=\; 2m \sum_{a=1}^{2m} \|w_a\|_{\HS}^2 \;-\; \Bigl\|\sum_{a=1}^{2m} w_a\Bigr\|_{\HS}^2.
+\end{equation}
+Similarly, applying the parallelogram law $2(\|w_{2k-1}\|_{\HS}^2 + \|w_{2k}\|_{\HS}^2) = \|v_k\|_{\HS}^2 + \|d_k\|_{\HS}^2$ to each planar pair $k = 1, \dots, m$ yields
+\begin{equation}
+  \label{eq:rect_parall}
+  \sum_{k=1}^{m} \|d_k\|_{\HS}^2 \;=\; 2\sum_{a=1}^{2m} \|w_a\|_{\HS}^2 \;-\; \sum_{k=1}^{m} \|v_k\|_{\HS}^2.
+\end{equation}
+By \eqref{eq:S0_edge}--\eqref{eq:S3_edge} and \eqref{eq:lw_onshell}, the edge-$e$ contribution to $N\cdot S_{\LW}(U; x)$ is
+\begin{align*}
+  N\, s_e(x)
+  &= \frac{1}{8}\Bigl(\frac{5}{3} - 8m x\Bigr)\sum_{a=1}^{2m}\|w_a\|_{\HS}^2
+     + \frac{1}{2}\Bigl(x - \frac{1}{12}\Bigr)\sum_{k=1}^{m}\|d_k\|_{\HS}^2
+     + \frac{x}{2}\sum_{\text{diff plane } a<b}\|w_a - w_b\|_{\HS}^2 \\
+  &= \frac{5}{24}\sum_{a=1}^{2m}\|w_a\|_{\HS}^2 - \frac{1}{24}\sum_{k=1}^{m}\|d_k\|_{\HS}^2
+     + \frac{x}{2}\Bigl(\sum_{1 \le a < b \le 2m}\|w_a - w_b\|_{\HS}^2 - 2m\sum_{a=1}^{2m}\|w_a\|_{\HS}^2\Bigr).
+\end{align*}
+Substituting \eqref{eq:all_pairs} and \eqref{eq:rect_parall} immediately yields
+\[
+  N\, s_e(x) = \frac{1}{8}\sum_{a=1}^{2m}\|w_a\|_{\HS}^2 + \frac{1}{24}\sum_{k=1}^{m}\|v_k\|_{\HS}^2 - \frac{x}{2}\Bigl\|\sum_{k=1}^{m} v_k\Bigr\|_{\HS}^2.
+\]
+Summing over $e \in \mathcal{E}$ proves \eqref{eq:sos_neg} and hence part (a).
+
+For part (b), apply the parallelogram law again to the first term,
+$\frac{1}{8}\sum_{a=1}^{2m}\|w_a\|_{\HS}^2 = \frac{1}{16}\sum_{k=1}^{m}\|d_k\|_{\HS}^2 + \frac{1}{16}\sum_{k=1}^{m}\|v_k\|_{\HS}^2$,
+noting $\frac{1}{16} + \frac{1}{24} = \frac{5}{48}$, and apply the exact $m$-vector Lagrange identity
+\[
+  \Bigl\|\sum_{k=1}^{m} v_k\Bigr\|_{\HS}^2
+  \;=\; m\sum_{k=1}^{m}\|v_k\|_{\HS}^2 \;-\; \sum_{1 \le j < k \le m}\|v_j - v_k\|_{\HS}^2.
+\]
+Substituting both into $N\, s_e(x)$ produces
+\[
+  N\, s_e(x) = \frac{1}{16}\sum_{k=1}^{m}\|d_k\|_{\HS}^2 + \frac{x}{2}\sum_{1 \le j < k \le m}\|v_j - v_k\|_{\HS}^2
+               + \Bigl(\frac{5}{48} - \frac{m x}{2}\Bigr)\sum_{k=1}^{m}\|v_k\|_{\HS}^2,
+\]
+and $\frac{5}{48} - \frac{m x}{2} = \frac{m}{2}\bigl(\frac{5}{24m} - x\bigr) = \frac{m}{2}(x_+(d) - x)$, proving \eqref{eq:sos_pos}. For $0 \le x < x_+(d)$, $S_{\LW}(U; x) = 0$ forces $d_{e,k} = 0$ and $v_{e,k} = 0$ for all $e, k$, hence $w_{e, 2k-1} = w_{e, 2k} = 0$, i.e.\ $Q_{e,a} = \id_N$ everywhere.
+
+For part (c), since $L$ is even and $J^2 = \id_N$, $U^{(\pi)}_\mu(y)$ in \eqref{eq:pi_crystal} is strictly $L$-periodic on $T_L^d$. For any $\mu < \nu$ and any $y \in T_L^d$, the commuting links give
+\[
+  P_{\mu\nu}(y) = J^{\sum_{\alpha<\mu} y_\alpha}\, J^{\sum_{\alpha<\nu} y_\alpha + 1}\, J^{-\sum_{\alpha<\mu} y_\alpha}\, J^{-\sum_{\alpha<\nu} y_\alpha} = J.
+\]
+Because $J^\dagger = J$ and $J^2 = \id_N$, every $Q_{e,a} = J$, so $Q_{e,a} Q_{e,b}^\dagger = J^2 = \id_N$, giving $S_1[U^{(\pi)}] = S_3[U^{(\pi)}] = 0$ and \eqref{eq:pi_crystal_action}. Since $J \ne \id_N$ is unitary, $1 - \frac{1}{N}\ReTr J = \frac{1}{2N}\|J - \id_N\|_{\HS}^2 > 0$, so $S_{\LW}(U^{(\pi)}; x) < 0$ for every $x > x_+(d)$.
+
+For part (d), at $x = x_+(d) > 0$, \eqref{eq:sos_pos} vanishes if and only if $d_{e,k} = 0$ and $v_{e,j} = v_{e,k}$ for all $e, j, k$, which means all $2m$ plaquettes $Q_{e,a}$ sharing each edge $e$ equal a single matrix $Q_e$. Because $d \ge 3$, for any vertex $y$ and any pair of distinct directions $\mu \ne \nu$, pick a third orthogonal direction $\rho \notin \{\mu, \nu\}$ at $y$. Equating the plaquettes based at $y$ that share each of the three edges $(y, \hat\mu)$, $(y, \hat\rho)$, and $(y, \hat\nu)$ yields the exact three-step cycle
+\[
+  P_{\mu\nu}(y) \;=\; P_{\mu\rho}(y) \;=\; P_{\rho\mu}(y)^\dagger \;=\; P_{\rho\nu}(y)^\dagger \;=\; P_{\nu\rho}(y) \;=\; P_{\nu\mu}(y) \;=\; P_{\mu\nu}(y)^\dagger,
+\]
+where we used $P_{\alpha\beta}(y) = Q_{(y,\hat\alpha), +\beta}$ and $P_{\alpha\beta}(y) = P_{\beta\alpha}(y)^\dagger$. Hence $P_{\mu\nu}(y) = P_{\mu\nu}(y)^\dagger$, i.e.\ $P_{\mu\nu}(y)^2 = \id_N$. Finally, across any plaquette $P_{\mu\nu}(y)$, the top edge $e' = (y+\hat\nu, \hat\mu)$ satisfies $Q_{e'} = Q_{e', -\nu} = U_\nu(y)^\dagger P_{\mu\nu}(y)^\dagger U_\nu(y) = U_\nu(y)^\dagger Q_{(y,\hat\mu)} U_\nu(y)$, so stepping across the connected lattice conjugates all plaquettes into a single conjugacy class of involutions in $G$. Conversely, if $Q_{e,1} = \dots = Q_{e,2m}$ everywhere, \eqref{eq:sos_pos} vanishes identically at $x = x_+(d)$.
+\end{proof}
+
+\begin{proposition}[{Strictly non-perturbative 4D vacuum-collapse window $(\frac{5}{72}, \frac{5}{48})$ and staggered zero modes at $x = \frac{5}{48}$}]
+\label{prop:hessian}
+In $d = 4$, writing $U_\mu(y) = \exp(i A_\mu(y))$ with Hermitian $A_\mu(y)$ normalized per Lie-algebra generator by $\frac{1}{N}\Tr(T^a T^b) = \delta^{ab}$ (equivalently for each decoupled $\U(1)$ color component), the quadratic gluon Hessian $M(k; x)$ of $S_{\LW}(U; x)$ around the flat vacuum $U \equiv \id_N$ is positive-semidefinite on the lattice transverse subspace $\sum_{\nu=0}^{3} \bar d_\nu a_\nu = 0$ (and hence on all of $\C^4$, since $M(k; x) d = 0$ by gauge invariance) for all $k \in [-\pi, \pi]^4$ if and only if $x \le x_{\mathrm{Hess}}(4) := \frac{5}{48}$, with instability threshold attained at the zone corner $k = (\pi, \pi, \pi, \pi)$:
+\[
+  \lambda_{\mathrm{phys}}\bigl((\pi,\pi,\pi,\pi); x\bigr) \;=\; \frac{80}{3} - 256 x \;=\; 256\Bigl(\frac{5}{48} - x\Bigr) \qquad (\text{multiplicity } 3).
+\]
+Moreover:
+\begin{enumerate}
+  \item[\textup{(a)}] On the open interval $x \in \bigl(\frac{5}{72}, \frac{5}{48}\bigr)$ (containing the site-$\RP$ boundary $x = \frac{1}{12}$, where $\lambda_{\mathrm{phys}}((\pi,\pi,\pi,\pi); \frac{1}{12}) = \frac{16}{3} > 0$), $M(k; x)$ is \emph{strictly} positive-definite on the transverse subspace for every $k \in [-\pi, \pi]^4 \setminus \{0\}$, so the flat vacuum enjoys strict \emph{nonzero-momentum transverse quadratic stability} (noting that on $T_L^4$, commuting constant connections $U_\mu(y) = e^{i\varepsilon a_\mu T}$ yield flat zero-action modes with nontrivial Polyakov holonomies, so $U \equiv \id_N$ is not an isolated local minimum modulo periodic gauge transformations), yet suffers global non-perturbative instability to the negative-action competitor $U^{(\pi)}$ ($S_{\LW}(U^{(\pi)}; \frac{1}{12}) = -\frac{8}{N}|\Lambda| < 0$ for the rank-two involution $J = \mathrm{diag}(-1,-1,1,\dots,1) \in \SU(N)$ on even $L$).
+  \item[\textup{(b)}] At the degenerate endpoint $x = \frac{5}{48}$ on any even torus $T_L^4$ and any continuous $G \subset \U(N)$ containing a $\U(1)$ subgroup $\{e^{i\theta T}\}$, the $3$ transverse zone-corner zero modes lift to an exact \emph{nonlinear} zero-action staggered family
+  \[
+    U_\mu^{\mathrm{stag}}(y; a) \;:=\; \exp\!\bigl(i(-1)^{y_0 + y_1 + y_2 + y_3} a_\mu T\bigr) \qquad (a = (a_0, a_1, a_2, a_3) \in \R^4),
+  \]
+  which satisfies $S_1[U^{\mathrm{stag}}] = 0$, $S_3[U^{\mathrm{stag}}] = 8 S_0[U^{\mathrm{stag}}]$, and hence $S_{\LW}(U^{\mathrm{stag}}(a); \frac{5}{48}) = 0$ identically for arbitrarily small unequal $a_\mu$ (while $S_{\LW}(U^{\mathrm{stag}}(a); x) < 0$ for $x > \frac{5}{48}$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Expanding the exact edge-SOS identity \eqref{eq:sos_neg} to quadratic order around $U \equiv \id_N$ on a plane wave $A_\mu(y) = a_\mu e^{i k\cdot y}$ with $z_\mu := e^{i k_\mu}$, $d_\mu := z_\mu - 1$, $u_\mu := \sin^2(k_\mu/2) = \frac{1}{4}|d_\mu|^2 \in [0, 1]$, $U := \sum_{\alpha=0}^{d-1} u_\alpha$, and field strength $P_{\mu\nu} := d_\mu a_\nu - d_\nu a_\mu$, the two plaquettes sharing edge $e = (y, \hat\mu)$ in plane $(\mu, \nu)$ have linear parts $w_{e, +\nu} = i P_{\mu\nu}$ and $w_{e, -\nu} = -i z_\nu^{-1} P_{\mu\nu}$. Consequently,
+\[
+  v_{e, \nu} \;=\; w_{e, +\nu} + w_{e, -\nu} \;=\; i\bigl(1 - z_\nu^{-1}\bigr) P_{\mu\nu} \;=\; -i\,\bar d_\nu P_{\mu\nu},
+\]
+so $|v_{e,\nu}|^2 = 4 u_\nu |P_{\mu\nu}|^2$, and summing over $\nu \ne \mu$ yields the lattice co-differential $\sum_{\nu \ne \mu} v_{e,\nu} = i\bigl(4 U a_\mu - d_\mu \sum_\nu \bar d_\nu a_\nu\bigr)$. On the lattice transverse subspace $\sum_\nu \bar d_\nu a_\nu = 0$, we have $\sum_{\mu<\nu} |P_{\mu\nu}|^2 = 4 U \|a\|^2$ and
+\[
+  \sum_{\mu \ne \nu} u_\nu |P_{\mu\nu}|^2
+  \;=\; \sum_{\mu,\nu} u_\nu\bigl(4 u_\mu |a_\nu|^2 + 4 u_\nu |a_\mu|^2 - 2\operatorname{Re}(\bar d_\mu d_\nu \bar a_\nu a_\mu)\bigr)
+  \;=\; 4 U \sum_{\nu=0}^{d-1} u_\nu |a_\nu|^2 + 4\Bigl(\sum_{\alpha=0}^{d-1} u_\alpha^2\Bigr)\|a\|^2,
+\]
+because the cross term factors through $\sum_\mu \bar d_\mu a_\mu = 0$. Substituting these identities into \eqref{eq:sos_neg} gives an exact coordinate-diagonal ambient representation $S_{\LW}^{(2)}(a, k; x) = \frac{1}{2} a^\dagger D(k; x) a$ of the quadratic action density restricted to the transverse subspace $d^\perp$ in every dimension $d \ge 3$:
+\begin{equation}
+  \label{eq:hessian_diag}
+  S_{\LW}^{(2)}(a, k; x) \;=\; \sum_{\nu=0}^{d-1} \Bigl(2 U + \frac{2}{3}\sum_{\alpha=0}^{d-1} u_\alpha^2 + \frac{2}{3} U u_\nu - 8 x U^2\Bigr) |a_\nu|^2
+\end{equation}
+(note that while the diagonal entries $D_{\nu\nu}(k; x)$ are not in general the eigenvalues of the compressed operator $P_{d^\perp} D(k; x) P_{d^\perp}|_{d^\perp}$, their minimum lower-bounds its smallest eigenvalue on $d^\perp$ and coincides with it whenever $D(k; x)$ is scalar on $d^\perp$). At the 4D Brillouin-zone corner $k = (\pi, \pi, \pi, \pi)$ ($u_\alpha = 1$, $U = 4$), \eqref{eq:hessian_diag} is scalar on $d^\perp$ with $S_{\LW}^{(2)} = (\frac{40}{3} - 128 x)\|a\|^2$, so $M((\pi,\pi,\pi,\pi); x)$ has eigenvalues $\{0 \text{ (mult.\ 1)},\; \frac{80}{3} - 256 x \text{ (mult.\ 3)}\}$, proving necessity of $x \le \frac{5}{48}$.
+
+For sufficiency in $d = 4$, since \eqref{eq:hessian_diag} is monotonically non-increasing in $x$, it suffices to check $x = \frac{5}{48}$. Fix any $\nu \in \{0, 1, 2, 3\}$ and set $u := u_\nu \in [0, 1]$ and $S := \sum_{\alpha \ne \nu} u_\alpha \in [0, 3]$, so $U = S + u$. By Cauchy--Schwarz, $\sum_{\alpha \ne \nu} u_\alpha^2 \ge \frac{1}{3} S^2$, hence the $\nu$-th diagonal coefficient in \eqref{eq:hessian_diag} at $x = \frac{5}{48}$ satisfies
+\begin{align*}
+  &2(S + u) + \frac{2}{3}\Bigl(u^2 + \frac{S^2}{3}\Bigr) + \frac{2}{3}(S + u) u - \frac{5}{6}(S + u)^2 \\
+  &\qquad = \frac{1}{18}\bigl(9 u^2 - 18 u S - 11 S^2 + 36 u + 36 S\bigr) \\
+  &\qquad = \frac{1}{54}\Bigl((3 - S)\,9 u(u + 4) + S\,9(1 - u)^2 + 33 S(3 - S)\Bigr) \;\ge\; 0
+\end{align*}
+for all $(u, S) \in [0, 1] \times [0, 3]$ (formally verified over $\Z$ in Lean~4, \path{hessian_4d_global_positivity_sos} in \path{DispersionAndSpectrum.lean}). Therefore $M(k; x) \succeq 0$ for all $k \in [-\pi, \pi]^4$ if and only if $x \le \frac{5}{48}$. Writing $q_\nu(k; x)$ for the $\nu$-th action-density coefficient in \eqref{eq:hessian_diag} (so $D_{\nu\nu}(k; x) = 2 q_\nu(k; x)$), we have $q_\nu(k; x) = q_\nu(k; \frac{5}{48}) + 8(\frac{5}{48} - x) U^2 \ge 8(\frac{5}{48} - x) U^2$, hence every diagonal entry of the doubled Hessian $D(k; x)$ (and therefore $\lambda_{\min}(M(k; x)|_{d^\perp})$) satisfies $D_{\nu\nu}(k; x) \ge 16(\frac{5}{48} - x) U^2 > 0$ for all $x < \frac{5}{48}$ and $k \ne 0$ (with equality attained at the zone corner), proving part~(a). For part~(b), on $U_\mu^{\mathrm{stag}}(y; a) = \exp(i(-1)^{\sum_\alpha y_\alpha} a_\mu T)$, every plaquette in plane $(\mu, \nu)$ has holonomy $\exp(2 i (-1)^{\sum_\alpha y_\alpha}(a_\mu - a_\nu) T)$, every $1\times 2$ rectangle cancels identically to $\id_N$ (so $S_1 = 0$), and the $48$ chairs per site group into $8$ copies of each of the $6$ plaquette holonomies (so $S_3 = 8 S_0$, verified symbolically in Layer~2 and on $T_4^4$ for $\SU(2)$ in Layer~4); at $x = \frac{5}{48}$ ($c_0 = -\frac{5}{6}$, $c_3 = \frac{5}{48}$), $(-\frac{5}{6} + \frac{5}{48}\cdot 8) S_0 = 0$ identically (\path{staggered_zero_action_4d_endpoint} in Lean~4). (In $d = 3$, the same method gives $x_{\mathrm{Hess}}(3) = \frac{5}{36} > x_+(3) = \frac{5}{48}$: setting $S = \sum_{\alpha \ne \nu} u_\alpha \in [0, 2]$ at $x = \frac{5}{36}$ gives $9 q_\nu \ge 2u^2 - 14uS - 7S^2 + 18u + 18S$, which is concave in $S \in [0, 2]$ with non-negative endpoint values $2u^2 + 18u \ge 0$ at $S = 0$ and $2(1 - u)(4 - u) \ge 0$ at $S = 2$ for all $u \in [0, 1]$.)
+\end{proof}
+
+\begin{remark}[Exact sufficient classical stability cones on $c_2 = 0$]
+\label{prop:cone}
+The same edge-local identities \eqref{eq:all_pairs}--\eqref{eq:rect_parall} apply verbatim to any triple $(c_0, c_1, c_3) \in \R^3$ with $c_2 = 0$: writing $S[U] = c_0 S_0 + c_1 S_1 + c_3 S_3$ and $m = d - 1$, the exact edge-$e$ contribution to $N\, S[U]$ takes the two equivalent forms
+\begin{align*}
+  N\, s_e &\;=\; \frac{c_0 + 8 c_1 + 8(d-2) c_3}{16}\sum_{k=1}^{m}\|d_k\|_{\HS}^2
+                + \frac{c_0}{16}\sum_{k=1}^{m}\|v_k\|_{\HS}^2
+                + \frac{c_3}{2}\sum_{1 \le j < k \le m}\|v_j - v_k\|_{\HS}^2 \\
+          &\;=\; \frac{c_0 + 8 c_1 + 8(d-2) c_3}{16}\sum_{k=1}^{m}\|d_k\|_{\HS}^2
+                + \frac{c_0 + 8(d-1) c_3}{16}\sum_{k=1}^{m}\|v_k\|_{\HS}^2
+                - \frac{c_3}{2}\Bigl\|\sum_{k=1}^{m} v_k\Bigr\|_{\HS}^2.
+\end{align*}
+In particular, under the continuum normalization $c_0 + 8 c_1 + 8(d-2) c_3 = 1$:
+\begin{enumerate}
+  \item For $c_3 \ge 0$ (on even $L$ with a nontrivial involution $J \in G$), $S[U] \ge 0$ for all $U \in G^{\mathcal{E}}$ holds \emph{if and only if} $c_0 \ge 0$ (sufficiency from the first display; necessity from $U^{(\pi)}$), with flat-connection minimizer iff $c_0 > 0$.
+  \item For $c_3 \le 0$ (including Symanzik, Iwasaki, DBW2, and the entire negative half-line $x \le 0$), the condition $c_0 + 8(d-1) c_3 = 1 - 8(c_1 - c_3) > 0$, i.e.\ $c_1 - c_3 < \frac{1}{8}$, is \emph{sufficient} for $S[U] \ge 0$ with unique flat-connection minimizer (leaving open the non-normalized or $c_1 - c_3 \ge \frac{1}{8}, c_3 < 0$ region outside this SOS cone).
+\end{enumerate}
+\end{remark}
+
+\section{Exact All-Coupling Site-Reflection Positivity}
+\label{sec:site_rp}
+
+Fix a periodic torus $T_L^d$ ($d \ge 2$, $L \ge 4$ even). To avoid any sign ambiguity between the positive Euclidean action $S[U]$ of Sections~\ref{sec:intro}--\ref{sec:classical} and the Boltzmann weight, define the Boltzmann exponent $\mathcal{H}_{\mathbf{c}}(U) := \sum_{i=0}^{3} c_i \sum_{\mathcal{C}\in\mathcal{S}_i} \ReTr\, W(\mathcal{C})$ and the Gibbs measure (with strictly positive density $e^{\beta \mathcal{H}_{\mathbf{c}}(U)}$)
+\begin{equation}
+  \label{eq:gibbs}
+  d\mu_{\beta, \mathbf{c}}(U) \;=\; \frac{1}{Z_{\beta,\mathbf{c}}} \exp\!\bigl(\beta\,\mathcal{H}_{\mathbf{c}}(U)\bigr) \prod_{e \in \mathcal{E}} dU_e,
+\end{equation}
+where $\beta > 0$ (absorbing $\frac{1}{N}$ into $\beta$ without loss of generality). Let $\Lambda_+ := \{y = (y_0, \vec y) \in T_L^d : 0 \le y_0 \le L/2\}$ and $\Lambda_- := \{y \in T_L^d : L/2 \le y_0 \le L\}$ (with $y_0 \equiv L \equiv 0 \pmod L$), meeting along the two site hyperplanes $\Pi_0 = \{y_0 = 0\}$ and $\Pi_{L/2} = \{y_0 = L/2\}$. The site-reflection map $\theta_0: T_L^d \to T_L^d$ sends $(y_0, \vec y) \mapsto (-y_0 \bmod L, \vec y)$, acts on link variables by
+\[
+  (\theta_0 U)_j(y_0, \vec y) := U_j(-y_0, \vec y) \quad (j \ge 1), \qquad
+  (\theta_0 U)_0(y_0, \vec y) := U_0(-y_0 - 1, \vec y)^\dagger,
+\]
+and induces the antilinear involution $(\Theta_0 F)(U) := \overline{F(\theta_0 U)}$ mapping observables supported on $\Lambda_+$ to observables supported on $\Lambda_-$. We say that $d\mu_{\beta,\mathbf{c}}$ satisfies \emph{site-reflection positivity} ($\Theta_0$-$\RP$) if $\langle F\,\Theta_0 F\rangle_{\beta,\mathbf{c}} \ge 0$ for every continuous gauge-invariant observable $F$ supported on links in $\Lambda_+$ (in fact, Theorem~\ref{thm:site_rp} shows that for $c_1 \ge 0$ this inequality holds for \emph{all} continuous observables supported on $\Lambda_+$, whether gauge-invariant or not).
+
+\begin{lemma}[Temporal span of six-link loops]
+\label{lem:span}
+On $T_L^d$ ($d \ge 2$, $L \ge 4$ even), define the temporal span of a closed lattice walk $\mathcal{C} = (\mu_1, s_1; \dots; \mu_\ell, s_\ell)$ via the partial sums $t_r := \sum_{q=1}^r s_q \mathbf{1}_{\mu_q = 0}$ of its lifted walk on $\Z^d$ as $\operatorname{span}_0(\mathcal{C}) := \max_{0 \le r \le \ell} t_r - \min_{0 \le r \le \ell} t_r$. Every $1\times 1$ plaquette ($\mathcal{S}_0$), every 6-link 3D parallelogram ($\mathcal{S}_2$), and every 6-link chair ($\mathcal{S}_3$) has $\operatorname{span}_0(\mathcal{C}) \le 1$, and therefore lies wholly inside either $\Lambda_+$ or $\Lambda_-$. Among all loops in $\bigcup_{i=0}^3 \mathcal{S}_i$, \emph{only} the temporal $1\times 2$ rectangles (long axis $\hat 0$, $\operatorname{span}_0 = 2$) cross $\Pi_0 \cup \Pi_{L/2}$ into both half-spaces, and each such rectangle decomposes symmetrically as
+\begin{equation}
+  \label{eq:rect_real_decomp}
+  \ReTr\, W(R) \;=\; \ReTr\bigl(H_+\,\theta_0(H_+)^\dagger\bigr)
+  \;=\; \frac{1}{2}\sum_{a,b=1}^{N}\Bigl((H_+)_{ab}\,\Theta_0\bigl((H_+)_{ab}\bigr) + \overline{(H_+)_{ab}}\,\Theta_0\bigl(\overline{(H_+)_{ab}}\bigr)\Bigr),
+\end{equation}
+where $H_+ = U_0(0, \vec x)\, U_j(1, \vec x)\, U_0(0, \vec x+\hat j)^\dagger$ (at $\Pi_0$, and analogously at $\Pi_{L/2}$) is the positive-time three-link staple supported in $\Lambda_+$.
+\end{lemma}
+
+\begin{proof}
+A $1\times 1$ plaquette has at most one step in $+\hat 0$ and one in $-\hat 0$, so its temporal span is $\le 1$. A 3D parallelogram traverses three distinct orthogonal axes once positively and once negatively, so at most one axis is $\hat 0$, giving temporal span $\le 1$. A 6-link chair glues two orthogonal plaquettes $(\mu, \nu)$ and $(\mu, \rho)$ along their shared edge $\mu$ with $\mu, \nu, \rho$ pairwise distinct: whether $\hat 0$ equals $\mu$, $\nu$, $\rho$, or none of them, the loop takes at most one $+\hat 0$ step and one $-\hat 0$ step before returning, so its temporal span is $\le 1$ (verified exhaustively in Lean~4, \path{LoopGeometry.lean}). Only a $1\times 2$ rectangle with long axis $\hat 0$ takes two consecutive $+\hat 0$ steps, spanning $y_0 \in \{-1, 0, 1\}$ (or $\{L/2-1, L/2, L/2+1\}$); its holonomy is $H_+ (\theta_0 H_+)^\dagger$, and taking the real part of $\Tr(H_+ (\theta_0 H_+)^\dagger) = \sum_{a,b} (H_+)_{ab}\overline{(\theta_0 H_+)_{ab}}$ gives \eqref{eq:rect_real_decomp}.
+\end{proof}
+
+\begin{lemma}[Strict variance monotonicity for irreducible characters]
+\label{lem:var_mono}
+Let $G \subset \U(N)$ be a compact closed subgroup whose defining representation on $\C^N$ is nontrivial and irreducible (in particular $\U(1)$, $\SU(N)$ for $N \ge 2$, $\SO(N)$ for $N \ge 3$, and $\Sp(n)$ for $n \ge 1$; note $\SO(2) \cong \U(1)$ is already covered by $\U(1)$). Define
+\[
+  m_G(\gamma) \;:=\; \frac{\int_G \ReTr(U)\, e^{\gamma \ReTr(U)}\, dU}{\int_G e^{\gamma \ReTr(U)}\, dU} \qquad (\gamma \in \R).
+\]
+Then $m_G(0) = 0$, $m_G'(\gamma) = \Var_{\mu_\gamma}(\ReTr U) > 0$ for all $\gamma \in \R$, and $|m_G(\gamma)| < N$ strictly for every $\gamma \in \R$. In particular, $m_G(\gamma)$ has the exact strict sign of $\gamma$ for all $\gamma \ne 0$.
+\end{lemma}
+
+\begin{proof}
+By Schur orthogonality of the nontrivial irreducible character $\chi(U) = \Tr U$ against the trivial character $1$, $\int_G \chi(U)\,dU = 0$, so $\int_G \ReTr(U)\,dU = 0$ and $m_G(0) = 0$. Differentiating under the compact integral gives $m_G'(\gamma) = \Var_{\mu_\gamma}(\ReTr U) \ge 0$. Since $\ReTr(\id_N) = N > 0$ whereas $\int_G \ReTr(U)\,dU = 0$, $\ReTr(U)$ is non-constant on $\operatorname{supp}(\mu_\gamma) = G$ (as $e^{\gamma \ReTr(U)} > 0$ everywhere), so $\Var_{\mu_\gamma}(\ReTr U) > 0$ for all $\gamma \in \R$. Finally, since $|\ReTr(U)| \le N$ for all $U \in G$ and $\ReTr(U)$ cannot be identically $+N$ or $-N$ on $\operatorname{supp}(\mu_\gamma) = G$ (covering discrete groups such as $G = \{\pm 1\}$ as well as connected Lie groups), we have $|m_G(\gamma)| < N$ strictly for all $\gamma \in \R$.
+\end{proof}
+
+\begin{theorem}[All-coupling site-reflection positivity classification]
+\label{thm:site_rp}
+Let $d \ge 2$, $L \ge 4$ be even, $\beta > 0$, and $G \subset \U(N)$ satisfy the hypothesis of Lemma~\ref{lem:var_mono}. For the full four-parameter six-link action \eqref{eq:gibbs} with $(c_0, c_1, c_2, c_3) \in \R^4$:
+\begin{enumerate}
+  \item[\textup{(a)}] If $c_1 \ge 0$ (with $c_0, c_2, c_3 \in \R$ completely arbitrary), then $\langle F\,\Theta_0 F\rangle_{\beta,\mathbf{c}} \ge 0$ holds for \emph{every} continuous observable $F$ supported on links in $\Lambda_+$ (in particular, $d\mu_{\beta,\mathbf{c}}$ satisfies $\Theta_0$-$\RP$).
+  \item[\textup{(b)}] If $c_1 < 0$ (with $c_0, c_2, c_3 \in \R$ completely arbitrary), then there exists a smooth gauge-invariant observable $F$ supported on $\Lambda_+$ such that $\langle F\,\Theta_0 F\rangle_{\beta,\mathbf{c}} < 0$.
+\end{enumerate}
+In particular, $d\mu_{\beta, \mathbf{c}}$ satisfies $\Theta_0$-$\RP$ at coupling $\beta > 0$ \emph{if and only if} $c_1 \ge 0$.
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a) ($c_1 \ge 0$):} By Lemma~\ref{lem:span}, the total Boltzmann exponent $\beta\,\mathcal{H}_{\mathbf{c}}(U)$ splits as
+\[
+  \beta\,\mathcal{H}_{\mathbf{c}}(U) \;=\; \mathcal{H}_+ + \Theta_0(\mathcal{H}_+) + \frac{\beta c_1}{2}\sum_{R \text{ crossing}} \sum_{a,b=1}^{N}\Bigl((H_{+,R})_{ab}\,\Theta_0\bigl((H_{+,R})_{ab}\bigr) + \overline{(H_{+,R})_{ab}}\,\Theta_0\bigl(\overline{(H_{+,R})_{ab}}\bigr)\Bigr),
+\]
+where $\mathcal{H}_+$ depends only on links in $\Lambda_+$ (with loops lying wholly inside $\Pi_0 \cup \Pi_{L/2}$ split symmetrically as $\frac{1}{2} \mathcal{H}_{\Pi} + \frac{1}{2}\Theta_0(\mathcal{H}_{\Pi})$). Expanding the crossing exponential as a convergent Taylor series with non-negative coefficients $(\frac{\beta c_1}{2})^n / n! \ge 0$, every term is a finite sum $\sum_\alpha A_\alpha \Theta_0(A_\alpha)$ with $A_\alpha$ supported on $\Lambda_+$. Separating the reflection-fixed boundary links $U_\Pi$ lying inside $\Pi_0 \cup \Pi_{L/2}$ from the strictly interior half-space links $U_+^\circ$ on $\Lambda_+^\circ := \mathcal{E}(\Lambda_+) \setminus \mathcal{E}(\Pi_0 \cup \Pi_{L/2})$ (whose mirror links $U_-^\circ = \theta_0(U_+^\circ)$ are independent Haar variables) and conditioning on $U_\Pi$ first yields
+\[
+  \langle F\,\Theta_0 F\rangle_{\beta,\mathbf{c}}
+  \;=\; Z_{\beta,\mathbf{c}}^{-1}\sum_\alpha \int dU_\Pi \left|\int F(U_+^\circ, U_\Pi)\, e^{\mathcal{H}_+(U_+^\circ, U_\Pi)}\, A_\alpha(U_+^\circ, U_\Pi)\, dU_+^\circ\right|^2 \;\ge\; 0
+\]
+for every continuous (not necessarily gauge-invariant) observable $F$ supported on $\Lambda_+$.
+
+\emph{Part (b) ($c_1 < 0$ at every $\beta > 0$ and every even $L \ge 4$):} Fix two distinct spatial sites $\vec x_* \ne \vec x_0$ on the spatial slice $(\Z/L\Z)^{d-1}$ (which exist since $d \ge 2$ and $L \ge 4$). Choose the \emph{temporal} link $e_+ := ((0, \vec x_*), \hat 0)$ in $\Lambda_+$ (connecting $(0, \vec x_*)$ to $(1, \vec x_*)$), whose site-reflection mirror is $e_- := ((L-1, \vec x_*), \hat 0)$ in $\Lambda_-$ with $(\theta_0 U)_0(0, \vec x_*) = U_0(L-1, \vec x_*)^\dagger$. Set $V_+ := U_0(0, \vec x_*)$ and $V_- := U_0(L-1, \vec x_*)^\dagger$, so $\theta_0(V_+) = V_-$.
+
+Let $\mathcal{E}_{\mathrm{flat}}^+ := \mathcal{E}(\Lambda_+) \setminus \{e_+\}$. Choose a spanning tree $\mathcal{T}_+ \subset \mathcal{E}_{\mathrm{flat}}^+$ of $\Lambda_+$ consisting of one spanning tree of each spatial slice $y_0 \in \{0, 1, \dots, L/2\}$ (using the same spatial tree on $\Pi_0$ and $\Pi_{L/2}$) together with the single vertical spine $\{((t, \vec x_0), \hat 0) : 0 \le t \le L/2 - 1\}$ at $\vec x_0 \ne \vec x_*$. Note that $\mathcal{T}_+ \cup \theta_0(\mathcal{T}_+)$ has $|T_L^d|$ edges and contains exactly one cycle, namely the temporal Polyakov spine at $\vec x_0$. Deleting the single spine edge $e_{\mathrm{Pol}}^- := ((L/2, \vec x_0), \hat 0) \in \theta_0(\mathcal{T}_+) \subset \Lambda_-$ (lying in the slab $y_0 \in [L/2, L/2 + 1]$) produces a \emph{true spanning tree} $\mathcal{T}_0 := (\mathcal{T}_+ \cup \theta_0(\mathcal{T}_+)) \setminus \{e_{\mathrm{Pol}}^-\}$ of $T_L^d$ (exactly $|T_L^d| - 1$ edges) avoiding both $e_+$ and $e_-$.
+
+For every chord $c \in \mathcal{E}_{\mathrm{flat}}^+ \setminus \mathcal{T}_+$, let $\gamma_c$ be the unique fundamental cycle in $\mathcal{T}_+ \cup \{c\}$ (never traversing $e_+$). Fix a smooth bump $\eta \in C_c^\infty([0, 1))$ with $\eta \ge 0$ and $\eta(0) = 1$, and define the smooth gauge-invariant observable supported in $\Lambda_+$:
+\[
+  \chi_\varepsilon^+(U) \;:=\; \prod_{c \in \mathcal{E}_{\mathrm{flat}}^+ \setminus \mathcal{T}_+} \eta\!\left(\frac{\|W(\gamma_c) - \id_N\|_{\HS}^2}{\varepsilon^2}\right)
+\]
+(smooth everywhere on $G^{\mathcal{E}}$ since $\|W(\gamma_c) - \id_N\|_{\HS}^2 = 2N - 2\ReTr W(\gamma_c)$ is smooth). By gauge invariance of $\mathcal{H}_{\mathbf{c}}$ and $\chi_\varepsilon^+ \cdot \Theta_0(\chi_\varepsilon^+)$, fix the exact unit-Jacobian spanning-tree gauge $U|_{\mathcal{T}_0} \equiv \id_N$, leaving the Polyakov link $W := U(e_{\mathrm{Pol}}^-) \in G$ completely unconstrained together with $V_+, V_- \in G$. On the support of $\chi_\varepsilon^+ \cdot \Theta_0(\chi_\varepsilon^+)$:
+\begin{enumerate}
+  \item Every spatial link in $T_L^d$ and every temporal link outside $\{e_+, e_-\}$ and outside the slab $y_0 \in [L/2, L/2 + 1]$ equals $\id_N + O(\varepsilon)$.
+  \item Because every temporal link $c' = ((L/2, \vec y), \hat 0)$ ($\vec y \ne \vec x_0$) in the slab $[L/2, L/2+1]$ forms a fundamental cycle inside $\Lambda_-$ with $e_{\mathrm{Pol}}^-$ and spatial tree edges on $\Pi_{L/2}$ and $\Pi_{L/2+1}$, $\Theta_0(\chi_\varepsilon^+)$ forces $U_{c'} = W + O(\varepsilon)$ uniformly across the entire slab $[L/2, L/2 + 1]$ (note $L \ge 4 \implies L/2 \le L - 2 < L - 1$, so $e_- \notin [L/2, L/2+1]$).
+  \item The gauge-covariant temporal plaquette $P_+ := P_{01}(0, \vec x_*)$ supported in $\Lambda_+$ (whose class functions $\Tr(P_+)$ and $W_{\mathrm{half}}(P_+)$ are strictly gauge-invariant) satisfies $P_+ = V_+ + O(\varepsilon)$, and its site reflection satisfies $\theta_0(P_+) = V_- + O(\varepsilon)$.
+  \item Every loop $\mathcal{C} \in \bigcup_{i=0}^3 \mathcal{S}_i$ contained in $\Lambda_+$ traverses $e_+$ at most once, so its holonomy is conjugate to $\id_N + O(\varepsilon)$, $V_+ + O(\varepsilon)$, or $V_+^\dagger + O(\varepsilon)$, reducing $\mathcal{H}_+$ to $W_{\mathrm{half}}(V_+) + O(\varepsilon)$ with $W_{\mathrm{half}}(V) = \beta \alpha \ReTr(V) + \mathrm{const}$ real and invariant under $V \mapsto V^\dagger$. Likewise, every loop in $\Lambda_-$ crossing the slab $[L/2, L/2+1]$ enters via $W + O(\varepsilon)$ and exits via $W^\dagger + O(\varepsilon)$: in particular, even at $L = 4$ (where $L/2 + 1 = 3 = L - 1$), a temporal $1\times 2$ rectangle in $\Lambda_-$ touching $e_-$ has holonomy $W V_-^\dagger W^\dagger + O(\varepsilon)$, whose trace $\ReTr(V_-)$ is identically independent of $W$. Thus $\mathcal{H}_- = W_{\mathrm{half}}(V_-) + O(\varepsilon)$ independently of $W$.
+  \item Because $e_+$ lies in slab $[0, 1]$ and $e_-$ lies in slab $[L-1, L]$, \emph{no} crossing temporal $1\times 2$ rectangle across $\Pi_{L/2}$ can touch $e_+$ or $e_-$ (even at $L = 4$). Across $\Pi_0$, the only crossing rectangles touching $e_+$ or $e_-$ are precisely the $2(d-1)$ temporal $1\times 2$ rectangles spanning $y_0 \in [L-1, 1]$ that share the vertical spine $e_- \cup e_+$ (extending in spatial directions $\pm \hat j$, $j = 1, \dots, d-1$), and each has holonomy $V_-^\dagger V_+ + O(\varepsilon)$ (with trace $\ReTr(V_+ V_-^\dagger)$).
+\end{enumerate}
+Define the smooth gauge-invariant observable supported in $\Lambda_+$:
+\[
+  F_\varepsilon(U) \;:=\; e^{-W_{\mathrm{half}}(P_+)}\, \Tr(P_+)\, \chi_\varepsilon^+(U).
+\]
+Writing $U_{\mathrm{ch}}$ for all chord links other than $e_+, e_-, e_{\mathrm{Pol}}^-$, note that right-translating every temporal link $U_{c'}$ in slab $[L/2, L/2+1]$ by $W^{-1}$ leaves the Haar measure $dU_{\mathrm{ch}}$ invariant and removes $W$ completely from $\Theta_0(\chi_\varepsilon^+)$, so the normalization integral $Z_\varepsilon := \int \chi_\varepsilon^+ \Theta_0(\chi_\varepsilon^+)\, dU_{\mathrm{ch}} > 0$ is strictly independent of $(V_+, V_-, W)$. Write the integrand factor outside $\chi_\varepsilon^+ \Theta_0(\chi_\varepsilon^+)$ as $H_\varepsilon(V_+, V_-, W, U_{\mathrm{ch}}) := e^{-W_{\mathrm{half}}(P_+) - W_{\mathrm{half}}(\theta_0 P_+)} \Tr(P_+)\overline{\Tr(\theta_0 P_+)} e^{\beta\mathcal{H}_{\mathbf{c}}(U)}$, and let $H_0(V_+, V_-) := C_0 \Tr(V_+)\overline{\Tr(V_-)}\exp(2(d-1)\beta c_1 \ReTr(V_+ V_-^\dagger))$ where $C_0 > 0$ is the constant from frozen loops at $\id_N$. By compactness and smoothness of $G^{\mathcal{E}}$, there is a constant $C > 0$ independent of $\varepsilon$ such that $|H_\varepsilon - H_0| \le C\varepsilon$ uniformly on $\operatorname{supp}(\chi_\varepsilon^+ \Theta_0(\chi_\varepsilon^+))$. Because $\chi_\varepsilon^+ \Theta_0(\chi_\varepsilon^+) \ge 0$ integrates over $(U_{\mathrm{ch}}, W)$ to $Z_\varepsilon$, we obtain the explicit normalized uniform-error bound
+\begin{align*}
+  &\left|\frac{Z_{\beta,\mathbf{c}}}{Z_\varepsilon}\,\bigl\langle F_\varepsilon\,\Theta_0 F_\varepsilon \bigr\rangle_{\beta,\mathbf{c}}
+  - \iint_{G \times G} H_0(V_+, V_-)\, dV_+\, dV_-\right| \\
+  &\qquad\le\; \frac{1}{Z_\varepsilon}\iiint \chi_\varepsilon^+\Theta_0(\chi_\varepsilon^+)\,|H_\varepsilon - H_0|\, dU_{\mathrm{ch}}\, dW\, dV_+\, dV_-
+  \;\le\; C\varepsilon.
+\end{align*}
+Letting $\varepsilon \to 0^+$ yields
+\begin{align*}
+  \lim_{\varepsilon \to 0^+} \frac{Z_{\beta,\mathbf{c}}}{Z_\varepsilon}\,\bigl\langle F_\varepsilon\,\Theta_0 F_\varepsilon \bigr\rangle_{\beta,\mathbf{c}}
+  &= C_0 \iint_{G \times G} \Tr(V_+)\,\overline{\Tr(V_-)}\,\exp\!\bigl(2(d-1)\beta c_1 \ReTr(V_+ V_-^\dagger)\bigr)\, dV_+\, dV_- \\
+  &= \frac{C_0}{N} \int_G \ReTr(U)\, \exp\!\bigl(2(d-1)\beta c_1 \ReTr(U)\bigr)\, dU \;<\; 0,
+\end{align*}
+where the second equality uses the Schur character convolution identity $\int_G \chi(U V_-)\overline{\chi(V_-)}\,dV_- = \frac{1}{N}\chi(U)$ (valid because the defining representation on $\C^N$ is irreducible by Lemma~\ref{lem:var_mono}), and strict negativity follows from Lemma~\ref{lem:var_mono} since $2(d-1)\beta c_1 < 0$. Hence $\langle F_\varepsilon\,\Theta_0 F_\varepsilon\rangle_{\beta,\mathbf{c}} < 0$ for all sufficiently small $\varepsilon > 0$.
+\end{proof}
+
+\section{The Sharp \texorpdfstring{$d_c = 4$}{dc = 4} Dimensional Compatibility Transition and \texorpdfstring{$\frac{1}{72}$}{1/72} No-Go Theorem}
+\label{sec:dc4}
+
+Combining Theorem~\ref{thm:classical} and Theorem~\ref{thm:site_rp} immediately yields our headline structural obstruction for four-dimensional non-Abelian improved lattice Yang--Mills theory.
+
+\begin{theorem}[Sharp $d_c = 4$ dimensional compatibility threshold and $\frac{1}{72}$ triple-incompatibility No-Go Theorem]
+\label{thm:dc4}
+Let $d \ge 3$, $L \ge 4$ be even, $\beta > 0$, and let $G \subset \U(N)$ satisfy the hypotheses of Theorem~\ref{thm:classical}(c) and Theorem~\ref{thm:site_rp} (a nontrivial involution $J \in G$ and a nontrivial irreducible defining representation; in particular $G \in \{\U(1), \SU(N)_{N\ge 2}, \SO(N)_{N\ge 3}, \Sp(n)_{n\ge 1}\}$). Along the non-Abelian tree-level on-shell $O(a^2)$-improved L\"uscher--Weisz family \eqref{eq:lw_onshell} ($c_2 = 0$):
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Compatibility in $d = 3$:} Global action non-negativity ($S_{\LW} \ge 0$, i.e.\ $x \le \frac{5}{48}$) and all-coupling site-reflection positivity ($x \ge \frac{1}{12}$) hold simultaneously on the closed interval $x \in \bigl[\frac{1}{12}, \frac{5}{48}\bigr]$ (of width $\frac{1}{48}$), while strict classical vacuum stability (unique flat-connection minimizing sector, $x < \frac{5}{48}$) and all-coupling site-$\RP$ hold simultaneously on the half-open interval $\bigl[\frac{1}{12}, \frac{5}{48}\bigr)$. In particular, at the left endpoint $x = \frac{1}{12}$, the three-dimensional plaquette--chair action $(c_0, c_1, c_2, c_3) = (\frac{1}{3}, 0, 0, \frac{1}{12})$ has non-negative coefficients, unique flat-connection minimizing sector, tree-level on-shell $O(a^2)$ improvement, and exact all-coupling site-$\RP$.
+  \item[\textup{(b)}] \textbf{Unconditional incompatibility in $d \ge 4$:} For every spacetime dimension $d \ge 4$, global action non-negativity on even tori requires $x \le \frac{5}{24(d-1)}$ whereas site-$\RP$ requires $x \ge \frac{1}{12}$, separated by the strictly positive gap
+  \begin{equation}
+    \label{eq:nogo_gap}
+    \Delta x(d) \;:=\; \frac{1}{12} - \frac{5}{24(d-1)} \;=\; \frac{2d - 7}{24(d-1)} \;>\; 0 \qquad (\Delta x(4) = \frac{1}{72}).
+  \end{equation}
+  In particular, no four-dimensional non-Abelian six-link L\"uscher--Weisz action ($c_2 = 0$) on an even torus $T_L^4$ can simultaneously be (i) tree-level on-shell $O(a^2)$-improved, (ii) globally non-negative ($S_{\LW} \ge 0$), and (iii) site-reflection positive at any coupling $\beta > 0$.
+  \item[\textup{(c)}] \textbf{Pure Abelian $\U(1)$ contrast:} In pure Abelian $\U(1)$ gauge theory, where the non-Abelian cubic EOM constraint $c_2 = 0$ is absent (Lemma~\ref{lem:onshell}), the four-dimensional plaquette--parallelogram action $(c_0, c_1, c_2, c_3) = (\frac{1}{3}, 0, \frac{1}{12}, 0)$ satisfies normalization \eqref{eq:lw_norm}, tree-level $O(a^2)$ dispersion improvement ($c_1 - c_2 - c_3 = -\frac{1}{12}$), strict classical vacuum stability ($c_0 > 0, c_2 > 0$), and exact all-coupling site-$\RP$ ($c_1 = 0$) simultaneously in $d = 4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Robustness under one-loop and radiative coefficient trajectories]
+Consider any four-dimensional radiative coefficient trajectory $c_i(g_0^2)$ converging to a tree-level non-Abelian L\"uscher--Weisz point $c_i^{(0)}$ ($c_0^{(0)} = \frac{5}{3} - 24 x$, $c_1^{(0)} = x - \frac{1}{12}$, $c_2^{(0)} = 0$, $c_3^{(0)} = x$) as $g_0^2 \to 0^+$ (for instance, the one-loop L\"uscher--Weisz coefficients $c_i(g_0^2) = c_i^{(0)} + c_i^{(1)} g_0^2 + O(g_0^4)$ of \cite{LuscherWeisz1985PLB}). Evaluating \eqref{eq:sixlink_action} on $U^{(\pi)}$ (where every plaquette and every 3D parallelogram has holonomy $J$ while every rectangle and chair has holonomy $\id_N$, giving $S[U^{(\pi)}] = |\Lambda|(6 c_0 + 16 c_2)(1 - \frac{1}{N}\ReTr J)$) yields the \emph{necessary} classical stability condition $3 c_0(g_0^2) + 8 c_2(g_0^2) \ge 0$. Combined with the continuum normalization $c_0 + 8 c_1 + 8 c_2 + 16 c_3 = 1$ and the exact site-$\RP$ condition $c_1(g_0^2) \ge 0$, at $g_0 = 0$ the two inequalities $3 c_0^{(0)} + 8 c_2^{(0)} = 5 - 72 x \ge 0$ and $c_1^{(0)} = x - \frac{1}{12} \ge 0$ are separated by the strict gap $\Delta x(4) = \frac{1}{72}$. By continuity, for any fixed trajectory $c_i(g_0^2) \to c_i^{(0)}$, there exists $g_*^2 > 0$ such that classical positivity and site-$\RP$ remain mutually incompatible throughout $g_0^2 \in [0, g_*^2)$.
+\end{remark}
+
+\section{Gauge-Invariant Link-Reflection Positivity: Center-Parity Mechanism, Strong-Coupling Rigidity, and Full-Torus Factorial Breakdown}
+\label{sec:link_rp}
+
+We now turn to \emph{link-reflection positivity} ($\Theta_{1/2}$-$\RP$). On $T_L^d$ ($L \ge 4$ even), let $\Lambda_+^{\mathrm{link}} := \{y = (y_0, \vec y) \in T_L^d : 1 \le y_0 \le L/2\}$ and $\Lambda_-^{\mathrm{link}} := \{y \in T_L^d : L/2+1 \le y_0 \le L\}$, separated by the two link hyperplanes $\Pi_{1/2} = \{y_0 = \frac{1}{2}\}$ and $\Pi_{(L+1)/2} = \{y_0 = \frac{L+1}{2}\}$. The link reflection $\theta_{1/2}(y_0, \vec y) := (1 - y_0 \bmod L, \vec y)$ acts on link variables by $(\theta_{1/2} U)_j(y_0, \vec y) = U_j(1 - y_0, \vec y)$ ($j \ge 1$) and $(\theta_{1/2} U)_0(y_0, \vec y) = U_0(-y_0, \vec y)^\dagger$, inducing $(\Theta_{1/2} F)(U) := \overline{F(\theta_{1/2} U)}$. We say $d\mu_{\beta,\mathbf{c}}$ satisfies finite-torus $\Theta_{1/2}$-$\RP$ if $\langle F\,\Theta_{1/2} F\rangle_{\beta,\mathbf{c}} \ge 0$ for every continuous gauge-invariant observable $F$ supported strictly on links in $\Lambda_+^{\mathrm{link}}$ (for temporal-range-one actions $c_1 = 0$, this underlies positivity of the single-slice transfer matrix $\hat T \ge 0$ in the Osterwalder--Seiler Hilbert-space reconstruction \cite{OsterwalderSeiler1978,MenottiPelissetto1987}; for $c_1 \ne 0$ the action has temporal range two, and our results concern the finite-torus reflection inequality directly).
+
+Crucially, gauge-invariant link-$\RP$ retains the full Gauss-law integration across $\Pi_{1/2}$. The following exact reduction avoids any gauge over-fixing and eliminates all half-space self-interactions identically.
+
+\begin{lemma}[Exact one-cut gauge reduction and half-space cancellation]
+\label{lem:one_cut}
+Let $L \ge 4$ be even (or $L \ge 8$ even if $c_1 \ne 0$). Decompose the Boltzmann exponent $\beta\,\mathcal{H}_{\mathbf{c}}(U)$ in \eqref{eq:gibbs} as
+\[
+  \beta\,\mathcal{H}_{\mathbf{c}}(U) \;=\; \mathcal{H}_+(U) + \Theta_{1/2}(\mathcal{H}_+)(U) + \beta K_{\mathrm{cross}}(\Pi_{1/2}) + \beta K_{\mathrm{cross}}(\Pi_{(L+1)/2}),
+\]
+where $\mathcal{H}_+$ sums all $\beta$-weighted loop traces supported strictly inside $\Lambda_+^{\mathrm{link}}$, and $\beta K_{\mathrm{cross}}(\Pi_{1/2})$ (resp.\ $\beta K_{\mathrm{cross}}(\Pi_{(L+1)/2})$) sums all loops crossing $\Pi_{1/2}$ (resp.\ $\Pi_{(L+1)/2}$).
+\begin{enumerate}
+  \item[\textup{(a)}] For every continuous gauge-invariant observable $F$ supported strictly on $\Lambda_+^{\mathrm{link}}$, the dressed observable $\widetilde F(U) := e^{-\mathcal{H}_+(U)} F(U)$ is continuous, gauge-invariant, and supported strictly on $\Lambda_+^{\mathrm{link}}$, and satisfies the exact two-cut cancellation identity
+  \[
+    Z_{\beta,\mathbf{c}}\,\bigl\langle \widetilde F\,\Theta_{1/2}(\widetilde F)\bigr\rangle_{\beta,\mathbf{c}}
+    \;=\; \int F(U_+)\,\overline{F(\theta_{1/2} U_+)}\, \exp\!\bigl(\beta K_{\mathrm{cross}}(\Pi_{1/2}) + \beta K_{\mathrm{cross}}(\Pi_{(L+1)/2})\bigr)\, dU.
+  \]
+  Whenever the support of $F$ is disjoint from the link set of $K_{\mathrm{cross}}(\Pi_{(L+1)/2})$ (in particular, whenever $F$ depends only on links in slice $y_0 = 1$ for $c_1 = 0$ and $L \ge 4$ even, or only on links in slices $y_0 \in \{1, 2\}$ and temporal slab $[1, 2]$ for $c_1 \ne 0$ and $L \ge 8$ even), the far cut factors out strictly:
+  \begin{equation}
+    \label{eq:half_cancel}
+    Z_{\beta,\mathbf{c}}\,\bigl\langle \widetilde F\,\Theta_{1/2}(\widetilde F)\bigr\rangle_{\beta,\mathbf{c}}
+    \;=\; Z_{\mathrm{far}} \int F(U_+)\,\overline{F(\theta_{1/2} U_+)}\, \exp\!\bigl(\beta K_{\mathrm{cross}}(\Pi_{1/2})\bigr)\, dU_{\mathrm{near}},
+  \end{equation}
+  where $Z_{\mathrm{far}} := \int \exp(\beta K_{\mathrm{cross}}(\Pi_{(L+1)/2}))\, dU_{\mathrm{far}} > 0$.
+  \item[\textup{(b)}] Applying the single-half gauge transformation $h(y_0, \vec y) := \id_N$ on $\Lambda_+^{\mathrm{link}}$ and $h(y_0, \vec y) := U_0(0, \vec y)^\dagger$ on $\Lambda_-^{\mathrm{link}}$ fixes $U_0(0, \vec y) = \id_N$ for all $\vec y \in (\Z/L\Z)^{d-1}$ with unit Haar Jacobian while leaving $F$, $\Theta_{1/2}(F)$, and $\mathcal{H}_{\mathbf{c}}$ invariant and leaving \emph{all} spatial links in slices $y_0 = 0, 1, 2, L-1$ and all temporal links in slabs $[1, 2], [L-1, 0]$ as completely independent Haar-integrated variables.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $\mathcal{H}_+$ is a sum of closed-loop traces supported strictly in $\Lambda_+^{\mathrm{link}}$, $e^{-\mathcal{H}_+}$ is continuous, gauge-invariant, real-valued, and supported strictly in $\Lambda_+^{\mathrm{link}}$, so $e^{-\mathcal{H}_+}\Theta_{1/2}(e^{-\mathcal{H}_+}) = e^{-\mathcal{H}_+ - \Theta_{1/2}(\mathcal{H}_+)}$ cancels the half-space Boltzmann weight identically. For $c_1 = 0$ and $L \ge 4$ even, $K_{\mathrm{cross}}(\Pi_{1/2})$ touches only $y_0 \in \{0, 1\}$ and $K_{\mathrm{cross}}(\Pi_{(L+1)/2})$ touches only $y_0 \in \{L/2, L/2+1\}$, which are disjoint from each other and from any $F$ supported on $y_0 = 1$; for $c_1 \ne 0$ and $L \ge 8$ even, $K_{\mathrm{cross}}(\Pi_{1/2})$ touches only $y_0 \in \{L-1, 0, 1, 2\}$ and $K_{\mathrm{cross}}(\Pi_{(L+1)/2})$ touches only $y_0 \in \{L/2-1, L/2, L/2+1, L/2+2\}$, which are disjoint from each other and from any $F$ supported on $y_0 \in \{1, 2\}$ and slab $[1, 2]$, yielding \eqref{eq:half_cancel}. For part (b), the edges $\{((0, \vec y), \hat 0)\}$ form a forest of $L^{d-1}$ disjoint edges (zero cycles); $h$ acts trivially on $\Lambda_+^{\mathrm{link}}$ and by a gauge transformation on $\Lambda_-^{\mathrm{link}}$, preserving both $F$ and $\Theta_{1/2}(F)$, and $U_0^h(0, \vec y) = U_0(0, \vec y)^\dagger U_0(0, \vec y) = \id_N$.
+\end{proof}
+
+\begin{theorem}[Gauge-invariant link-reflection positivity: center-parity mechanism, strong-coupling rigidity, Gaussian Schur window, and $\U(1)$ factorial breakdown]
+\label{thm:link_rp}
+Let $d \ge 3$ (or $d = 2$ with $c_2 = c_3 = 0$), $L$ be even ($L \ge 8$ if $c_1 \ne 0$; $L \ge 4$ if $c_1 = 0$), and $G \in \{\U(1), \SU(N)_{N\ge 2}, \SO(N)_{N\ge 3}, \Sp(n)_{n\ge 1}\}$. For the four-parameter six-link action \eqref{eq:gibbs}:
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Center-parity mechanism for pure Wilson ($c_1 = c_2 = c_3 = 0$) and strong-coupling rigidity for $c_1 = 0, (c_2, c_3) \ne (0,0)$:}
+  \begin{itemize}
+    \item If $-\id_N \in Z(G)$ (namely $\U(1)$, $\SU(2k)$, $\SO(2k)$, and $\Sp(n)$), the pure Wilson action satisfies $\Theta_{1/2}$-$\RP$ for \emph{every} $c_0 \in \R$ (both $c_0 \ge 0$ and $c_0 < 0$) and every $\beta > 0$.
+    \item If $G \in \{\SU(N), \SO(N)\}$ with \emph{odd} $N$ satisfying $3 \le N \le 2d - 3$ (in particular $\SU(3)$ and $\SO(3)$ in every $d \ge 3$, and $N \in \{3, 5\}$ in physical $d = 4$), the pure Wilson action satisfies $\Theta_{1/2}$-$\RP$ at $\beta > 0$ \emph{if and only if} $c_0 \ge 0$ (failing at every finite $\beta \in (0, \infty)$ when $c_0 < 0$). (Odd $N > 2d - 3$ lies outside the single-vertex degree-$2(d-1)$ $N$-staple construction.)
+    \item At $c_1 = 0, (c_2, c_3) \ne (0, 0)$ and arbitrary $c_0 \in \R$, $\Theta_{1/2}$-$\RP$ fails at all sufficiently small $\beta > 0$ in each of the following regimes:
+    \begin{enumerate}
+      \item[\textup{(i)}] $G \in \{\U(1), \SU(N)_{N \ge 3}\}$ in every $d \ge 3$ and for all $(c_2, c_3) \ne (0, 0)$;
+      \item[\textup{(ii)}] $G \in \{\SO(N)_{N \ge 3}, \Sp(n)_{n \ge 2}\}$ in every $d \ge 4$ and for all $(c_2, c_3) \ne (0, 0)$;
+      \item[\textup{(iii)}] $G = \SU(2) \cong \Sp(1)$ in every $d \ge 4$ whenever $(c_2^2 + c_3^2)^3 > \frac{3}{2} c_3^6$ (that is, either $c_3 = 0, c_2 \ne 0$, or $c_3 \ne 0$ with $|c_2/c_3| > ((\frac{3}{2})^{1/3} - 1)^{1/2} \approx 0.3804$).
+    \end{enumerate}
+  \end{itemize}
+
+  \item[\textup{(b)}] \textbf{Exact all-$\beta$ pointwise failure for $c_1 \ne 0$ (arbitrary $c_0, c_2, c_3 \in \R$):} Whenever $c_1 \ne 0$ and $L \ge 8$ is even, $\Theta_{1/2}$-$\RP$ fails at \emph{every} finite $\beta \in (0, \infty)$ for $\U(1)$ and $\SU(N)_{N\ge 3}$ in every $d \ge 2$, and for every non-Abelian $G \in \{\SU(N)_{N\ge 2}, \SO(N)_{N\ge 3}, \Sp(n)_{n\ge 1}\}$ in every $d \ge 3$.
+
+  \item[\textup{(c)}] \textbf{Exact Gaussian cross-slab link-$\RP$ block including the Gauss-law Schur complement ($c_1 = c_3 = 0$, $d \ge 3$):} In the quadratic expansion of the cross-slab Euclidean action defect $-K_{\mathrm{cross}}(\Pi_{1/2})$ around $U \equiv \id_N$, the cross-slab + temporal-link quadratic block $\mathcal{B}(\vec k) = \begin{pmatrix} \sigma_{00}(\vec k) & v(\vec k)^\dagger \\ v(\vec k) & M_{xy}(\vec k) \end{pmatrix}$ ($\vec k \in [-\pi, \pi]^{d-1}$) satisfies $\mathcal{B}(\vec k)|_{\C \oplus d^\perp} \succeq 0$ for all $\vec k \in [-\pi, \pi]^{d-1}$ \emph{if and only if}
+  \begin{equation}
+    \label{eq:pg_gauss}
+    -\frac{c_0}{4(d-2)} \;\le\; c_2 \;\le\; \frac{c_0}{4(d-1)} \qquad \Bigl(d=4:\; -\frac{c_0}{8} \le c_2 \le \frac{c_0}{12}\Bigr)
+  \end{equation}
+  (with $c_0 \ge 0$). Moreover, for $c_0 > 0$: (i) $\sigma_{00}(\vec k) > 0$ for all $\vec k \ne 0$ (so the Gauss-law Schur complement $M_{\eff}(\vec k) := M_{xy}(\vec k) - \sigma_{00}(\vec k)^{-1} v(\vec k) v(\vec k)^\dagger$ is everywhere well-defined on $[-\pi, \pi]^{d-1} \setminus \{0\}$) if and only if $c_2 > -\frac{c_0}{4(d-2)}$; (ii) $M_{\eff}(\vec k)|_{d^\perp} \succeq 0$ for all $\vec k \ne 0$ if and only if $-\frac{c_0}{4(d-2)} < c_2 \le \frac{c_0}{4(d-1)}$ (with a transverse kernel at $\vec k = (\pi, \dots, \pi)$ at the upper endpoint $c_2 = \frac{c_0}{4(d-1)}$); and (iii) $M_{\eff}(\vec k)|_{d^\perp} \succ 0$ strictly for all $\vec k \ne 0$ if and only if $c_2$ lies in the open interval $(-\frac{c_0}{4(d-2)}, \frac{c_0}{4(d-1)})$.
+
+  \item[\textup{(d)}] \textbf{Full-torus all-$\beta$ factorial breakdown for $G = \U(1)$ (even strictly inside \eqref{eq:pg_gauss}):} For $G = \U(1)$, $d \ge 3$, $L \ge 4$ even, $c_1 = c_3 = 0$, $c_2 \ne 0$, and arbitrary $c_0 \in \R$, the dressed single-plaquette observable $\widetilde F_k(U) := e^{-\mathcal{H}_+(U)}\sin(k P_1)$ satisfies $\langle \widetilde F_k\,\Theta_{1/2}(\widetilde F_k)\rangle_{\beta,\mathbf{c}} < 0$ for all sufficiently large $k$ at \emph{every} finite $\beta \in (0, \infty)$ (including strictly inside \eqref{eq:pg_gauss}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (a), pure Wilson ($c_1 = c_2 = c_3 = 0$):}
+For $c_0 \ge 0$, Osterwalder--Seiler positivity holds for all compact $G$ \cite{OsterwalderSeiler1978,MenottiPelissetto1987}. Now let $c_0 < 0$.
+
+\emph{Subcase $-\id_N \in Z(G)$:} Define the Haar-preserving, strictly $L$-periodic bijection $\sigma': G^{\mathcal{E}} \to G^{\mathcal{E}}$ by
+\begin{equation}
+  \label{eq:sigma_prime}
+  (\sigma' U)_0(y_0, \vec y) \;:=\; (-1)^{\sum_{k=1}^{d-1} y_k}\, U_0(y_0, \vec y), \qquad
+  (\sigma' U)_j(y_0, \vec y) \;:=\; (-1)^{\sum_{1 \le \alpha < j} y_\alpha}\, U_j(y_0, \vec y) \quad (j \ge 1).
+\end{equation}
+Every temporal plaquette $P_{0j}$ picks up $(-1)^{\sum_{k\ge 1} y_k + (1 + \sum_{k\ge 1} y_k)} = -1$, and every spatial plaquette $P_{ij}$ ($1 \le i < j$) picks up $(-1)^{(1+\sum_{1\le\alpha<j} y_\alpha)+\sum_{1\le\alpha<j} y_\alpha} = -1$, so $P_p(\sigma' U) = -P_p(U)$ for every plaquette $p$, mapping $c_0 \mapsto -c_0 > 0$. Because $\sigma'$ is independent of $y_0$, $\theta_{1/2} \circ \sigma' = \sigma' \circ \theta_{1/2}$ identically; because $-\id_N \in Z(G)$, $\tilde F := F \circ \sigma'$ is gauge-invariant and supported on $\Lambda_+^{\mathrm{link}}$ with $(\Theta_{1/2} F) \circ \sigma' = \Theta_{1/2} \tilde F$. Hence $\langle F\,\Theta_{1/2} F\rangle_{\beta,(c_0,0,0,0)} = \langle \tilde F\,\Theta_{1/2}\tilde F\rangle_{\beta,(-c_0,0,0,0)} \ge 0$ for all $\beta > 0$.
+
+\emph{Subcase $G \in \{\SU(N), \SO(N)\}$ with odd $3 \le N \le 2d - 3$:} Fix a spatial link $e_1 = ((1, \vec x_*), \hat 1)$ in slice $y_0 = 1$ connecting $\vec x_*$ to $\vec x_* + \hat 1$. Since $N - 1 \le 2(d - 2)$, we can choose $N$ pairwise edge-disjoint spatial paths $\gamma_1, \dots, \gamma_N$ in slice $y_0 = 1$ from $\vec x_*$ to $\vec x_* + \hat 1$ that fit inside $T_L^d$ for every even $L \ge 4$: namely the direct link $\gamma_1 = e_1$ (length $1$) and $N - 1$ orthogonal 3-link staples in directions $\pm \hat 2, \dots, \pm \widehat{d-1}$ (each of length $3$). Their total edge count $\ell_{\mathrm{tot}} := \sum_{r=1}^N |\gamma_r| = 3N - 2$ is \emph{odd} (verified for arbitrary odd-length path lists in \path{odd_baryon_total_length} in Lean~4). Because $\det(g) = +1$ for every $g \in G \in \{\SU(N), \SO(N)\}$, the $N$-quark baryon observable supported on slice $y_0 = 1$,
+\[
+  F_{\mathrm{bar}}(U) \;:=\; \sum_{a, b} \varepsilon_{a_1 \dots a_N}\,\varepsilon_{b_1 \dots b_N}\, \prod_{r=1}^{N} \bigl(W(\gamma_r)\bigr)_{a_r b_r},
+\]
+is strictly gauge-invariant. Apply Lemma~\ref{lem:one_cut}(a) with $\widetilde F_{\mathrm{bar}} = e^{-\mathcal{H}_+} F_{\mathrm{bar}}$ (keeping all temporal links $g(\vec y) = U_0(0, \vec y)$ explicit). Because $\mathcal{H}_+$ is canceled identically, the only Boltzmann weight on $\Pi_{1/2}$ is the product over all spatial links $e$ of $\exp(\beta c_0 \ReTr(g_{x(e)} U_{1,e} g_{y(e)}^\dagger U_{0,e}^\dagger))$. Substituting $V = g_{x(e)} U_{1,e} g_{y(e)}^\dagger U_{0,e}^\dagger$ ($U_{1,e} = g_{x(e)}^\dagger V U_{0,e} g_{y(e)}$) and integrating over the independent spatial links $(U_{1,e}, U_{0,e})$ first: every link outside $\Gamma := \bigcup_{r=1}^N \gamma_r$ integrates to $Z_1(\beta c_0) := \int_G e^{\beta c_0 \ReTr U}\,dU > 0$, while each of the $\ell_{\mathrm{tot}}$ distinct links $e \in \Gamma$ appears linearly once in $F_{\mathrm{bar}}$ and once conjugated in $\Theta_{1/2}(F_{\mathrm{bar}})$, integrating by Schur orthogonality of the irreducible defining representation of $G$ to
+\[
+  \iint_{G \times G} (U_{1,e})_{ab}\,\overline{(U_{0,e})_{cd}}\, e^{\beta c_0 \ReTr(g_{x(e)} U_{1,e} g_{y(e)}^\dagger U_{0,e}^\dagger)}\, dU_{1,e}\, dU_{0,e}
+  \;=\; \frac{a_{\mathbf{N}}(\beta c_0)}{N}\, (g_{x(e)}^\dagger)_{a c}\, (g_{y(e)})_{d b},
+\]
+where $a_{\mathbf{N}}(\beta c_0) := \frac{Z_1(\beta c_0)}{N}\, m_G(\beta c_0) < 0$ by Lemma~\ref{lem:var_mono}. Contracting consecutive links along each path $\gamma_r$, summing over both slice-$1$ and slice-$0$ color indices $(b, d)$ at each internal vertex $v$ yields $\sum_{b,d} (g_v)_{d b}(g_v^\dagger)_{b d} = \Tr(g_v g_v^\dagger) = N$, so each path $\gamma_r$ of length $|\gamma_r|$ contributes $(a_{\mathbf{N}}/N)^{|\gamma_r|} N^{|\gamma_r|-1} = \frac{1}{N} a_{\mathbf{N}}^{|\gamma_r|}$ times $(g_{\vec x_*}^\dagger)_{a_r c_r}(g_{\vec x_*+\hat 1})_{d_r b_r}$. Contracting the $N$ paths against the four Levi-Civita tensors at $\vec x_*$ and $\vec x_* + \hat 1$ yields $(N!)^2 \det(g_{\vec x_*}^\dagger)\det(g_{\vec x_*+\hat 1}) = (N!)^2$ identically! Therefore
+\[
+  Z_{\beta,\mathbf{c}}\,\bigl\langle \widetilde F_{\mathrm{bar}}\,\Theta_{1/2}(\widetilde F_{\mathrm{bar}})\bigr\rangle
+  \;=\; Z_{\mathrm{far}}\, Z_1(\beta c_0)^{|\mathcal{E}_{\mathrm{sl}}| - \ell_{\mathrm{tot}}}\, \frac{(N!)^2}{N^N}\, a_{\mathbf{N}}(\beta c_0)^{\ell_{\mathrm{tot}}} \;<\; 0
+\]
+for every $c_0 < 0$ and every finite $\beta \in (0, \infty)$ because $\ell_{\mathrm{tot}} = 3N - 2$ is odd (verified for the 7-link $\SU(3)$ tensor contraction to $10^{-15}$ in Layer~4).
+
+\medskip
+\noindent\textbf{Part (b) (Channel 1: $c_1 \ne 0$, arbitrary $c_0, c_2, c_3 \in \R$, $L \ge 8$ even, every $\beta > 0$):}
+Apply Lemma~\ref{lem:one_cut}(a) with $\widetilde F = e^{-\mathcal{H}_+} F$ for a gauge-invariant observable $F$ supported strictly on slab $[1, 2]$ (touching slices $y_0 = 1, 2$). In $K_{\mathrm{cross}}(\Pi_{1/2})$, \emph{every} spatial link $U_j(2, \vec y)$ in slice $y_0 = 2$ (and its mirror $U_j(L-1, \vec y)$ in slice $y_0 = L-1$) appears in \emph{exactly one} crossing loop of the entire six-link action, namely the unique temporal $1\times 2$ rectangle $R_+ = Q_+ \widetilde P_0$ (resp.\ $R_- = \theta_{1/2}(Q_+)^\dagger P_0$) above the temporal plaquette $P_0 = P_{0j}(0, \vec y)$ crossing $\Pi_{1/2}$ (based at $(0, \vec y)$), where $\widetilde P_0 := U_0(0, \vec y)^\dagger P_0 U_0(0, \vec y)$ is its parallel transport to $(1, \vec y)$ and $Q_+ = P_{0j}(1, \vec y)$ is the temporal plaquette in slab $[1, 2]$ based at $(1, \vec y)$. Changing variables from $U_j(2, \vec y)$ to $Q_+$ (unit Haar Jacobian) integrates out every unused slice-$2$ and slice-$(L-1)$ spatial link to a strictly positive constant $Z_1(\beta c_1) > 0$.
+\begin{itemize}
+  \item \emph{For $\U(1)$ and $\SU(N)$ ($N \ge 3$) in any $d \ge 2$:} Set $F(U) := \ImTr(Q_+^{(1)})$ for $Q_+^{(1)} := P_{01}(1, \vec x_*)$. Integrating out $Q_+^{(1)}$ and $\theta_{1/2}(Q_+^{(1)})$ at fixed $P_0^{(1)} := P_{01}(0, \vec x_*)$ (noting $\ImTr(\widetilde P_0^{(1)}) = \ImTr(P_0^{(1)})$) yields
+  \[
+    h\bigl(P_0^{(1)}\bigr) \;:=\; \int_G \ImTr(X)\, e^{\beta c_1 \ReTr(X \widetilde P_0^{(1)})}\, dX \;=\; -\frac{Z_1(\beta c_1) m_G(\beta c_1)}{N}\,\ImTr\bigl(P_0^{(1)}\bigr) \;\in\; \R,
+  \]
+  and $\int_G \ImTr(Y)\, e^{\beta c_1 \ReTr(Y^\dagger P_0^{(1)})}\, dY = h\bigl((P_0^{(1)})^\dagger\bigr) = -h\bigl(P_0^{(1)}\bigr)$. Therefore
+  \[
+    Z_{\beta,\mathbf{c}}\,\bigl\langle \widetilde F\,\Theta_{1/2}(\widetilde F)\bigr\rangle
+    \;=\; -C_+\,\Bigl(\frac{m_G(\beta c_1)}{N}\Bigr)^2 \Bigl\langle \bigl(\ImTr P_0^{(1)}\bigr)^2 \Bigr\rangle_{\mathrm{rem}} \;<\; 0
+  \]
+  pointwise for every finite $\beta \in (0, \infty)$ (since $m_G(\beta c_1) \ne 0$ by Lemma~\ref{lem:var_mono} and $\ImTr P_0^{(1)} \not\equiv 0$ on $\U(1)$ and $\SU(N)_{N\ge 3}$).
+  \item \emph{For every non-Abelian $G \in \{\SU(N)_{N\ge 2}, \SO(N)_{N\ge 3}, \Sp(n)_{n\ge 1}\}$ in any $d \ge 3$:} Since $2(d-1) \ge 4 \ge 3$, pick three temporal plaquettes $Q_+^{(1)}, Q_+^{(2)}, Q_+^{(3)}$ in slab $[1, 2]$ based at the \emph{single} vertex $(1, \vec x_*)$ in three distinct spatial directions ($+\hat 1, -\hat 1, +\hat 2$), with pairwise disjoint top edges in slice $y_0 = 2$. Set
+  \[
+    F(U) \;:=\; \ReTr\bigl(Q_+^{(1)} Q_+^{(2)} Q_+^{(3)}\bigr) - \ReTr\bigl(Q_+^{(3)} Q_+^{(2)} Q_+^{(1)}\bigr).
+  \]
+  Integrating out the three disjoint top edges in slice $y_0 = 2$ and their three disjoint mirrors in slice $y_0 = L-1$ replaces each $Q_+^{(r)}$ by $\frac{Z_1 m_G(\beta c_1)}{N}(\widetilde P_0^{(r)})^\dagger$ (based at $(1, \vec x_*)$) and each $\theta_{1/2}(Q_+^{(r)})$ by $\frac{Z_1 m_G(\beta c_1)}{N} P_0^{(r)}$ (based at $(0, \vec x_*)$), where $U_0(0, \vec x_*)$ cancels identically inside the trace of the product $\widetilde P_0^{(1)} \widetilde P_0^{(2)} \widetilde P_0^{(3)}$. Setting
+  \[
+    h\bigl(P_0^{(1)}, P_0^{(2)}, P_0^{(3)}\bigr) \;:=\; \ReTr\bigl(P_0^{(1)} P_0^{(2)} P_0^{(3)}\bigr) - \ReTr\bigl(P_0^{(3)} P_0^{(2)} P_0^{(1)}\bigr) \;\in\; \R,
+  \]
+  we have $h\bigl((P_0^{(1)})^\dagger, (P_0^{(2)})^\dagger, (P_0^{(3)})^\dagger\bigr) = -h\bigl(P_0^{(1)}, P_0^{(2)}, P_0^{(3)}\bigr)$ because $\ReTr(A^\dagger B^\dagger C^\dagger) = \ReTr((CBA)^\dagger) = \ReTr(CBA)$ and $\ReTr(C^\dagger B^\dagger A^\dagger) = \ReTr((ABC)^\dagger) = \ReTr(ABC)$. Hence
+  \[
+    Z_{\beta,\mathbf{c}}\,\bigl\langle \widetilde F\,\Theta_{1/2}(\widetilde F)\bigr\rangle
+    \;=\; -C_+\,\Bigl(\frac{m_G(\beta c_1)}{N}\Bigr)^6 \Bigl\langle h\bigl(P_0^{(1)}, P_0^{(2)}, P_0^{(3)}\bigr)^2 \Bigr\rangle_{\mathrm{rem}} \;<\; 0
+  \]
+  pointwise for every finite $\beta \in (0, \infty)$ (non-vanishing since $G$ is non-Abelian: e.g.\ $A = i\sigma_1, B = i\sigma_2, C = i\sigma_3$ gives $h = 4$ in $\SU(2)$ and $\Sp(n)$, and $R_x(1), R_y(1), R_z(1)$ gives $h \approx -1.192 \ne 0$ in $\SO(N \ge 3)$, verified in Layer~4).
+\end{itemize}
+
+\medskip
+\noindent\textbf{Part (a), strong-coupling rigidity for $c_1 = 0$, $(c_2, c_3) \ne (0, 0)$:}
+Apply Lemma~\ref{lem:one_cut}(a)--(b) ($U_0(0, \vec y) = \id_N$, all spatial links in slices $y_0 = 0, 1$ independent Haar variables, cross-slab Boltzmann weight $\exp(\beta K_{\mathrm{cross}}(\Pi_{1/2}))$). Let $Q_0$ be an elementary spatial square with oriented boundary links $(u_1, v_1, w_1, z_1)$ on slice $y_0 = 1$ and mirror links $(u_0, v_0, w_0, z_0)$ on slice $y_0 = 0$, so $P_1 = u_1 v_1 w_1^\dagger z_1^\dagger$ and $P_0 = u_0 v_0 w_0^\dagger z_0^\dagger$, and set $A_1 := \frac{1}{2}(P_1 - P_1^\dagger)$, $A_0 := \frac{1}{2}(P_0 - P_0^\dagger)$.
+
+\emph{Joint two-slice saturation reduction:} Consider first the joint two-slice expectations
+\[
+  \iint (A_1)_{ij} \overline{(A_0)_{kl}}\,\frac{1}{2} K_{\mathrm{cross}}(\Pi_{1/2})^2\, dU_1\, dU_0
+  \qquad\text{and}\qquad
+  \iint F_1 F_0\, \frac{1}{6!} K_{\mathrm{cross}}(\Pi_{1/2})^6\, dU_1\, dU_0
+\]
+(the latter for the 24-edge triple-plaquette witness below). By Haar orthogonality of the defining representation, every target spatial link on \emph{both} slice $1$ and slice $0$ ($8$ distinct edges for one plaquette; $24$ distinct edges for three pairwise edge-disjoint plaquettes) must appear at least once in the crossing-loop product to yield a nonzero integral (since any untouched target link leaves an isolated fundamental matrix element of Haar mean $0$). Because each crossing $6$-link loop carries at most $4$ spatial links and each crossing plaquette ($c_0$) carries only $2$ spatial links, $2$ crossing loops carry at most $8$ spatial-link occurrences total (and $6$ crossing loops carry at most $24$ total). Therefore \emph{zero} crossing plaquettes, \emph{zero} exterior spatial links, and \emph{zero} repeated spatial links can survive the joint two-slice integral: every surviving $O(\beta^2)$ pair must partition all $8$ target edges $\{u_1, v_1, w_1, z_1, u_0, v_0, w_0, z_0\}$ with multiplicity \emph{exactly one} per edge! (In particular, if one integrated only over slice $1$ at fixed slice-$0$ links, both exterior adjacent-plaquette chair pairs and repeated-edge $3+3$ or $2+3$ central chair pairs carrying nonzero third Haar moments on $\SO(3)$ could appear; all such unsaturated terms omit at least one slice-$0$ target edge and are annihilated identically by the slice-$0$ Haar integral.)
+
+\emph{Joint-saturated central-cube Weingarten inversion law:} Write $\bigl[\frac{1}{2} K_{\mathrm{cent}}(Q_0)^2\bigr]_{\mathrm{sat}}$ for the projection of $\frac{1}{2} K_{\mathrm{cent}}(Q_0)^2$ onto the $8$ unordered complementary pairs of central $6$-link crossing loops ($2$ parallelogram pairs, $2$ temporal-chair pairs, $4$ spatial-chair pairs) whose spatial edges partition $\{u_1, v_1, w_1, z_1, u_0, v_0, w_0, z_0\}$ with multiplicity one per edge. Because every slice-$1$ edge occurs exactly once in $A_1$ and once in each saturated pair, pure $2$-link Weingarten contraction ($\int U_{ij}(U^\dagger)_{kl} = \frac{1}{N}\delta_{il}\delta_{jk}$, plus $\int U_{ij} U_{kl} = \frac{1}{N}\delta_{ik}\delta_{jl}$ for $\SO(N)$ and $\frac{1}{N} J_{ik} J_{jl}$ for $\SU(2)/\Sp(n)$) applies rigorously without higher-moment corrections (and likewise remains unchanged if one includes the $4$ central $c_0 c_3$ plaquette--chair pairs partitioning $\{u_1, v_1, w_1, z_1\}$, which yield only Hermitian multiples of $\delta_{ij}$ canceled by $A_1 = \frac{1}{2}(P_1 - P_1^\dagger)$). The partition preserving the open matrix indices $(i, j)$ produces $-\frac{\kappa_G}{4 N^2}(c_2^2 + c_3^2)(A_0)_{ij}$, while the complementary partition bridging $(i, j)$ produces the anti-Hermitian scalar term $-\frac{\kappa_G}{4 N^3}(c_2^2 + c_3^2)\Tr(A_0)\,\delta_{ij}$ (with the $c_2 c_3$ cross-term vanishing identically). Hence we obtain the exact joint-saturated $O(\beta^2)$ inversion law (verified to full matrix residual $< 10^{-14}$ across $\SU(3), \SU(4), \SU(2), \SO(3), \SO(4), \Sp(2)$ in Layer~4, Test~6):
+\begin{equation}
+  \label{eq:weingarten_law}
+  \begin{aligned}
+    \int \bigl(A_1\bigr)_{ij}\, \Bigl[\frac{1}{2} K_{\mathrm{cent}}(Q_0)^2\Bigr]_{\mathrm{sat}}\, dU_1
+    &\;=\; -\frac{\kappa_G}{4 N^2}\bigl(c_2^2 + c_3^2\bigr)\Bigl(\bigl(A_0\bigr)_{ij} + \frac{1}{N}\Tr(A_0)\,\delta_{ij}\Bigr), \\
+    \kappa_G &\;=\; \begin{cases} 1, & G \in \{\U(1), \SU(N)_{N \ge 3}\}, \\ 4, & G \in \{\SU(2), \SO(N)_{N\ge 3}, \Sp(n)\} \;(\text{where } \Tr(A_0) \equiv 0). \end{cases}
+  \end{aligned}
+\end{equation}
+\begin{itemize}
+  \item \emph{Regime (i) ($\U(1)$ and $\SU(N)$ with $N \ge 3$, every $d \ge 3$):} Take $F = \ImTr(P_1) = \frac{1}{i}\Tr(A_1)$. By the joint two-slice saturation reduction above, only $\bigl[\frac{1}{2} K_{\mathrm{cent}}(Q_0)^2\bigr]_{\mathrm{sat}}$ survives in the joint two-slice expectation at $O(\beta^2)$. Taking the trace of \eqref{eq:weingarten_law} gives $\Tr(A_0) + \frac{1}{N}\Tr(A_0)\Tr(\id_N) = 2\Tr(A_0)$, so $\int \ImTr(P_1)\,\bigl[\frac{1}{2} K_{\mathrm{cent}}(Q_0)^2\bigr]_{\mathrm{sat}}\, dU_1 = -\frac{1}{2N^2}(c_2^2 + c_3^2)\ImTr(P_0)$. Using $\int_G (\ImTr P_0)^2\, dP_0 = \frac{1}{2}$ (valid for both $\U(1)$ and $\SU(N)_{N\ge 3}$) yields
+  \[
+    \bigl\langle \widetilde F\,\Theta_{1/2}(\widetilde F)\bigr\rangle
+    \;=\; -\frac{\beta^2}{4 N^2}\bigl(c_2^2 + c_3^2\bigr) + O(\beta^3) \;<\; 0
+  \]
+  for all sufficiently small $\beta > 0$ and every $(c_2, c_3) \ne (0, 0)$.
+  \item \emph{Regimes (ii) and (iii) ($\SO(N)_{N\ge 3}$ and $\Sp(n)_{n\ge 1}$ including $\SU(2) \cong \Sp(1)$, every $d \ge 4$):} Pick three pairwise edge-disjoint spatial plaquettes $P_1^{(1)}, P_1^{(2)}, P_1^{(3)}$ in slice $y_0 = 1$ meeting at the single vertex $(1, \vec x_*)$ in the half-axis pairs $(+1, +2)$, $(-1, +3)$, and $(-2, -3)$, and set $F := \ReTr(A_1^{(1)} A_1^{(2)} A_1^{(3)})$ (real since $A_1^\dagger = -A_1$). Because the three plaquettes comprise $12$ distinct slice-$1$ links and $12$ mirror slice-$0$ links ($24$ spatial links total), the joint two-slice saturation reduction forces the minimum surviving order to be $O(\beta^6)$ ($24/4 = 6$ crossing $6$-link loops partitioning all $24$ spatial links, with zero crossing plaquettes and zero exterior spatial links). The candidate crossing $6$-link loops supported strictly on these $24$ spatial edges consist of $3 \times 16 = 48$ single-plaquette central loops plus $9$ mixed temporal-shared-edge chairs at $(t, \vec x_*)$ pairing orthogonal inner half-edges of distinct plaquettes ($57$ loops total; the $3$ collinear antiparallel inner-edge pairs $(+1,-1), (+2,-2), (+3,-3)$ form planar $1\times 2$ rectangles, absent at $c_1 = 0$). Counting exact $6$-loop partitions of all $24$ spatial edges gives exactly $540 = 512 + 24 + 4$ coverings:
+  \begin{enumerate}
+    \item \emph{$512$ unmixed coverings:} each isolated plaquette admits $8$ unordered complementary central pairs ($2$ parallelogram pairs, $2$ temporal-chair pairs, $4$ spatial-chair pairs), giving $8^3 = 512$ unmixed partitions; by \eqref{eq:weingarten_law} (with $\kappa_G = 4, \Tr(A_0) = 0$) these factorize identically to $-\frac{\beta^6}{N^6}(c_2^2 + c_3^2)^3\,\mathbb{E}_0[F_0^2]$.
+    \item \emph{$24$ partially mixed coverings (\texttt{mixed=2}):} choose $2$ of the $3$ plaquettes ($\binom{3}{2} = 3$ choices); their $4$ inner half-edges admit a unique orthogonal pairing into $2$ mixed temporal-shared-edge chairs (the alternative pairing uses a forbidden collinear antiparallel pair), together with their $2$ unique outer temporal-shared-edge chairs and any of the $8$ unmixed coverings of the third plaquette $t$, giving $\binom{3}{2}\cdot 8 = 24$ coverings. Simultaneous left-multiplication $U_1(e) \mapsto h U_1(e)$ ($h \in G$) on the four slice-$1$ inner links incident to $(1, \vec x_*)$ leaves both mixed inner chairs invariant while conjugating the product $A_1^{(a)} A_1^{(b)} \mapsto h(A_1^{(a)} A_1^{(b)})h^\dagger$; averaging over $h \in G$ therefore yields a scalar multiple of $\id_N$ by Schur's lemma, whose trace against the third traceless anti-Hermitian factor $A_0^{(t)}$ vanishes identically.
+    \item \emph{$4$ fully mixed pure-chair coverings (\texttt{mixed=3}, $c_3^6$ only):} the $3$ outer temporal-shared-edge chairs are uniquely forced, and the $6$ inner half-edges must form a triangle of $3$ mixed chairs linking plaquette pairs $(1,2), (2,3), (3,1)$. Among the $2^3 = 8$ unrestricted triangle matchings, excluding the $3$ forbidden collinear antiparallel pairs by inclusion--exclusion leaves exactly $8 - 3\cdot 2 + 3\cdot 1 - 1 = 4$ valid pure-chair coverings.
+  \end{enumerate}
+  To evaluate the $4$ fully mixed coverings analytically for general $N$, set $\epsilon := +1$ for $\SO(N)$ and $\epsilon := -1$ for $\Sp(n)$ ($N = 2n$). Integrating out the $6$ outer slice-$1$ links replaces each outer two-edge path by $\frac{1}{N}$ times its slice-$0$ counterpart (yielding the prefactor $N^{-6}$ together with the three inner-chair normalizations), and changing variables on the $6$ inner slice-$1$ links reduces a canonical fully mixed matching to the Haar integral over $(u_1, u_2, u_3) \in G^3$ of $\ReTr\prod_{r=1}^3 \frac{1}{2}(B_r - B_r^\dagger)$ with $B_1 = u_1 P_1 u_2^\dagger$, $B_2 = u_2 P_2 u_3^\dagger$, $B_3 = u_3 P_3 u_1^\dagger$ (with the $4$ matchings corresponding to the $4$ orientation signatures of $(P_1, P_2, P_3)$ producing the $4$ signed trace words of $X$ below). Expanding $\prod_{r=1}^3 \frac{1}{2}(B_r - B_r^\dagger)$ into $8$ monomials grouped by the number of adjoints $B_r^\dagger$ and applying the $2$-link Haar contractions ($\int U_{ij}(U^\dagger)_{kl} = \frac{1}{N}\delta_{il}\delta_{jk}$ and $\int U_{ij} U_{kl} = \frac{1}{N}\delta_{ik}\delta_{jl}$ for $\SO(N)$ or $\frac{1}{N} J_{ik} J_{jl}$ for $\Sp(n)$, where $J^2 = -\id_N$ supplies the sign $-\epsilon$ on each single-dagger loop) gives:
+  \begin{center}
+  \small
+  \begin{tabular}{@{}cccc@{}}
+  \toprule
+  Number of daggers & Multiplicity & Signed contraction factor & Contribution to $8$-term sum \\
+  \midrule
+  $0$ & $1$ & $+1$ & $+1$ \\
+  $1$ & $3$ & $-\epsilon/N$ & $-3\epsilon/N$ \\
+  $2$ & $3$ & $+1/N^2$ & $+3/N^2$ \\
+  $3$ & $1$ & $-1/N^2$ & $-1/N^2$ \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  Summing the $8$ terms yields $\frac{1}{8}(1 - \frac{3\epsilon}{N} + \frac{2}{N^2}) = \frac{(N-\epsilon)(N-2\epsilon)}{8N^2}$ (where all $8$ general-$N$ symbolic graph contractions over $(u_1, u_2, u_3)$ are independently derived from the invariant-tensor rules $J^T = \epsilon J$, $J^2 = \epsilon\id_N$, $J P_r^{\pm 1} = (P_r^{\mp 1})^T J$ in Layer~2), and summing over the $4$ surviving matchings yields the exact pointwise expression
+  \[
+    \frac{\beta^6 c_3^6}{N^6}\, \frac{(N - \epsilon)(N - 2\epsilon)}{8 N^2}\, X(P_0^{(1)}, P_0^{(2)}, P_0^{(3)}),
+  \]
+  where
+  \[
+    X(P_1, P_2, P_3) \;:=\; \ReTr(P_1^\dagger P_2^\dagger P_3) + \ReTr(P_1^\dagger P_3^\dagger P_2^\dagger) - \ReTr(P_1^\dagger P_3^\dagger P_2) + \ReTr(P_1^\dagger P_3 P_2).
+  \]
+  Expanding $8 F_0 = \ReTr((P_1 - P_1^\dagger)(P_2 - P_2^\dagger)(P_3 - P_3^\dagger))$ and applying trace cyclicity together with $\ReTr(W) = \ReTr(W^\dagger)$ shows that $X_{\mathrm{inv}}(P_1, P_2, P_3) := X(P_1^\dagger, P_2^\dagger, P_3^\dagger)$ satisfies the exact algebraic identity $X - X_{\mathrm{inv}} = 8 F_0$ identically (verified over non-commutative words in Layer~2, while Layer~4 Test~7 constructs the 20-vertex 24-edge geometry, enumerates all $57$ crossing $6$-cycles and all $540 = 512 + 24 + 4$ covers by exact combinatorics, and evaluates all $540$ 12-edge Weingarten contractions numerically in double precision to $< 10^{-13}$ on $\SO(3), \SO(4), \SU(2), \Sp(2)$). By Haar-inversion invariance $(P_1, P_2, P_3) \mapsto (P_1^\dagger, P_2^\dagger, P_3^\dagger)$ (sending $F_0 \mapsto -F_0$ and $X \mapsto X_{\mathrm{inv}}$), $2\mathbb{E}_0[X F_0] = \mathbb{E}_0[(X - X_{\mathrm{inv}}) F_0] = 8\mathbb{E}_0[F_0^2]$, hence $\mathbb{E}_0[X F_0] = 4\mathbb{E}_0[F_0^2]$. Combining the unmixed and mixed contributions gives the exact $O(\beta^6)$ law
+  \begin{equation}
+    \label{eq:triple_plaq_exact}
+    \bigl\langle \widetilde F\,\Theta_{1/2}(\widetilde F)\bigr\rangle
+    \;=\; -\frac{\beta^6}{N^6}\Bigl[\bigl(c_2^2 + c_3^2\bigr)^3 - \gamma_G\, c_3^6\Bigr]\,\mathbb{E}_0[F_0^2] + O(\beta^7),
+  \end{equation}
+  where $\mathbb{E}_0[F_0^2] > 0$ (since $F_0 = \ReTr(A_0^{(1)} A_0^{(2)} A_0^{(3)}) = +\frac{1}{2}\ReTr([A_0^{(1)}, A_0^{(2)}] A_0^{(3)}) \not\equiv 0$ on every non-Abelian $G$) and
+  \begin{align*}
+    \gamma_{\SO(N)} &= \frac{(N-1)(N-2)}{2 N^2} < \frac{1}{2} \qquad (N \ge 3), \\
+    \gamma_{\Sp(n)} &= \frac{(2n+1)(n+1)}{4 n^2}
+    \begin{cases} = \frac{3}{2}, & n = 1\; (\SU(2)), \\ \le \frac{15}{16} < 1, & n \ge 2 \end{cases}
+  \end{align*}
+  (with both rational inequalities $\gamma_{\SO(N)} < \frac{1}{2}$ and $\gamma_{\Sp(n)} \le \frac{15}{16} < 1$ for $n \ge 2$ formally proved over $\N$ in Lean~4: \path{mixed_chair_bound_SO}, \path{mixed_chair_bound_Sp}, and \path{mixed_chair_SU2_sign_flip}). Thus \eqref{eq:triple_plaq_exact} is strictly negative at all sufficiently small $\beta > 0$ for every $(c_2, c_3) \ne (0, 0)$ in $\SO(N)_{N\ge 3}$ and $\Sp(n)_{n\ge 2}$, and whenever $(c_2^2 + c_3^2)^3 > \frac{3}{2} c_3^6$ in $\SU(2)$.
+\end{itemize}
+This completes the proof of part (a).
+
+\medskip
+\noindent\textbf{Part (c) (Exact Gaussian cross-slab Schur complement for $c_1 = c_3 = 0$, $d \ge 3$):}
+Write $A_i(1, \vec y) = x_i e^{i \vec k \cdot \vec y}$, $A_i(0, \vec y) = y_i e^{i \vec k \cdot \vec y}$, and $A_0(0, \vec y) = \phi e^{i \vec k \cdot \vec y}$ ($\vec k \in [-\pi, \pi]^{d-1} \setminus \{0\}$), with $d_i := 1 - e^{i k_i}$, $D_i := |d_i|^2 = 4\sin^2(k_i/2) \in [0, 4]$, and $S := \|d\|^2 = \sum_{j=1}^{d-1} D_j$. Expanding the cross-slab Euclidean action defect $-K_{\mathrm{cross}}(\Pi_{1/2})$ to quadratic order around $U \equiv \id_N$ gives $\frac{1}{2}\sigma_{00}|\phi|^2 + \operatorname{Re}(\phi^* v^\dagger(x - y)) - \operatorname{Re}(x^\dagger M_{xy} y) + \text{half-space terms}$ (corresponding to $-\frac{1}{2}\sigma_{00}|\phi|^2 - \operatorname{Re}(\phi^* v^\dagger(x - y)) + \operatorname{Re}(x^\dagger M_{xy} y)$ in the Boltzmann exponent $K_{\mathrm{cross}}(\Pi_{1/2})$). Completing the square in $\phi$ and integrating out $\phi$ (whenever $\sigma_{00}(\vec k) > 0$) produces the cross-slab coupling $M_{\eff}(\vec k) = M_{xy}(\vec k) - \sigma_{00}(\vec k)^{-1} v(\vec k) v(\vec k)^\dagger$, which is positive-semidefinite on $d^\perp$ (with $\sigma_{00} > 0$) if and only if the affine block matrix $\mathcal{B}(\vec k) = \begin{pmatrix} \sigma_{00} & v^\dagger \\ v & M_{xy} \end{pmatrix} = c_0 \mathcal{B}_0 + c_2 \mathcal{B}_{\pg}$ is positive-semidefinite on $\C \oplus d^\perp$.
+
+Direct summation over the four crossing parallelograms on each spatial $(i, j)$-square (verified symbolically for $\sigma_{00}^{(\pg)}$, $v_{\pg}$, and the full $(d-1)\times(d-1)$ matrix $M_{\pg}(\vec k)$ in Layer~2, \path{certs/exact_q_cert.json}, for $d = 3, 4$) yields:
+\begin{align*}
+  \sigma_{00}^{(0)} &= S, &
+  \sigma_{00}^{(\pg)} &= 4(d-2) S - S^2 + \sum_{i=1}^{d-1} D_i^2, \\
+  v_0 &= d, &
+  (v_{\pg})_i &= d_i\bigl(4(d-2) - S + D_i\bigr), \\
+  M_0 &= \id_{d-1}, &
+  M_{\pg}(\vec k) &= \bigl(4(d-2) - 2 S\bigr)\id_{d-1} + \mathrm{diag}(D_i) + d\,d^\dagger.
+\end{align*}
+Hence on $(\phi, a) \in \C \oplus d^\perp$ ($d^\dagger a = 0$), $v_0^\dagger a = 0$ and $v_{\pg}^\dagger a = \sum_i \bar d_i D_i a_i$. At $\vec k = 0$, $\mathcal{B}(0) = \mathrm{diag}(0, (c_0 + 4(d-2) c_2)\id_{d-1})$, while for $\vec k \to 0$ we have $M_{\eff}(\vec k)|_{d^\perp} \to (c_0 + 4(d-2) c_2)\id_{d-1}|_{d^\perp}$ (forcing $c_0 + 4(d-2) c_2 \ge 0$), and at $\vec k = (\pi, \dots, \pi)$ we have $D_i = 4$, $v_{\pg}|_{d^\perp} = 0$, and $M_{\eff}|_{d^\perp} = (c_0 - 4(d-1) c_2)\id_{d-1}|_{d^\perp}$ (forcing $c_0 - 4(d-1) c_2 \ge 0$), establishing necessity of \eqref{eq:pg_gauss}. Note also that on $\vec k \ne 0$, since $0 \le S^2 - \sum_i D_i^2 \le 4(d-2) S$ (with equality $S^2 - \sum_i D_i^2 = 0$ on coordinate axes where $S = D_i$ and equality $S^2 - \sum_i D_i^2 = 4(d-2) S$ at $(\pi, \dots, \pi)$), we have $\sigma_{00}^{(\pg)}(\vec k) \in [0, 4(d-2) S]$; hence for $c_0 > 0$, $\sigma_{00}(\vec k) > 0$ holds for all $\vec k \ne 0$ (making $M_{\eff}(\vec k)$ everywhere well-defined on $[-\pi, \pi]^{d-1} \setminus \{0\}$) if and only if $c_2 > -\frac{c_0}{4(d-2)}$ (vanishing on coordinate axes at the lower endpoint $c_2 = -\frac{c_0}{4(d-2)}$).
+
+For sufficiency, since $\mathcal{B}(\vec k)$ is affine in $c_2$, it suffices to prove $\mathcal{B}(\vec k)|_{\C \oplus d^\perp} \succeq 0$ at both endpoints of \eqref{eq:pg_gauss}:
+\begin{itemize}
+  \item \emph{Lower endpoint $c_2 = -\frac{c_0}{4(d-2)}$:} Using $\sum_i \bar d_i D_i a_i = -\sum_i \bar d_i (S - D_i) a_i$ on $d^\perp$ and $0 \le S - D_i \le 2S - D_i$,
+  \begin{align*}
+    &(\phi, a)^\dagger\bigl(4(d-2)\mathcal{B}_0 - \mathcal{B}_{\pg}\bigr)(\phi, a) \\
+    &\qquad = \sum_{i=1}^{d-1}\Bigl(D_i(S - D_i)|\phi|^2 + (2S - D_i)|a_i|^2 + 2\operatorname{Re}\bigl(\phi^*\bar d_i(S - D_i) a_i\bigr)\Bigr) \\
+    &\qquad = \sum_{i=1}^{d-1}\left[\frac{1}{2S - D_i}\Bigl|(2S - D_i) a_i + d_i(S - D_i)\phi\Bigr|^2 + \frac{S D_i(S - D_i)}{2S - D_i}|\phi|^2\right] \;\ge\; 0.
+  \end{align*}
+  \item \emph{Upper endpoint $c_2 = +\frac{c_0}{4(d-1)}$:} Using $\sum_i \bar d_i D_i a_i = -\sum_i \bar d_i (4 - D_i) a_i$ on $d^\perp$, let $A_i := 8d - 12 - 2S + D_i = (4 - D_i) + 2\sum_{j\ne i}(4 - D_j) \ge 4 - D_i \ge 0$ and note $(8d - 12 - S + D_i) - (4 - D_i) = (4(d-1) - S) + 4(d-3) + 2 D_i \ge 0$ (whose integer counterpart is proved in Lean~4, \path{pg_schur_endpoint_bounds}). Completing the square term-by-term gives
+  \[
+    (\phi, a)^\dagger\bigl(4(d-1)\mathcal{B}_0 + \mathcal{B}_{\pg}\bigr)(\phi, a)
+    \;\ge\; \sum_{i=1}^{d-1}\Bigl(D_i(4 - D_i)|\phi|^2 + A_i|a_i|^2 - 2\operatorname{Re}\bigl(\phi^*\bar d_i(4 - D_i)a_i\bigr)\Bigr) \;\ge\; 0.
+  \]
+\end{itemize}
+Finally, for any interior point $c_2 \in (-\frac{c_0}{4(d-2)}, \frac{c_0}{4(d-1)})$ ($c_0 > 0$), $c_2$ is a convex combination of the two positive-semidefinite endpoints and the Wilson point $c_2 = 0$ with strictly positive weight $\lambda_0 > 0$ on $c_2 = 0$, where $\mathcal{B}_0(\vec k)|_{\C \oplus d^\perp} = \mathrm{diag}(S, \id_{d^\perp}) \succ 0$ strictly for all $\vec k \ne 0$. Hence $\mathcal{B}(\vec k)|_{\C \oplus d^\perp} \succeq \lambda_0 c_0\,\mathrm{diag}(S, \id_{d^\perp}) \succ 0$, which forces $M_{\eff}(\vec k)|_{d^\perp} \succeq \lambda_0 c_0 \id_{d^\perp} \succ 0$ strictly for all $\vec k \ne 0$ on the open interval $(-\frac{c_0}{4(d-2)}, \frac{c_0}{4(d-1)})$, whereas at $c_2 = \frac{c_0}{4(d-1)}$ it has a transverse kernel at $\vec k = (\pi, \dots, \pi)$.
+
+\medskip
+\noindent\textbf{Part (d) (Full-torus all-$\beta$ factorial breakdown for $G = \U(1)$, $c_1 = c_3 = 0, c_2 \ne 0$):}
+Notice that the $\theta_{1/2}$-commuting bijection $\sigma'$ in \eqref{eq:sigma_prime} sends every plaquette $P_p \mapsto -P_p$ and every 3D parallelogram (the boundary of three faces of a 3-cube) $W(H) \mapsto (-1)^3 W(H) = -W(H)$, mapping $(c_0, c_2) \mapsto (-c_0, -c_2)$. Applying $\sigma'$ if $c_0 < 0$, we may assume without loss of generality $c_0 \ge 0$ and $c_2 \ne 0$ (of either sign).
+
+Apply Lemma~\ref{lem:one_cut}(a)--(b) on the full periodic torus $T_L^d$ ($L \ge 4$ even, $d \ge 3$) to the dressed single-plaquette observable $\widetilde F_k(U) := e^{-\mathcal{H}_+(U)} \sin(k P_1)$, where $P_1 = u_1 + v_1 + w_1 + z_1$ is a single oriented spatial plaquette on square $Q_0$ in slice $y_0 = 1$ (oriented around the boundary $u_1, v_1, w_1, z_1$, with mirror $P_0 = u_0 + v_0 + w_0 + z_0$ in slice $y_0 = 0$). Using $\sin(k P_1)\sin(k P_0) = \frac{1}{2}(\cos(k(P_1 - P_0)) - \cos(k(P_1 + P_0)))$ gives
+\[
+  Z_{\beta,\mathbf{c}}\,\bigl\langle \widetilde F_k\,\Theta_{1/2}(\widetilde F_k)\bigr\rangle
+  \;=\; \frac{Z_{\mathrm{far}}}{2}\bigl(T_-(k) - T_+(k)\bigr),
+\]
+where $T_\pm(k) := \int \cos(k(P_1 \pm P_0))\, \exp(\beta K_{\mathrm{cross}}(\Pi_{1/2}))\, dU_{\mathrm{sl}}$. Expand every crossing plaquette and every crossing parallelogram in $\exp(\beta K_{\mathrm{cross}}(\Pi_{1/2}))$ by Jacobi--Anger, $e^{\gamma\cos\phi} = \sum_{n\in\Z} I_n(\gamma) e^{i n\phi}$, with indices $\{m_e\}$ on crossing plaquettes ($\gamma = \beta c_0 \ge 0$) and $\{p_\ell\}$ on crossing parallelograms ($\gamma = \beta c_2 \ne 0$).
+\begin{enumerate}
+  \item \emph{Exact uniform positivity of $T_+(k)$ via $\Z_2$ 2-cycle homology:} For any spatial edge $e$ of the $(d-1)$-dimensional spatial torus $T_L^{d-1}$, define $s(e) := (\text{net power of } e_1) + (\text{net power of } e_0) \bmod 2$. Every crossing plaquette contributes $1 + (-1) \equiv 0 \pmod 2$ to $s(e)$; the target $k(P_1 + P_0)$ contributes $k + k = 2k \equiv 0 \pmod 2$ to $s(e)$; and every crossing parallelogram supported on spatial square $Q \subset T_L^{d-1}$ contributes $+1 \pmod 2$ to each of the $4$ boundary edges of $Q$. Therefore, for every index assignment contributing to $T_+(k)$, the $\Z_2$ 2-chain $\sum_Q (\sum_{\ell \in Q} p_\ell \bmod 2)\, Q$ has zero $\Z_2$-boundary, i.e.\ is a $\Z_2$ 2-cycle in $T_L^{d-1}$. Because every elementary 3-cube boundary has $6$ (even) faces and every coordinate 2-torus generator of $H_2(T_L^{d-1}; \Z_2)$ has $L^2$ (even) faces ($L$ is even), every $\Z_2$ 2-cycle in $T_L^{d-1}$ has \emph{even} total multiplicity: $\sum_\ell p_\ell \equiv 0 \pmod 2$. Since $I_p(\beta c_2) = (\operatorname{sgn} c_2)^p I_p(\beta |c_2|)$ and $I_{m_e}(\beta c_0) \ge 0$ (as $c_0 \ge 0$), \emph{every single term} in the full-torus expansion of $T_+(k)$ is non-negative for both $c_2 > 0$ and $c_2 < 0$. Choosing the complementary central parallelogram pair $\mathrm{PG1} = u_1 + v_1 + w_0 + z_0$ and $\mathrm{PG2} = w_1 + z_1 + u_0 + v_0$ (which satisfy $\mathrm{PG1} + \mathrm{PG2} = P_1 + P_0$) and retaining only the single non-negative term $p_{\mathrm{PG1}} = k$, $p_{\mathrm{PG2}} = k$ (all other $p_\ell = 0, m_e = 0$) gives
+  \[
+    T_+(k) \;\ge\; I_k(\beta |c_2|)^2\, I_0(\beta |c_2|)^{|\mathcal{S}_2^{\mathrm{cross}}| - 2}\, I_0(\beta c_0)^{|\mathcal{S}_0^{\mathrm{cross}}|}
+    \;\ge\; \frac{(\beta |c_2| / 2)^{2k}}{(k!)^2}.
+  \]
+  \item \emph{Super-exponential upper bound on $|T_-(k)|$:} Let $\mathcal{L}_{\mathrm{sq}}$ denote the set of all crossing plaquettes and parallelograms touching at least one of the $8$ edges of $P_1 \cup P_0$. Each of the $4$ boundary edges of $Q_0$ belongs to $2(d-2) - 1$ other spatial squares in $T_L^{d-1}$ (each carrying $4$ crossing parallelograms), giving $4 + 4\cdot 4(2(d-2) - 1) = 32d - 76$ crossing parallelograms and $|\mathcal{L}_{\mathrm{sq}}| = 4 + (32d - 76) = 32d - 72$ total loops ($24$ in $d = 3$, $56$ in $d = 4$, $88$ in $d = 5$; arithmetic simplification checked in Lean~4, \path{crossing_loop_count_general_d}). Let $w_- = (+1,+1,+1,+1;\; -1,-1,-1,-1)$ be the link-weight vector of $P_1 - P_0$ on $(u_1, v_1, w_1, z_1;\; u_0, v_0, w_0, z_0)$. Geometrically, in every dimension $d \ge 3$:
+  \begin{itemize}
+    \item Each of the $4$ crossing plaquettes $e_1 - e_0$ ($e \in Q_0$) has $v \cdot w_- = (+1)(+1) + (-1)(-1) = +2$, so $|v \cdot w_-| = 2$.
+    \item Each of the $4$ central parallelograms on $Q_0$ traverses two edges of $Q_0$ on slice $1$ and the opposite two edges of $Q_0$ on slice $0$ with the \emph{same} orientation around $Q_0$, so $v \cdot w_- = (+1+1) + (-1-1) = 0$.
+    \item Each neighboring crossing parallelogram supported on an adjacent square $Q \ne Q_0$ shares at most one spatial edge $e = Q \cap Q_0$ with $Q_0$, and traverses $e$ on \emph{either} slice $1$ \emph{or} slice $0$ (never both, because a parallelogram uses opposite pairs of edges of $Q$ on slices $1$ and $0$), so $|v \cdot w_-| = 1$.
+  \end{itemize}
+  Hence $|v \cdot w_-| \le 2$ universally in every $d \ge 3$ (also checked exhaustively across $\Z^4$ in Layer~2, \path{certs/exact_q_cert.json}). Hitting $k(P_1 - P_0)$ (dot product $8k$ with $w_-$) therefore forces $M := \sum_{\ell \in \mathcal{L}_{\mathrm{sq}}} |n_\ell|$ to satisfy $2 M \ge 8k \implies M \ge 4k$ (\path{target_minus_order_lower_bound} in Lean~4). Bounding all outside loops by the $k$-independent torus constant $C_{\mathrm{torus}} := \exp(\beta \sum_{\ell \notin \mathcal{L}_{\mathrm{sq}}} |c_\ell|)$ and using $|I_n(x)| \le \frac{(|x|/2)^{|n|} e^{|x|}}{|n|!}$ together with the multinomial theorem gives, for $C_0 := \sum_{\ell \in \mathcal{L}_{\mathrm{sq}}} \beta |c_\ell|$ and all $4k \ge 2 C_0$,
+  \[
+    \bigl|T_-(k)\bigr| \;\le\; C_{\mathrm{torus}} e^{C_0} \sum_{M = 4k}^{\infty} \frac{C_0^M}{M!}
+    \;\le\; 2\, C_{\mathrm{torus}} e^{C_0}\, \frac{C_0^{4k}}{(4k)!}.
+  \]
+\end{enumerate}
+Comparing the lower bound on $T_+(k)$ directly against the upper bound on $|T_-(k)|$ (without dividing by $|T_-(k)|$, which may vanish at $c_0 = 0$), by \path{torus_u1_factorial_dominance} in Lean~4 ($(4k)! > C^k (k!)^2$ for all $k \ge \max(1, C/2)$), for all sufficiently large $k \ge 1$ we have
+\[
+  T_+(k) \;\ge\; \frac{(\beta |c_2|/2)^{2k}}{(k!)^2} \;>\; 2\, C_{\mathrm{torus}} e^{C_0}\, \frac{C_0^{4k}}{(4k)!} \;\ge\; \bigl|T_-(k)\bigr|,
+\]
+so $T_-(k) - T_+(k) < 0$ and $\langle \widetilde F_k\,\Theta_{1/2}(\widetilde F_k)\rangle < 0$ for all sufficiently large $k$ at every finite $\beta \in (0, \infty)$.
+\end{proof}
+
+\begin{remark}[Exact closed-form 3-index 1-square Gauss-law Bessel witness]
+\label{rem:1sq_bessel}
+On an open 1-square spatial slice ($4$ crossing plaquettes $e_1 - e_0$ with $A = \beta c_0$, $4$ crossing parallelograms $\mathrm{PG1} = u_1+v_1+w_0+z_0$, $\mathrm{PG2} = w_1+z_1+u_0+v_0$, $\mathrm{PG3} = v_1+w_1+z_0+u_0$, $\mathrm{PG4} = z_1+u_1+v_0+w_0$ with $B = \beta c_2$ and indices $p_1, p_2, p_3, p_4 \in \Z$, full Gauss-law integration retained), the $8$ link-balance equations determine the four plaquette indices $m_u = k - p_1 - p_4$, $m_v = k - p_1 - p_3$, $m_w = k - p_2 - p_3$, $m_z = k - p_2 - p_4$ subject to the \emph{single} compatibility constraint $p_1 + p_2 + p_3 + p_4 = 2k$ (for $T_+(k)$) or $p_1 + p_2 + p_3 + p_4 = 0$ (for $T_-(k)$), leaving three independent integer indices. Setting $r_1 := p_1 + p_4$ and $r_2 := p_1 + p_3$ reduces $T_\pm(k)$ to the exact 3-index Bessel sums
+\begin{align*}
+  T_+(k) &= \sum_{r_1, r_2 \in \Z} I_{k-r_1}(A)^2 I_{k-r_2}(A)^2 \sum_{p_1 \in \Z} I_{p_1}(B)\, I_{2k+p_1-r_1-r_2}(B)\, I_{r_2-p_1}(B)\, I_{r_1-p_1}(B), \\
+  T_-(k) &= \sum_{r_1, r_2 \in \Z} I_{k-r_1}(A) I_{k+r_1}(A) I_{k-r_2}(A) I_{k+r_2}(A) \sum_{p_1 \in \Z} I_{p_1}(B)\, I_{p_1-r_1-r_2}(B)\, I_{r_2-p_1}(B)\, I_{r_1-p_1}(B),
+\end{align*}
+where the 3-index triangle inequality $|m_u| + |m_v| + |m_w| + |m_z| \ge m_u + m_v + m_w + m_z = 4k$ whenever $p_1 + p_2 + p_3 + p_4 = 0$ (\path{target_minus_3index_triangle_bound} in Lean~4) enforces the $(4k)!$ separation, while at $A = 0, k = 1$ we recover $T_+(1)|_{A=0} = \sum_{p\in\Z} I_p(B)^2 I_{1-p}(B)^2 = \frac{B^2}{2} + O(B^4)$ (matching Theorem~\ref{thm:link_rp}(a)'s $-\frac{1}{4}\beta^2 c_2^2$ correlator). Layer~3 (\path{certs/interval_cert.json}) encloses both $T_+(k)$ and $T_-(k)$ with rigorous two-sided infinite-series truncation tails in both 256-bit Arb and 85-digit \texttt{mpmath.iv} strictly inside the 4D Gaussian window ($c_0 = 1, c_2 = \pm\frac{1}{20}$, $|c_2/c_0| = 0.05 < \frac{1}{12}$): certifying that \emph{every} $1 \le k < k^*$ satisfies $T_+(k)/T_-(k) < 1$ in both libraries, the exact minimal sign-flip modes are $k^* = 6$ at $\beta = \frac{1}{2}$ ($T_+/T_- \in [2.93387855, 2.93387856] > 1$) and $k^* = 12$ at $\beta = 1$ ($T_+/T_- \in [2.80610682, 2.80610683] > 1$). As an independent numerical sanity check of the exact 3-index Bessel formulas themselves (free of Bessel code), Layer~4 (Test~8) compares them against direct 5-angle periodic trapezoidal quadrature on float64-clean instances ($(A, B, k) = (0.5, 0.025, 1), (0.5, 0.025, 2), (0, 0.5, 1)$, and the direct sign-flip $(0.8, 0.4, 2)$), while the deep-cancellation minimal modes $k^* = 6, 12$ and all intermediate $1 \le k < k^*$ are certified exclusively by Layer~3's 256-bit Arb and 85-digit \texttt{mpmath.iv} dual enclosures.
+\end{remark}
+
+\section{Bachas Potential Convexity, Parity-Odd Violations, and Certified 4D Ghost-Pole Thresholds}
+\label{sec:bachas_ghost}
+
+We now derive the direct physical consequences of Theorems~\ref{thm:site_rp} and \ref{thm:link_rp} for static quark--antiquark potentials, effective-mass plateaus, and 4D ghost-pole thresholds.
+
+\begin{theorem}[Even-step Bachas concavity, staggered odd-step oscillations, and 4D ghost-pole thresholds]
+\label{thm:bachas_ghost}
+Let $W(R, T) := \langle \frac{1}{N}\ReTr\, W_{\mathrm{rect}}(R, T)\rangle_{\beta,\mathbf{c}}$ denote the rectangular $R \times T$ Wilson loop on $T_L^d$ ($L$ even).
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Exact even-step Bachas monotonicity, concavity, and effective-mass monotonicity ($c_1 \ge 0$):} For every six-link action \eqref{eq:gibbs} with $c_1 \ge 0$ (arbitrary $c_0, c_2, c_3 \in \R$, including the 3D on-shell-improved window $x \in [\frac{1}{12}, \frac{5}{48})$), site-$\RP$ (Theorem~\ref{thm:site_rp}(a)) implies unconditionally in finite volume that for every even $R = 2k \ge 2$ with $2k + 2 \le L$ and every even $T = 2t \ge 2$ with $2t \le L$,
+  \begin{equation}
+    \label{eq:even_bachas_W}
+    W(2k, 2t)^2 \;\le\; W(2k - 2, 2t)\, W(2k + 2, 2t),
+  \end{equation}
+  and whenever the thermodynamic static potential $V(2k) := -\lim_{t\to\infty}\lim_{L\to\infty}\frac{1}{2t}\ln W(2k, 2t)$ exists with $W(2k, 2t) > 0$, it satisfies
+  \begin{equation}
+    \label{eq:even_bachas_V}
+    V(2k) \;\ge\; \frac{1}{2}\bigl(V(2k-2) + V(2k+2)\bigr), \qquad V(2k+2) \;\ge\; V(2k).
+  \end{equation}
+  Moreover, for every continuous gauge-invariant observable $\mathcal{O}(0)$ supported on the single time slice $y_0 = 0$ that is $\Theta_0$-real ($\Theta_0 \mathcal{O}(0) = \mathcal{O}(0)$), its time-translated correlator $C(2t) := \langle \mathcal{O}(0)\,\mathcal{O}(2t)\rangle$ satisfies $C(2t) \ge 0$ ($0 \le 2t \le L$) and $C(2t+2)^2 \le C(2t) C(2t+4)$ ($2t + 4 \le L$); in particular, whenever $C(2t+2) > 0$ (which automatically forces $C(2t) > 0$ and $C(2t+4) > 0$), the even-step effective mass $m_{\eff}^{(2)}(2t) := -\frac{1}{2}\ln\frac{C(2t+2)}{C(2t)}$ is finite and monotone non-increasing: $m_{\eff}^{(2)}(2t) \ge m_{\eff}^{(2)}(2t+2)$.
+  \item[\textup{(b)}] \textbf{Odd-step staggered oscillations when $c_1 > 0$ vs site-$\RP$ violation when $c_1 < 0$:} On the exact 2D $\U(1)$ single-column open-boundary strip (Boltzmann exponent $\mathcal{H} = \beta\sum_t [c_0 \cos\theta_t + c_1 \cos(\theta_t + \theta_{t+1})]$ with normalized Haar measure $\frac{d\theta}{2\pi}$) in the $L \to \infty$ Perron--Frobenius ground-state limit (ground state $v_0 > 0$, leading eigenvalue $\lambda_0 > 0$), the site-reflection kernel $(R K)(\theta, \theta') = \exp(\beta[\frac{c_0}{2}(\cos\theta + \cos\theta') + c_1\cos(\theta'-\theta)])$ is positive-semidefinite iff $c_1 \ge 0$, while the single-slice transfer operator $K = R(RK)$ has negative real eigenvalues in the parity-odd sector whenever $c_1 > 0$. Consequently, writing $C_{\sin}(m) := \lambda_0^{-m}\langle v_0, \sin\theta\, K^m (\sin\theta\, v_0)\rangle$:
+  \begin{itemize}
+    \item For $c_1 > 0$, $(-1)^m C_{\sin}(m) > 0$ for all $m \ge 1$ (preserving site-$\RP$ since $C_{\sin}(2k+1) \le 0$, while breaking link-$\RP$); at $c_0 = 0, c_1 > 0$, $W(1, 2k+1) = 0$ identically while $W(1, 2k) = \bigl(I_1(\beta c_1)/I_0(\beta c_1)\bigr)^k > 0$.
+    \item For $c_1 < 0$ (Symanzik, Iwasaki, DBW2), $C_{\sin}(m) > 0$ for every $m \ge 1$ and every $\beta > 0$, directly violating site-$\RP$ ($C_{\sin}(2k+1) \le 0$) at every odd $m = 2k+1$.
+  \end{itemize}
+  \item[\textup{(c)}] \textbf{Exact 4D tree-level ghost-pole, complex-collision, and zone-corner thresholds ($c_1 < 0, c_2 = c_3 = 0$):} Write $\gamma := -c_1 > 0$ and $c_0 = 1 + 8\gamma$. For \emph{real} Euclidean four-momentum $k = (k_0, \vec p) \in [-\pi, \pi]^4$ with $z_\mu := e^{i k_\mu}$, $d_\mu := z_\mu - 1$, and $\hat k_\mu^2 := (z_\mu - 1)(z_\mu^{-1} - 1) = 4\sin^2(k_\mu/2)$, the transverse gluon quadratic action density on $d(k)^\dagger a = 0$ admits the ambient coordinate-diagonal representation $2 S^{(2)}(a, k) = a^\dagger D(k) a$ with $D_{\nu\nu}(k) = \hat k^2 + \gamma\sum_{\alpha=0}^{3} \hat k_\alpha^4 + \gamma \hat k^2 \hat k_\nu^2$. Analytically continuing the Laurent-polynomial propagator symbol $M(k)$ in temporal momentum $k_0 \mapsto i E$ via $z_0 \mapsto e^{-E}$, $z_0^{-1} \mapsto e^{E}$ (so $\hat k_0^2 = (z_0 - 1)(z_0^{-1} - 1) \mapsto (e^{-E} - 1)(e^{E} - 1) = 2(1 - \cosh E) =: X$, rather than the non-analytic Hermitian norm $|d_0(iE)|^2$), any $k_0$-independent spatial polarization $a$ that is an exact eigenvector of $M(k)$ for all real $k_0$ remains an exact eigenvector of the analytically continued symbol $M(iE, \vec p)$:
+  \begin{itemize}
+    \item For every spatial momentum $\vec p$ possessing a coordinate transverse polarization $a = e_\nu$ ($\nu \in \{1, 2, 3\}$ with $p_\nu = 0$, $a_0 = 0$; including $\vec p = 0$, on-axis $\vec p = (p, 0, 0)$, and $\vec p = (\pi, 0, 0)$), the analytically continued eigenvalue $D_{\nu\nu}(iE, \vec p)$ vanishes precisely when
+    \begin{equation}
+      \label{eq:ghost_disp}
+      \gamma X^2 + X + P(\vec p) \;=\; 0, \qquad P(\vec p) := \sum_{j=1}^{3} \hat p_j^2 (1 + \gamma \hat p_j^2).
+    \end{equation}
+    Whenever the discriminant $1 - 4\gamma P(\vec p) \ne 0$, the free (tree-level) gluon propagator admits the partial-fraction decomposition
+    \[
+      \frac{1}{\gamma(X - X_+)(X - X_-)} \;=\; \frac{1}{\sqrt{1 - 4\gamma P}}\Bigl(\frac{1}{X - X_+} - \frac{1}{X - X_-}\Bigr),
+    \]
+    which for $4\gamma P(\vec p) < 1$ exhibits opposite-sign real residues (positive residue at the physical pole $X_+$, negative residue at the unphysical tree-level ghost pole $X_-$, in accordance with the Krein-space analysis of \cite{LuscherWeisz1984} and the RG-action free-propagator study \cite{Necco2004}), coalesces into a double pole at $4\gamma P(\vec p) = 1$, and splits into a complex-conjugate pole pair for $4\gamma P(\vec p) > 1$. At $\vec p = 0$, the tree-level ghost pole lies at exact real energy
+    \begin{equation}
+      \label{eq:e_ghost_0}
+      E_{\mathrm{ghost}}(0) \;=\; \operatorname{arccosh}\!\Bigl(1 + \frac{1}{2\gamma}\Bigr).
+    \end{equation}
+    As $|\vec p|$ increases, the physical pole and tree-level ghost pole collide when $4\gamma P(\vec p) = 1$, at exact collision energy
+    \begin{equation}
+      \label{eq:e_coll}
+      E_{\mathrm{coll}} \;=\; \operatorname{arccosh}\!\Bigl(1 + \frac{1}{4\gamma}\Bigr), \qquad
+      p_c \;=\; 2\arcsin\!\sqrt{\frac{\sqrt{2} - 1}{8\gamma}} \quad \Bigl(\gamma \ge \frac{\sqrt{2} - 1}{8} \approx 0.05178\Bigr),
+    \end{equation}
+    above which ($4\gamma P(\vec p) > 1$) they split into a complex-conjugate pair $E = E_R \pm i E_I$ (for $\gamma < \frac{\sqrt{2}-1}{8}$, on-axis collision does not occur in $[0, \pi]$).
+    \item At the 3D Brillouin-zone corner $\vec p = (\pi, \pi, \pi)$ ($\hat p_1^2 = \hat p_2^2 = \hat p_3^2 = 4$), the two $k_0$-independent spatial transverse polarizations ($a_0 = 0$, $\vec d(\vec p)^\dagger \vec a = 0$) carry the uniform shift $4\gamma \hat k^2$ (making $M(iE, \vec p)$ scalar on this two-dimensional subspace) and solve the exact modified dispersion equation (\path{zone_corner_4d_dispersion_exact} in Lean~4)
+    \begin{equation}
+      \label{eq:corner_disp}
+      \gamma X^2 + (1 + 4\gamma) X + 12(1 + 8\gamma) \;=\; 0.
+    \end{equation}
+  \end{itemize}
+  Certified 256-bit Arb and 85-digit \texttt{mpmath.iv} enclosures for Symanzik, Iwasaki, and DBW2 are listed in Table~\ref{tab:ghosts}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For part (a), center the rectangular Wilson loop $W_{\mathrm{rect}}(2k, 2t)$ across the site hyperplane $\Pi_0$ along the spatial axis $\hat 1$ (using hypercubic symmetry to reflect in $\hat 1$). Splitting $W_{\mathrm{rect}}(2k, 2t)$ across $\Pi_0$ writes it as $\frac{1}{N}\sum_{a,b=1}^{N} \langle (A_+)_{ab}\,\Theta_0((B_+)_{ab})\rangle$, where $A_+$ (resp.\ $B_+$) is the open Wilson staple of spatial extent $k-1$ (resp.\ $k+1$) and temporal extent $2t$ supported on $y_1 \ge 0$ (fitting inside $T_L^d$ since $2k + 2 \le L$). Because Theorem~\ref{thm:site_rp}(a) guarantees $\langle F\,\Theta_0 F\rangle \ge 0$ for \emph{all} continuous observables supported on $\Lambda_+$ (including the open color matrix elements $(A_+)_{ab}$ and $(B_+)_{ab}$), the sesquilinear form $\langle\cdot, \cdot\rangle_{\Theta_0}$ is positive-semidefinite on $C(\Lambda_+)$, and Cauchy--Schwarz summed over $a, b$ yields \eqref{eq:even_bachas_W} \cite{Bachas1986}. Under existence of $V(2k)$ with $W(2k, 2t) > 0$, taking $-\frac{1}{2t}\ln(\cdot)$ yields even-step concavity $V(2k) \ge \frac{1}{2}(V(2k-2) + V(2k+2))$; combined with $V(0) = 0$ and $V(2k) \ge 0$ (since $W(2k, 2t) \le 1$), a concave non-negative function on $2\Z_{\ge 0}$ is non-decreasing, proving \eqref{eq:even_bachas_V}. Similarly, shifting $\mathcal{O}(0)\mathcal{O}(2t)$ to $\mathcal{O}(-t)\mathcal{O}(t) = \Theta_0(\mathcal{O}(t))\mathcal{O}(t)$ gives $C(2t) \ge 0$ and Cauchy--Schwarz gives $C(2t+2)^2 \le C(2t) C(2t+4)$ whenever $2t + 4 \le L$; whenever $C(2t+2) > 0$, both $C(2t)$ and $C(2t+4)$ are strictly positive, yielding $m_{\eff}^{(2)}(2t) \ge m_{\eff}^{(2)}(2t+2)$.
+
+For part (b), on the 2D open-boundary strip, the site reflection $\theta_0$ maps $\theta_t \mapsto -\theta_{-t-1}$, so $(RK)(\theta, \theta') = K(-\theta, \theta') = \exp(\beta[\frac{c_0}{2}(\cos\theta + \cos\theta') + c_1\cos(\theta' - \theta)])$. Expanding $\exp(\beta c_1 \cos(\theta'-\theta)) = \sum_{n\in\Z} I_n(\beta c_1) e^{in(\theta'-\theta)}$ shows that $RK \succeq 0 \iff c_1 \ge 0$. Under $c_1 > 0$, $RK$ is strictly positive-definite on parity-odd functions $\sin(n\theta)$, while $(Rf)(\theta) = f(-\theta) = -f(\theta)$ on parity-odd functions, so $K = R(RK)$ is strictly negative-definite on the parity-odd subspace, forcing $(-1)^m C_{\sin}(m) > 0$. At $c_0 = 0, c_1 > 0$, $K(\theta, \theta') = \exp(\beta c_1 \cos(\theta + \theta'))$ has ground state $v_0 \equiv 1$, $\lambda_0 = I_0(\beta c_1)$, and action $K(e^{i n\theta}) = I_n(\beta c_1) e^{-i n\theta}$; applying $D = e^{i\theta}$ and $K$ alternately sends $1 \xrightarrow{D} e^{i\theta} \xrightarrow{K} I_1 e^{-i\theta} \xrightarrow{D} I_1 \cdot 1$, so after $T$ steps the state is proportional to $e^{i\theta}$ for odd $T$ (inner product $0$ with $v_0 \equiv 1$, giving $W(1, 2k+1) = 0$) and to $(I_1(\beta c_1)/I_0(\beta c_1))^k \cdot 1$ for even $T = 2k$ (giving $W(1, 2k) = (I_1(\beta c_1)/I_0(\beta c_1))^k > 0$). Conversely, for $c_1 < 0$, write the folded odd-sector kernel on $(0, \pi)^2$:
+\[
+  K_{\mathrm{odd}}(\theta, \theta') \;:=\; K(\theta, \theta') - K(\theta, -\theta')
+  \;=\; 2\, e^{\frac{\beta c_0}{2}(\cos\theta + \cos\theta') + \beta c_1 \cos\theta\cos\theta'}\, \sinh\!\bigl(\beta|c_1|\sin\theta\sin\theta'\bigr) \;>\; 0
+\]
+pointwise everywhere on $(0, \pi)^2$. Since the Perron--Frobenius ground state $v_0(\theta) > 0$ is even and $\sin\theta > 0$ on $(0, \pi)$, $(K_{\mathrm{odd}})^m$ is pointwise strictly positive for every $m \ge 1$, forcing $C_{\sin}(m) = 2\lambda_0^{-m}\iint_{(0,\pi)^2} v_0(\theta)\sin\theta\, (K_{\mathrm{odd}})^m(\theta, \theta')\, \sin\theta' v_0(\theta')\, d\theta\, d\theta' > 0$ for every $m \ge 1$ and every $c_0 \in \R, \beta > 0$ (directly violating site-$\RP$ at every odd $m = 2k+1$).
+
+For part (c), first take real Euclidean momentum $k = (k_0, \vec p) \in [-\pi, \pi]^4$ with $z_\mu = e^{i k_\mu}$, $d_\mu = z_\mu - 1$, and $\hat k_\mu^2 = (z_\mu - 1)(z_\mu^{-1} - 1) = 4\sin^2(k_\mu/2)$. Substituting $c_0 = 1 + 8\gamma$, $c_1 = -\gamma$, and $2(1 + \cos k_\mu) = 4 - \hat k_\mu^2$ into the transverse quadratic form on $d(k)^\dagger a = 0$ yields
+\[
+  \sum_{\mu<\nu} \bigl(1 + \gamma(\hat k_\mu^2 + \hat k_\nu^2)\bigr) |P_{\mu\nu}|^2
+  \;=\; \sum_{\nu=0}^{3} \Bigl(\hat k^2 + \gamma\sum_{\alpha=0}^{3} \hat k_\alpha^4 + \gamma \hat k^2 \hat k_\nu^2\Bigr) |a_\nu|^2
+\]
+(matching $2 S_{\LW}^{(2)}$ in \eqref{eq:hessian_diag} at $x = 0$ when $\gamma = \frac{1}{12}$). Each matrix entry of the Euclidean Hessian $M(k)$ is a Laurent polynomial in $(z_0, z_0^{-1})$ and $(z_j, z_j^{-1})$, whose analytic continuation to $k_0 = i E$ replaces $z_0 \mapsto e^{-E}$, $z_0^{-1} \mapsto e^{E}$ and $\hat k_0^2 \mapsto (e^{-E} - 1)(e^E - 1) = 2(1 - \cosh E) = X$. When $p_\nu = 0$ ($\nu \in \{1, 2, 3\}$), the $k_0$-independent coordinate vector $a = e_\nu$ satisfies $d(k)^\dagger e_\nu = 0$ for all real $k_0$ and is an exact eigenvector of $M(k)$ with Laurent-polynomial eigenvalue $D_{\nu\nu}(k) = \gamma \hat k_0^4 + \hat k_0^2 + P(\vec p)$; by analytic continuation in $z_0$, $M(iE, \vec p) e_\nu = (\gamma X^2 + X + P(\vec p)) e_\nu$, yielding \eqref{eq:ghost_disp}, roots $X_\pm = (-1 \pm \sqrt{1 - 4\gamma P})/(2\gamma)$, and the partial-fraction decomposition for $1 - 4\gamma P \ne 0$. At $P = 0$, $X_+ = 0$ and $X_- = -1/\gamma$, giving \eqref{eq:e_ghost_0}. The discriminant $1 - 4\gamma P$ vanishes at $P = \frac{1}{4\gamma}$, giving $X = -\frac{1}{2\gamma}$ and $\cosh E_{\mathrm{coll}} = 1 + \frac{1}{4\gamma}$; for on-axis momentum $\vec p = (p, 0, 0)$, solving $\gamma u^2 + u - \frac{1}{4\gamma} = 0$ for $u = 4\sin^2(p/2) \in [0, 4]$ yields $u = (\sqrt{2} - 1)/(2\gamma)$, which lies in $[0, 4]$ iff $\gamma \ge (\sqrt{2} - 1)/8$, giving \eqref{eq:e_coll}. Finally, at the 3D zone corner $\vec p = (\pi, \pi, \pi)$ ($\hat p_1^2 = \hat p_2^2 = \hat p_3^2 = 4$), every $k_0$-independent spatial transverse vector ($a_0 = 0$, $\vec d(\vec p)^\dagger \vec a = 0$) satisfies $d(k)^\dagger a = 0$ for all real $k_0$ and has $\hat k_\nu^2 = 4$ on every nonzero component, giving the exact Laurent-polynomial eigenvalue $(X + 12) + \gamma(X^2 + 48) + 4\gamma(X + 12) = \gamma X^2 + (1 + 4\gamma) X + 12(1 + 8\gamma)$ under analytic continuation, i.e.\ \eqref{eq:corner_disp}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Certified 4D tree-level ghost-pole thresholds (in lattice units $a = 1$) for standard $c_1 < 0$ rectangular improved actions ($c_0 = 1 - 8 c_1$, $c_2 = c_3 = 0$), independently enclosed in 256-bit Arb and 85-digit \texttt{mpmath.iv} with outward \texttt{Decimal} rounding (\texttt{certs/interval\_cert.json}; complex entries are displayed rounded to $9$ decimal places from their certified real and imaginary enclosures).}
+\label{tab:ghosts}
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.18}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Action ($c_1$)} & $E_{\mathrm{ghost}}(0)$ & $E_{\mathrm{coll}}$ & $p_c$ (on-axis) & $E(\pi, 0, 0)$ (approx.) & $E(\pi, \pi, \pi)$ (approx.) \\
+\midrule
+Symanzik ($-\frac{1}{12}$) & $[2.6339157938, 2.6339157939]$ & $[2.0634370688, 2.0634370689]$ & $[1.8158832869, 1.8158832870]$ & $2.256767930 \pm 0.594502723\,i$ & $2.811214709 \pm 0.928354037\,i$ \\
+Iwasaki ($-0.331$)         & $[1.5714025402, 1.5714025403]$ & $[1.1624835323, 1.1624835324]$ & $[0.8132375915, 0.8132375916]$ & $1.830452656 \pm 0.989892013\,i$ & $2.510286835 \pm 1.109878436\,i$ \\
+DBW2 ($-1.4088$)           & $[0.8193945443, 0.8193945444]$ & $[0.5872692540, 0.5872692541]$ & $[0.3858062900, 0.3858062901]$ & $1.617601179 \pm 1.104629081\,i$ & $2.390836659 \pm 1.164302464\,i$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Notice from Table~\ref{tab:ghosts} (confirming and sharpening the free-propagator ghost-scale analysis of \cite{LuscherWeisz1984,Necco2004} with rigorous dual interval enclosures at the analytically solvable coordinate-polarized branches $\vec p = 0$, on-axis $\vec p = (p, 0, 0)$, zone edge $\vec p = (\pi, 0, 0)$, and the 3D zone corner $\vec p = (\pi, \pi, \pi)$, while noting that generic spatial momenta with three distinct nonzero components couple the spatial polarizations and are not covered by these special-momentum formulas) how dramatically aggressive renormalization-group improvement lowers the unphysical tree-level ghost scale: while tree-level Symanzik pushes the zero-momentum ghost pole above the cutoff ($E_{\mathrm{ghost}}(0) = \operatorname{arccosh}(7) \approx 2.634/a$), DBW2 pulls both the zero-momentum ghost ($0.819/a$) and the complex-conjugate collision threshold ($0.587/a$ at $p_c \approx 0.386/a$) strictly below $1/a$, providing a tree-level mechanism consistent with the short-distance positivity distortions reported in RG-improved lattice studies \cite{Takaishi1996,deForcrand2000,Necco2004}.
+
+\section{Discussion and Open Questions}
+\label{sec:discussion}
+
+Our five main theorems (Theorems~\ref{thm:classical}, \ref{thm:site_rp}, \ref{thm:dc4}, \ref{thm:link_rp}, and \ref{thm:bachas_ghost}) establish the non-perturbative structural phase diagram of six-link improved lattice gauge actions:
+\begin{itemize}
+  \item Along the non-Abelian L\"uscher--Weisz tree-level on-shell line \eqref{eq:lw_onshell} ($c_2 = 0$, on even tori with a nontrivial involution $J \in G$), global action non-negativity ($S_{\LW} \ge 0$) holds iff $x \in (-\infty, \frac{5}{24(d-1)}]$ (in $d = 4$: $(-\infty, \frac{5}{72}]$) and strict classical vacuum stability (unique flat-connection minimizing sector) holds iff $x < \frac{5}{24(d-1)}$, closing the previously unclassified regions $[\frac{1}{16}, \frac{5}{72}]$ and $(-\infty, -\frac{1}{16}]$ of \cite{LuscherWeisz1985CMP} via exact edge-localized Hilbert--Schmidt SOS identities, and exposing the strictly non-perturbative 4D collapse window $(\frac{5}{72}, \frac{5}{48})$ plus the nonlinear staggered zero-action family at $x = \frac{5}{48}$.
+  \item For compact $G \subset \U(N)$ with nontrivial irreducible defining representation on even tori ($L \ge 4$), finite-torus site-reflection positivity holds at $\beta > 0$ if and only if $c_1 \ge 0$, creating a sharp dimensional compatibility transition at $d_c = 4$ for the non-Abelian family ($c_2 = 0$): global non-negativity and site-$\RP$ coexist on $[\frac{1}{12}, \frac{5}{48}]$ (unique flat minimizer on $[\frac{1}{12}, \frac{5}{48})$) in $d = 3$, whereas in $d \ge 4$ they are unconditionally incompatible on even tori with exact gap $\Delta x(d) = \frac{2d-7}{24(d-1)}$ ($\frac{1}{72}$ in $d = 4$); pure Abelian $\U(1)$ gauge theory evades the barrier via $(\frac{1}{3}, 0, \frac{1}{12}, 0)$.
+  \item Finite-torus link-reflection positivity exhibits a center-parity mechanism on the pure Wilson line ($c_1 = c_2 = c_3 = 0$), all-$\beta$ pointwise failure for $c_1 \ne 0$ ($L \ge 8$ even), joint-saturated $O(\beta^2)$ and 540-covering $O(\beta^6)$ strong-coupling obstructions for $(c_2, c_3) \ne (0, 0)$, and full-torus non-perturbative factorial breakdown for $\U(1)$ at $c_1 = c_3 = 0, c_2 \ne 0$ at every finite $\beta > 0$ even strictly inside the Gauss-law-projected Gaussian positive window $(-\frac{c_0}{8}, \frac{c_0}{12})$.
+\end{itemize}
+
+Three concrete open problems remain from our classification. First, closing the remaining finite-torus link-$\RP$ pockets: (i) odd-$N$ pure Wilson $c_0 < 0$ for $N > 2d - 3$; (ii) small-$\beta$ link-$\RP$ at $c_1 = 0, (c_2, c_3) \ne (0, 0)$ for $\SU(2), \SO(N), \Sp(n)$ in $d = 3$ and for $\SU(2)$ in the $d \ge 4$ chair-dominated cone $|c_2/c_3| \le ((\frac{3}{2})^{1/3} - 1)^{1/2} \approx 0.3804$; and (iii) the small-torus sizes $L = 4, 6$ at $c_1 \ne 0$. Second, extending our all-$\beta$ full-torus factorial link-$\RP$ breakdown (Theorem~\ref{thm:link_rp}(d)) beyond $G = \U(1)$ with $c_3 = 0$ to general finite couplings $\beta > 0$ for $\U(1)$ with $c_3 \ne 0$ and for non-Abelian groups $\SU(N)$ ($N \ge 2$) strictly inside the Gaussian window \eqref{eq:pg_gauss} (while retaining full Gauss-law integration). Third, determining whether adding \emph{eight-link} loops of temporal span $\le 1$ (such as $1\times 1\times 1\times 1$ four-dimensional loops or spatial-only $2\times 2$ loops) can simultaneously achieve 4D non-Abelian on-shell $O(a^2)$ improvement, classical vacuum stability, and exact all-coupling site-$\RP$, thereby bypassing the six-link $d_c = 4$ No-Go barrier established in Theorem~\ref{thm:dc4}.
+
+\appendix
+\section{Four-Layer Verification Concordance}
+\label{app:verification}
+
+All code, Lean~4 build configuration (\path{lean/lean-toolchain}, \path{lean/lakefile.toml}, \path{lean/ImprovedRP.lean}, \path{lean/AuditAxioms.lean}), continuous-integration workflow (\path{.github/workflows/ci.yml}), SHA-256 manifest (\path{MANIFEST.sha256}), and machine-readable certificates are archived in the MIT-licensed companion repository \url{https://github.com/lluiseriksson/improved-gauge-rp-stability} (release tag \texttt{v1.0.0}; layout \texttt{lean/}, \texttt{src/}, \texttt{certs/}, \texttt{tests/}). Both JSON certificates embed the SHA-256 hash of their generating script together with interpreter and library versions, and both generator scripts support a \texttt{--check} mode verifying byte-for-byte reproduction against the archived certificates (executed automatically in CI alongside \path{lake build --wfail}, \path{AuditAxioms.lean}, and \path{pytest -v -W error}). Table~\ref{tab:concordance} maps each main result to its exact verification artifacts across the four layers, strictly distinguishing the integer/rational algebraic and combinatorial lemmas formally proved in Lean~4 (Layer~1) from the analytic measure-theoretic, Haar-integration, and matrix-positivity proofs established in the text and corroborated numerically in Layers~2--4.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Statement-to-artifact verification concordance across Layers~1--4 (the 36 Layer~1 Lean declarations partition cleanly across the six rows as $2 + 10 + 3 + 5 + 14 + 2 = 36$).}
+\label{tab:concordance}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{5.0cm} >{\raggedright\arraybackslash}p{6.2cm} @{}}
+\toprule
+\textbf{Manuscript result} & \textbf{Layer 1 (Lean 4.36.0 pure-\texttt{Init})} & \textbf{Layers 2--4 \& analytic scope} \\
+\midrule
+Lemma~\ref{lem:onshell} (on-shell manifold) & \path{lw_normalization_all_d}, \path{loop_counts_d3_d4} (2 algebraic decls) & Layer~2: $d=3,4,5$ null dispersion, isotropic $\SU(2)$ Bianchi cubic sign, and commutator EOM norms $(32, 192, 1056)$ \\
+Thm~\ref{thm:classical} (edge SOS \& crystal) & 10 algebraic/integer decls in \path{EdgeSOS.lean} ($\Z$-ring SOS, $x_+(d)$, $U^{(\pi)}$ formula) & Layer~2: $d=3,4,5$ symbolic SOS; Layer~4: nonlinear $T_3^4, T_4^3, T_4^4$ $\SU(2)$--$\SU(4)$ tests \\
+Prop.~\ref{prop:hessian} ($(\frac{5}{72}, \frac{5}{48})$ \& staggered) & \path{nonperturbative_collapse_window_4d}, \path{hessian_4d_global_positivity_sos}, \path{staggered_zero_action_4d_endpoint} (3 integer decls) & Layer~2: 4D Hessian + staggered $S_1=0, S_3=8S_0$; Layer~4: nonlinear $T_4^4$ $\SU(2)$ test at $x = \frac{5}{48}$ \\
+Lem.~\ref{lem:span}, Thm~\ref{thm:site_rp}, Thm~\ref{thm:dc4} & 4 span decls (\path{LoopGeometry.lean}), \path{dimensional_transition_dc4} (5 decls) & Analytic: spanning-tree localization \& Schur convolution; Layer~4: 2D $\U(1)$ transfer-operator tests \\
+Thm~\ref{thm:link_rp} \& Rem.~\ref{rem:1sq_bessel} (link-$\RP$) & \path{pg_zone_corner_eigenvalues}, \path{pg_gaussian_window_and_failure}, \path{pg_schur_endpoint_bounds}, 11 decls in \path{FactorialBreakdown.lean} (14 decls) & Layer~2: $\sigma_{\pg}, v_{\pg}, M_{\pg}$, $\Z^4$ dot bounds, general-$N$ symbolic 3-link graph contraction for $\gamma_{\SO/\Sp}$ \& non-comm $X - X_{\mathrm{inv}} = 8F_0$; Layer~3: 3-index 1-sq Bessel dual enclosures; Layer~4: 6-group joint-saturated Weingarten, 7-link baryon tensor contraction, exact 540-cover 4D DFS \& numerical Weingarten contractions, 5-angle quadrature \\
+Thm~\ref{thm:bachas_ghost} \& Table~\ref{tab:ghosts} & \path{symanzik_ghost_cosh_exact}, \path{zone_corner_4d_dispersion_exact} (2 decls) & Layer~3: 21 Arb256 + \texttt{mpmath.iv}85 enclosures; Layer~4: even/odd Bachas + dispersion concordance \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Layer 1 (Formal Algebraic \& Combinatorial Lemmas in Pure-\texttt{Init} Lean 4.36.0):} Four modules under \path{lean/ImprovedRP/} build with \path{lake build --wfail} (12 jobs, 0 warnings, 0 errors, 0 Mathlib, 0 \texttt{sorry}, 0 \texttt{Classical.choice}, 0 \texttt{native\_decide}, 0 \texttt{grind}). Verbatim \texttt{\#print axioms} output for all 36 public theorem declarations (zero unaudited public theorems; internal helpers \path{sq_nonneg} and \path{fact_succ} are \texttt{private}) is archived in \path{certs/lean_axioms_audit.txt} (6 zero-axiom, 4 \texttt{[propext]}, 26 \texttt{[propext, Quot.sound]}):
+  \begin{itemize}
+    \item \path{EdgeSOS.lean} (11 declarations): \path{lagrange_3_int}, \path{parallelogram_int}, \path{all_pairs_6}, \path{lw_4d_sos_neg_identity}, \path{lw_4d_sos_pos_identity}, \path{lw_4d_nonneg_neg_halfline}, \path{lw_4d_nonneg_pos_interval}, \path{lw_4d_unique_vacuum_pos}, \path{lw_4d_pi_flux_crystal}, \path{lw_3d_sos_pos_identity}, \path{dimensional_transition_dc4} (exact integer-ring SOS identities, non-negativity inequalities, crystal action sign identity, and the integer sign of $2d - 7$).
+    \item \path{LoopGeometry.lean} (5 declarations): \path{plaquette_temporal_span_le_one}, \path{parallelogram_temporal_span_le_one}, \path{chair_temporal_span_le_one}, \path{rectangle_temporal_span}, \path{loop_counts_d3_d4} (step-sequence temporal-span bounds and site-multiplicity arithmetic).
+    \item \path{DispersionAndSpectrum.lean} (8 declarations): \path{lw_normalization_all_d}, \path{nonperturbative_collapse_window_4d}, \path{pg_zone_corner_eigenvalues}, \path{pg_gaussian_window_and_failure}, \path{pg_schur_endpoint_bounds}, \path{symanzik_ghost_cosh_exact}, \path{zone_corner_4d_dispersion_exact}, \path{hessian_4d_global_positivity_sos} (integer arithmetic inequalities, endpoint bounds, and the 4D Hessian SOS polynomial identity over $\Z$).
+    \item \path{FactorialBreakdown.lean} (12 declarations): \path{fact_pos}, \path{fact_add_ge_pow}, \path{fact_mul_le_fact_add}, \path{torus_u1_factorial_dominance} (genuine inductive proof that $(4k)! > C^k (k!)^2$ for $k \ge C/2$), \path{target_minus_3index_triangle_bound}, \path{target_minus_order_lower_bound}, \path{crossing_loop_count_general_d}, \path{mixed_chair_bound_SO} ($\gamma_{\SO(N)} < \frac{1}{2}$ for $N \ge 3$), \path{mixed_chair_bound_Sp} (proving both $\gamma_{\Sp(n)} < 1$ and the sharp uniform bound $\gamma_{\Sp(n)} \le \frac{15}{16}$ for all $n \ge 2$), \path{mixed_chair_SU2_sign_flip}, \path{staggered_zero_action_4d_endpoint}, \path{odd_baryon_total_length}.
+  \end{itemize}
+  \emph{Scope and $\Z \to \R$ transfer:} Lean~4 formalizes strictly the integer/natural algebraic identities, factorial-dominance induction, and rational/integer inequalities listed above; it does \emph{not} formalize Haar integration, the lattice-field construction of $U^{(\pi)}$, the 540-covering graph enumeration, or matrix Schur positivity (all of which are proved analytically in the text and checked in Layers~2--4). For transfer from $\Z$ to $\R$, exact polynomial identities valid over all integers (\path{lw_4d_sos_neg_identity}, \path{lw_4d_sos_pos_identity}, \path{lw_3d_sos_pos_identity}) hold over any commutative ring and therefore apply componentwise to $\R$ and complex Hilbert--Schmidt norms; the homogeneous Hessian SOS bound transfers to $\R$ by rational scaling and continuity; while affine real Schur-complement inequalities are proved directly over $\R$ in the proof of Theorem~\ref{thm:link_rp}(c).
+
+  \item \textbf{Layer 2 (Exact Zero-Float Symbolic \& Rational Verification):} \path{src/verify_exact_q.py} passes self-AST audit with \texttt{AST=(0,0,0)} (zero float literals, zero \texttt{float}/\texttt{complex} calls, zero raw \texttt{/} division operators), producing \path{certs/exact_q_cert.json}. It verifies all $d=3, 4$ loop orbits and temporal spans, exact $d=3,4,5$ tree-level on-shell dispersion across $(S_0, S_1, S_2, S_3)$, the dimension-6 Bianchi cubic sign identity on isotropic $\SU(2)$ ($\mathcal{O}_2 = 2\mathcal{O}_3 - 4\sum\Tr(F_{\mu\nu} F_{\nu\rho} F_{\rho\mu})$), exact $d=4$ non-Abelian $\SU(2)$ $O(t^6)$ EOM proportionality with norms $(32, 192, 1056)$ computed directly from the $\SU(2)$ commutators, symbolic edge-SOS identities for $d=3,4,5$, closed-form $\Z_2$-involution crystal evaluations, the 4D staggered nonlinear zero-action family ($S_1 = 0, S_3 = 8 S_0$ at $x = \frac{5}{48}$), the 4D Hessian corner threshold $x_{\mathrm{Hess}} = \frac{5}{48}$, $d=3,4,5$ cross-slab parallelogram spectra, exhaustive $\Z^4$ crossing-loop dot-product bounds and the general-$d$ count $32d - 72$, exact central 16-loop $O(\beta^2)$ $\U(1)$ anti-Hermitian pairing, full symbolic Gaussian Schur-complement formulas ($\sigma_{\pg}, v_{\pg}, M_{\pg}$) in $d = 3, 4$, the general-$N$ symbolic $3$-link Weingarten graph contraction deriving all $8$ dagger-table entries and $\gamma_{\SO(N)}, \gamma_{\Sp(n)}$ from the universal invariant-tensor rules, and the non-commutative symbolic identity $X - X_{\mathrm{inv}} = 8 F_0$.
+
+  \item \textbf{Layer 3 (Dual Interval Arithmetic):} \path{src/verify_intervals.py} (using exact \texttt{math.factorial}, with outward-rounded Decimal conversion sized for these bounded $O(1)$ outputs) independently encloses in both 256-bit Arb and 85-digit \texttt{mpmath.iv} all 21 Table~\ref{tab:ghosts} ghost-pole quantities and, internally for each mode $1 \le k \le k^*$, both exact 3-index Gauss-law 1-square $\U(1)$ Bessel sums $T_+(k), T_-(k)$ with rigorous two-sided infinite-series truncation tails, archiving the certified ratio enclosures $T_+(k)/T_-(k)$ in \path{certs/interval_cert.json} and certifying that every $1 \le k < k^*$ satisfies $T_+(k)/T_-(k) < 1$ and $k = k^*$ satisfies $T_+(k^*)/T_-(k^*) > 1$ in both libraries ($k^* = 6$ at $\beta = \frac{1}{2}$ with box $(M_r, M_p) = (14, 18)$, $k^* = 12$ at $\beta = 1$ with box $(M_r, M_p) = (26, 33)$), verifying $T_+(1)|_{A=0, B=1/40} / (B^2/2) \in [1.00046885, 1.00046886]$, and asserting nonempty overlap of the certified Decimal enclosures on every entry.
+
+  \item \textbf{Layer 4 (Nonlinear Lattice Test Suite):} \path{tests/test_improved_rp.py} passes \path{pytest -v -W error} (8/8 tests, 0 warnings), checking the exact edge-SOS identities on random nonlinear 4D ($T_3^4$) and 3D ($T_4^3$) $\SU(2), \SU(3), \SU(4)$ configurations to $< 10^{-11}$, $\Z_2$-involution crystal collapse and the individual staggered component identities ($S_1 = 0$, $S_3 = 8 S_0$, $S_{\LW}(\frac{5}{48}) = 0$) on $T_4^4$, 3D action positivity at $x = \frac{1}{12}$, 2D site-$\RP$ preservation vs breakdown (with normalized DBW2 $c_0 = 12.2704$) and even-step Bachas log-convexity vs odd-step staggered oscillations, the exact $\theta_{1/2}$-commuting plaquette-flip $\sigma'$ on $T_4^4$ for $\SU(2)$ alongside the algebraic 7-link $\SU(3)$ baryon tensor contraction ($< 10^{-15}$) and Monte Carlo $m_G(\gamma)/N < 0$ sign checks on $\SU(3)$ and $\SO(3)$, Channel~1 witnesses in $\U(1), \SU(2), \SO(3)$, full matrix reconstruction ($< 10^{-14}$, including the $\frac{1}{N}\Tr(A_0)\id_N$ scalar term and $c_0 c_3$ Hermitian cancellation) of the joint-saturated central $O(\beta^2)$ Weingarten law \eqref{eq:weingarten_law} across $\SU(3), \SU(4), \SU(2), \SO(3), \SO(4), \Sp(2)$, both singular endpoints and interior strict positivity of the Gaussian Schur complement in $d = 3, 4$, exact finite combinatorial enumeration of the 20-vertex 24-edge 4D triple-plaquette geometry ($57$ crossing $6$-cycles, $540 = 512 + 24 + 4$ covers) with double-precision numerical evaluation of all $540$ 12-edge Weingarten contractions (including individual vanishing $< 10^{-13}$ of all $24$ partially mixed covers) on $\SO(3), \SO(4), \SU(2), \Sp(2)$, comprehensive schema, parameter, script-SHA256 provenance, and equation concordance checks across \path{certs/interval_cert.json}, \path{certs/exact_q_cert.json}, and \path{certs/lean_axioms_audit.txt}, and independent 5-angle periodic trapezoidal quadrature cross-checking the 3-index 1-square $\U(1)$ Bessel formulas on float64-clean instances.
+\end{itemize}
+
+\begin{thebibliography}{99}
+
+\bibitem{OsterwalderSeiler1978}
+K.~Osterwalder and E.~Seiler, \emph{Gauge field theories on a lattice}, Ann.\ Phys.\ \textbf{110} (1978), 440--471.
+
+\bibitem{Seiler1982}
+E.~Seiler, \emph{Gauge Theories as a Problem of Constructive Quantum Field Theory and Statistical Mechanics}, Lecture Notes in Physics \textbf{159}, Springer, Berlin (1982).
+
+\bibitem{Symanzik1983}
+K.~Symanzik, \emph{Continuum limit and improved action in lattice theories. I. Principles and $\varphi^4$ theory}, Nucl.\ Phys.\ B \textbf{226} (1983), 187--204.
+
+\bibitem{Weisz1983}
+P.~Weisz, \emph{Continuum limit improved lattice action for pure Yang--Mills theory (I)}, Nucl.\ Phys.\ B \textbf{212} (1983), 1--17.
+
+\bibitem{CurciMenottiPaffuti1983}
+G.~Curci, P.~Menotti, and G.~Paffuti, \emph{Symanzik's improved Lagrangian for lattice gauge theory}, Phys.\ Lett.\ B \textbf{130} (1983), 205--208 [Erratum: Phys.\ Lett.\ B \textbf{135} (1984), 516].
+
+\bibitem{Iwasaki1983}
+Y.~Iwasaki, \emph{Renormalization group analysis of lattice theories and improved lattice action. II. Four-dimensional non-Abelian $\SU(N)$ gauge model}, Univ.\ Tsukuba preprint UTHEP-118 (1983), arXiv:1111.7054.
+
+\bibitem{LuscherWeisz1984}
+M.~L\"uscher and P.~Weisz, \emph{Definition and general properties of the transfer matrix in continuum limit improved lattice gauge theories}, Nucl.\ Phys.\ B \textbf{240} (1984), 349--361.
+
+\bibitem{LuscherWeisz1985CMP}
+M.~L\"uscher and P.~Weisz, \emph{On-shell improved lattice gauge theories}, Commun.\ Math.\ Phys.\ \textbf{97} (1985), 59--77 [Erratum: Commun.\ Math.\ Phys.\ \textbf{98} (1985), 433].
+
+\bibitem{LuscherWeisz1985PLB}
+M.~L\"uscher and P.~Weisz, \emph{Computation of the action for on-shell improved lattice gauge theories at weak coupling}, Phys.\ Lett.\ B \textbf{158} (1985), 250--254.
+
+\bibitem{Bachas1986}
+C.~Bachas, \emph{Convexity of the quarkonium potential}, Phys.\ Rev.\ D \textbf{33} (1986), 2723--2725.
+
+\bibitem{MenottiPelissetto1987}
+P.~Menotti and A.~Pelissetto, \emph{General proof of Osterwalder--Schrader positivity for the Wilson action}, Commun.\ Math.\ Phys.\ \textbf{113} (1987), 369--373.
+
+\bibitem{Takaishi1996}
+T.~Takaishi, \emph{Heavy quark potential and effective actions on blocked configurations}, Phys.\ Rev.\ D \textbf{54} (1996), 1050--1053.
+
+\bibitem{deForcrand2000}
+Ph.~de Forcrand et al.\ (QCD-TARO Collaboration), \emph{Renormalization group flow of $\SU(3)$ lattice gauge theory: numerical studies in a two coupling space}, Nucl.\ Phys.\ B \textbf{577} (2000), 263--278.
+
+\bibitem{Necco2004}
+S.~Necco, \emph{Universality and scaling behavior of RG gauge actions}, Nucl.\ Phys.\ B \textbf{683} (2004), 137--167 [hep-lat/0309017].
+
+\bibitem{OktayKronfeld2008}
+M.~B.~Oktay and A.~S.~Kronfeld, \emph{New lattice action for heavy quarks}, Phys.\ Rev.\ D \textbf{78} (2008), 014504 [arXiv:0803.0523].
+
+\end{thebibliography}
+
+\end{document}

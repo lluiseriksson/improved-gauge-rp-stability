@@ -1,0 +1,36 @@
+'ImprovedRP.EdgeSOS.lagrange_3_int' depends on axioms: [propext, Quot.sound]
+'ImprovedRP.EdgeSOS.parallelogram_int' depends on axioms: [propext, Quot.sound]
+'ImprovedRP.EdgeSOS.all_pairs_6' depends on axioms: [propext, Quot.sound]
+'ImprovedRP.EdgeSOS.lw_4d_sos_neg_identity' depends on axioms: [propext, Quot.sound]
+'ImprovedRP.EdgeSOS.lw_4d_sos_pos_identity' depends on axioms: [propext, Quot.sound]
+'ImprovedRP.EdgeSOS.lw_4d_nonneg_neg_halfline' depends on axioms: [propext, Quot.sound]
+'ImprovedRP.EdgeSOS.lw_4d_nonneg_pos_interval' depends on axioms: [propext, Quot.sound]
+'ImprovedRP.EdgeSOS.lw_4d_unique_vacuum_pos' depends on axioms: [propext, Quot.sound]
+'ImprovedRP.EdgeSOS.lw_4d_pi_flux_crystal' depends on axioms: [propext, Quot.sound]
+'ImprovedRP.EdgeSOS.lw_3d_sos_pos_identity' depends on axioms: [propext, Quot.sound]
+'ImprovedRP.EdgeSOS.dimensional_transition_dc4' depends on axioms: [propext, Quot.sound]
+'ImprovedRP.LoopGeometry.plaquette_temporal_span_le_one' depends on axioms: [propext]
+'ImprovedRP.LoopGeometry.parallelogram_temporal_span_le_one' depends on axioms: [propext]
+'ImprovedRP.LoopGeometry.chair_temporal_span_le_one' depends on axioms: [propext]
+'ImprovedRP.LoopGeometry.rectangle_temporal_span' depends on axioms: [propext]
+'ImprovedRP.LoopGeometry.loop_counts_d3_d4' does not depend on any axioms
+'ImprovedRP.DispersionAndSpectrum.lw_normalization_all_d' depends on axioms: [propext, Quot.sound]
+'ImprovedRP.DispersionAndSpectrum.nonperturbative_collapse_window_4d' does not depend on any axioms
+'ImprovedRP.DispersionAndSpectrum.pg_zone_corner_eigenvalues' does not depend on any axioms
+'ImprovedRP.DispersionAndSpectrum.pg_gaussian_window_and_failure' depends on axioms: [propext, Quot.sound]
+'ImprovedRP.DispersionAndSpectrum.pg_schur_endpoint_bounds' depends on axioms: [propext, Quot.sound]
+'ImprovedRP.DispersionAndSpectrum.symanzik_ghost_cosh_exact' does not depend on any axioms
+'ImprovedRP.DispersionAndSpectrum.zone_corner_4d_dispersion_exact' depends on axioms: [propext, Quot.sound]
+'ImprovedRP.DispersionAndSpectrum.hessian_4d_global_positivity_sos' depends on axioms: [propext, Quot.sound]
+'ImprovedRP.FactorialBreakdown.fact_pos' does not depend on any axioms
+'ImprovedRP.FactorialBreakdown.fact_add_ge_pow' depends on axioms: [propext, Quot.sound]
+'ImprovedRP.FactorialBreakdown.fact_mul_le_fact_add' depends on axioms: [propext, Quot.sound]
+'ImprovedRP.FactorialBreakdown.torus_u1_factorial_dominance' depends on axioms: [propext, Quot.sound]
+'ImprovedRP.FactorialBreakdown.target_minus_3index_triangle_bound' depends on axioms: [propext, Quot.sound]
+'ImprovedRP.FactorialBreakdown.target_minus_order_lower_bound' depends on axioms: [propext, Quot.sound]
+'ImprovedRP.FactorialBreakdown.crossing_loop_count_general_d' depends on axioms: [propext, Quot.sound]
+'ImprovedRP.FactorialBreakdown.mixed_chair_bound_SO' depends on axioms: [propext, Quot.sound]
+'ImprovedRP.FactorialBreakdown.mixed_chair_bound_Sp' depends on axioms: [propext, Quot.sound]
+'ImprovedRP.FactorialBreakdown.mixed_chair_SU2_sign_flip' does not depend on any axioms
+'ImprovedRP.FactorialBreakdown.staggered_zero_action_4d_endpoint' depends on axioms: [propext, Quot.sound]
+'ImprovedRP.FactorialBreakdown.odd_baryon_total_length' depends on axioms: [propext, Quot.sound]

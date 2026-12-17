@@ -1,0 +1,288 @@
+{
+  "provenance": {
+    "source_script": "src/verify_intervals.py",
+    "source_script_sha256": "3eb8a6a18f469be63ec7d6cc468def412efc4baf8cd1da5ba7e50607a8008520",
+    "python_version": "3.12.3",
+    "python_flint_version": "0.9.0",
+    "mpmath_version": "1.3.0"
+  },
+  "precision": {
+    "arb_bits": 256,
+    "mpmath_iv_dps": 85
+  },
+  "ghost_pole_thresholds_4d": {
+    "Symanzik": {
+      "c1": "-1/12",
+      "E_ghost_p0": {
+        "lo": "2.6339157938",
+        "hi": "2.6339157939",
+        "arb_width": "2.0000000000141234169959684175574332E-65",
+        "iv_width": "2.000E-65",
+        "overlap_verified": true
+      },
+      "E_coll": {
+        "lo": "2.0634370688",
+        "hi": "2.0634370689",
+        "arb_width": "2.0000000000133323878060999457685202E-65",
+        "iv_width": "2.0000E-65",
+        "overlap_verified": true
+      },
+      "p_coll_on_axis": {
+        "lo": "1.8158832869",
+        "hi": "1.8158832870",
+        "arb_width": "2.0000000000324290259920833828289788E-65",
+        "iv_width": "2.0000E-65",
+        "overlap_verified": true
+      },
+      "E_edge_pi00_re": {
+        "lo": "2.2567679299",
+        "hi": "2.2567679300",
+        "arb_width": "2.0000000000228946097443516488930034E-65",
+        "iv_width": "2.0000E-65",
+        "overlap_verified": true
+      },
+      "E_edge_pi00_im": {
+        "lo": "0.5945027226",
+        "hi": "0.5945027227",
+        "arb_width": "2.00000000009885744635565256196044962E-65",
+        "iv_width": "2.00002E-65",
+        "overlap_verified": true
+      },
+      "E_corner_pipipi_re": {
+        "lo": "2.8112147091",
+        "hi": "2.8112147092",
+        "arb_width": "2.0000000000268851734894261305578796E-65",
+        "iv_width": "2.000E-65",
+        "overlap_verified": true
+      },
+      "E_corner_pipipi_im": {
+        "lo": "0.9283540367",
+        "hi": "0.9283540368",
+        "arb_width": "2.00000000015328583249141713823592546E-65",
+        "iv_width": "2.00002E-65",
+        "overlap_verified": true
+      }
+    },
+    "Iwasaki": {
+      "c1": "-331/1000",
+      "E_ghost_p0": {
+        "lo": "1.5714025402",
+        "hi": "1.5714025403",
+        "arb_width": "2.0000000000145957254802767081359852E-65",
+        "iv_width": "2.0000E-65",
+        "overlap_verified": true
+      },
+      "E_coll": {
+        "lo": "1.1624835323",
+        "hi": "1.1624835324",
+        "arb_width": "2.0000000000124021650299841579027004E-65",
+        "iv_width": "2.0000E-65",
+        "overlap_verified": true
+      },
+      "p_coll_on_axis": {
+        "lo": "0.8132375915",
+        "hi": "0.8132375916",
+        "arb_width": "2.00000000001401760403379940428105314E-65",
+        "iv_width": "2.00004E-65",
+        "overlap_verified": true
+      },
+      "E_edge_pi00_re": {
+        "lo": "1.8304526559",
+        "hi": "1.8304526560",
+        "arb_width": "2.0000000000218541823415716051545920E-65",
+        "iv_width": "2.0000E-65",
+        "overlap_verified": true
+      },
+      "E_edge_pi00_im": {
+        "lo": "0.9898920130",
+        "hi": "0.9898920131",
+        "arb_width": "2.00000000005869488941543768599375538E-65",
+        "iv_width": "2.00002E-65",
+        "overlap_verified": true
+      },
+      "E_corner_pipipi_re": {
+        "lo": "2.5102868353",
+        "hi": "2.5102868354",
+        "arb_width": "2.0000000000265183686248135141745096E-65",
+        "iv_width": "2.0000E-65",
+        "overlap_verified": true
+      },
+      "E_corner_pipipi_im": {
+        "lo": "1.1098784362",
+        "hi": "1.1098784363",
+        "arb_width": "2.0000000001142484426904648273831968E-65",
+        "iv_width": "2.0000E-65",
+        "overlap_verified": true
+      }
+    },
+    "DBW2": {
+      "c1": "-1761/1250",
+      "E_ghost_p0": {
+        "lo": "0.8193945443",
+        "hi": "0.8193945444",
+        "arb_width": "2.00000000000826247780269439685973266E-65",
+        "iv_width": "2.00000E-65",
+        "overlap_verified": true
+      },
+      "E_coll": {
+        "lo": "0.5872692540",
+        "hi": "0.5872692541",
+        "arb_width": "2.00000000001118382164194117662920586E-65",
+        "iv_width": "2.00000E-65",
+        "overlap_verified": true
+      },
+      "p_coll_on_axis": {
+        "lo": "0.3858062900",
+        "hi": "0.3858062901",
+        "arb_width": "2.00000000000687046264209657033567852E-65",
+        "iv_width": "2.00004E-65",
+        "overlap_verified": true
+      },
+      "E_edge_pi00_re": {
+        "lo": "1.6176011793",
+        "hi": "1.6176011794",
+        "arb_width": "2.0000000000200798254432888708954842E-65",
+        "iv_width": "2.000E-65",
+        "overlap_verified": true
+      },
+      "E_edge_pi00_im": {
+        "lo": "1.1046290812",
+        "hi": "1.1046290813",
+        "arb_width": "2.0000000000489178103794734713400800E-65",
+        "iv_width": "2.0000E-65",
+        "overlap_verified": true
+      },
+      "E_corner_pipipi_re": {
+        "lo": "2.3908366588",
+        "hi": "2.3908366589",
+        "arb_width": "2.0000000000259099851762856987770308E-65",
+        "iv_width": "2.0000E-65",
+        "overlap_verified": true
+      },
+      "E_corner_pipipi_im": {
+        "lo": "1.1643024638",
+        "hi": "1.1643024639",
+        "arb_width": "2.0000000001101137868918653159704148E-65",
+        "iv_width": "2.0000E-65",
+        "overlap_verified": true
+      }
+    }
+  },
+  "gauss_law_1square_u1_breakdown_inside_gaussian_window": {
+    "A0_k1_B_1_40_ratio_to_B2_over_2": {
+      "lo": "1.00046885",
+      "hi": "1.00046886",
+      "arb_width": "1.50077836590434695431360240020000E-37",
+      "iv_width": "1.50075544527616499074780398169471E-37",
+      "overlap_verified": true
+    },
+    "cases": [
+      {
+        "beta": "1/2",
+        "c0": "1",
+        "c2_abs": "1/20",
+        "k_star": 6,
+        "box_Mr_Mp_at_k_star": [
+          14,
+          18
+        ],
+        "all_lower_k_strictly_lt_1_certified_dual": true,
+        "lower_k_ratios": {
+          "1": {
+            "lo": "0.10121178",
+            "hi": "0.10121179"
+          },
+          "2": {
+            "lo": "0.05252442",
+            "hi": "0.05252443"
+          },
+          "3": {
+            "lo": "0.06553570",
+            "hi": "0.06553571"
+          },
+          "4": {
+            "lo": "0.15027551",
+            "hi": "0.15027552"
+          },
+          "5": {
+            "lo": "0.54949905",
+            "hi": "0.54949906"
+          }
+        },
+        "T_plus_over_T_minus_ratio_at_k_star": {
+          "lo": "2.93387855",
+          "hi": "2.93387856",
+          "arb_width": "6.53049852348811906885793400000000000000000000000020000E-16",
+          "iv_width": "6.53039880779134595634431591671122669818609234994584837E-16",
+          "overlap_verified": true
+        },
+        "strictly_negative_sin_correlator_certified": true
+      },
+      {
+        "beta": "1",
+        "c0": "1",
+        "c2_abs": "1/20",
+        "k_star": 12,
+        "box_Mr_Mp_at_k_star": [
+          26,
+          33
+        ],
+        "all_lower_k_strictly_lt_1_certified_dual": true,
+        "lower_k_ratios": {
+          "1": {
+            "lo": "0.04510542",
+            "hi": "0.04510543"
+          },
+          "2": {
+            "lo": "0.00710564",
+            "hi": "0.00710565"
+          },
+          "3": {
+            "lo": "0.00244439",
+            "hi": "0.00244440"
+          },
+          "4": {
+            "lo": "0.00148653",
+            "hi": "0.00148654"
+          },
+          "5": {
+            "lo": "0.00141372",
+            "hi": "0.00141373"
+          },
+          "6": {
+            "lo": "0.00194125",
+            "hi": "0.00194126"
+          },
+          "7": {
+            "lo": "0.00363942",
+            "hi": "0.00363943"
+          },
+          "8": {
+            "lo": "0.00893871",
+            "hi": "0.00893872"
+          },
+          "9": {
+            "lo": "0.02786309",
+            "hi": "0.02786310"
+          },
+          "10": {
+            "lo": "0.10749580",
+            "hi": "0.10749581"
+          },
+          "11": {
+            "lo": "0.50294420",
+            "hi": "0.50294421"
+          }
+        },
+        "T_plus_over_T_minus_ratio_at_k_star": {
+          "lo": "2.80610682",
+          "hi": "2.80610683",
+          "arb_width": "3.90623962084542954441211000000000000000000020000E-22",
+          "iv_width": "3.90617998381662525598582619038415351714498433067E-22",
+          "overlap_verified": true
+        },
+        "strictly_negative_sin_correlator_certified": true
+      }
+    ]
+  }
+}

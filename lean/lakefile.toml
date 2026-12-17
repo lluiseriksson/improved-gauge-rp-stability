@@ -1,0 +1,6 @@
+name = "ImprovedRP"
+version = "1.0.0"
+defaultTargets = ["ImprovedRP"]
+
+[[lean_lib]]
+name = "ImprovedRP"
